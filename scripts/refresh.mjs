@@ -63,15 +63,23 @@ async function fromDirectory() {
 }
 
 // ---------- 2. read a listing ----------
+const CU_FIX = { 'tex mex': 'Tex-Mex', bbq: 'BBQ', 'bar-b-que': 'BBQ', barbecue: 'BBQ', 'coffee shop': 'Coffee', 'sports bar': 'Sports Bar' };
+const normCuisines = (list) => { const seen = new Set(), out = []; for (const c of list) { const n = CU_FIX[c.toLowerCase()] || c.replace(/\b\w/g, (m) => m.toUpperCase()); if (!seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); out.push(n); } } return out.slice(0, 4); };
 const ADDR = /\b\d{2,6}[A-Za-z]?(?:\s?½)?\s+[^\n,<]{3,60}?,\s*(?:(?:Suite|Ste\.?|#|Unit|Bldg)\s*[\w-]+,\s*)?[A-Za-z .']{3,30},\s*(?:TX|Texas)\s*\d{5}\b/;
 function parseListing(slug, html, rest) {
   const text = strip(rest?.html ? rest.html + '\n' + html : html);
   const og = (p) => decode((html.match(new RegExp(`<meta[^>]+property="og:${p}"[^>]+content="([^"]*)"`, 'i')) || [])[1] || '');
-  let name = rest?.name || decode(strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '')) || og('title').replace(/\s*[-|–].*$/, '');
-  // address: Google Maps link first, then a TX address in the text
-  let address = null;
-  const gm = html.match(/href="(https?:\/\/(?:www\.)?google\.[^"]*\/maps[^"]*)"/i) || html.match(/href="(https?:\/\/maps\.google\.[^"]*)"/i) || html.match(/href="(https?:\/\/maps\.app\.goo\.gl[^"]*)"/i);
-  if (gm) { try { const u = new URL(decode(gm[1])); const q = u.searchParams.get('destination') || u.searchParams.get('daddr') || u.searchParams.get('q') || u.searchParams.get('query') || decodeURIComponent((u.pathname.match(/\/(?:place|dir\/[^/]*)\/([^/@]+)/) || [])[1] || '').replace(/\+/g, ' ');
+  let name = rest?.name || decode(strip((html.match(/premium-maps-info-title'>([^<]+)</) || [])[1] || '')) || decode(strip((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '')) || og('title').replace(/\s*[-|–].*$/, '');
+  // the listing's map widget has the exact Google pin, address, website and phone
+  const pin = html.match(/premium-pin[^>]*?data-lng="(-?[\d.]+)"[^>]*?data-lat="(-?[\d.]+)"/) || html.match(/premium-pin[^>]*?data-lat="(-?[\d.]+)"[^>]*?data-lng="(-?[\d.]+)"/);
+  let lat = null, lng = null; if (pin) { const a = +pin[1], b = +pin[2]; [lat, lng] = a < 0 ? [b, a] : [a, b]; if (!(lat > 28.5 && lat < 30.5 && lng < -94 && lng > -96)) lat = lng = null; }
+  const blk = (cls) => (html.match(new RegExp(`premium-maps-info-${cls}[^>]*>([\\s\\S]*?)</div>`)) || [])[1] || '';
+  let address = decode(strip(blk('location'))).replace(/,\s*USA$/, '').trim() || null;
+  const wsite = (blk('website').match(/href=['"]([^'"]+)['"]/) || [])[1] || null;
+  const tel = (blk('number').match(/tel:([^'"]+)['"]/) || [])[1] || null;
+  if (address && !/\d/.test(address) && !/TX/.test(address)) address = null;
+  const gm = html.match(/href=['"](https?:\/\/(?:www\.)?google\.[^'"]*\/maps[^'"]*)['"]/i);
+  if (!address && gm) { try { const u = new URL(decode(gm[1])); const q = u.searchParams.get('destination') || u.searchParams.get('daddr') || u.searchParams.get('q') || u.searchParams.get('query') || decodeURIComponent((u.pathname.match(/\/(?:place|dir\/[^/]*)\/([^/@]+)/) || [])[1] || '').replace(/\+/g, ' ');
     if (q && /\d/.test(q) && !/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(q)) address = q.trim(); } catch {} }
   if (!address) { const m = text.match(ADDR); if (m) address = m[0].replace(/\s+/g, ' ').trim(); }
   if (rest?.acf) { const a = rest.acf.address || rest.acf.restaurant_address || rest.acf.location?.address; if (typeof a === 'string' && a.length > 6) address = a; }
@@ -91,7 +99,7 @@ function parseListing(slug, html, rest) {
   const pct = +((scope.match(/(\d{1,2})\s?%/) || [])[1] || 0) || null;
   let guests = null; const gq = scope.match(/up to\s*(\d+|one|two|three|four|five|six|eight|ten)\s*(guests|people|persons|diners|in (?:the |your )?party|per (?:ticket|table))/i) || scope.match(/(?:party|groups?) of (?:up to )?(\d+)/i) || scope.match(/max(?:imum)?\s*(?:of\s*)?(\d+)/i);
   if (gq) guests = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, eight: 8, ten: 10 }[String(gq[1]).toLowerCase()] || +gq[1];
-  if (/cardholder'?s? (order|meal|entree|purchase)|cardholder only/i.test(scope) && !guests) guests = 1;
+  if (/cardholder['’]?s?['’]? (order|meal|entree|purchase|ticket)|cardholder['’]?s? only/i.test(scope) && !guests) guests = 1;
   if (/no (guest )?limit|entire (party|table|ticket|group)|whole (party|table)/i.test(scope)) guests = null;
   const excludes = [];
   const exText = scope.match(/(?:exclud\w*|not valid (?:on|for|with)|does not (?:include|apply to)|except|not including|cannot be combined|can'?t be combined|no )([^.;]{0,140})/gi)?.join(' ') || '';
@@ -99,13 +107,13 @@ function parseListing(slug, html, rest) {
     if (re.test(exText)) excludes.push(k);
   if (/food only/i.test(scope) && !excludes.includes('alcohol')) excludes.push('drinks');
   // website
-  const ext = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => decode(m[1])).filter((u) => !/bayareahoustonfoodlovers|bahfl|google\.|goo\.gl|facebook\.com\/sharer|twitter|x\.com|wp\.org|wordpress|elementor|gravatar|schema\.org|w\.org|fonts\.|gstatic|youtube|pinterest|linkedin|mailchimp|list-manage/i.test(u));
-  const website = ext.find((u) => !/facebook|instagram|tiktok|yelp/i.test(u)) || ext.find((u) => /facebook|instagram/i.test(u)) || null;
-  const phone = (text.match(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/) || [])[0] || null;
+  const ext = [...html.matchAll(/href=['"](https?:\/\/[^'"]+)['"]/g)].map((m) => decode(m[1])).filter((u) => !/bayareahoustonfoodlovers|bahfl|google\.|goo\.gl|facebook\.com\/sharer|twitter|x\.com|wp\.org|wordpress|elementor|gravatar|schema\.org|w\.org|fonts\.|gstatic|youtube|pinterest|linkedin|mailchimp|list-manage|gmpg\.org|knex\.dev|groups\/BayAreaFoodLovers/i.test(u));
+  const website = wsite || ext.find((u) => !/facebook|instagram|tiktok|yelp/i.test(u)) || ext.find((u) => /facebook|instagram/i.test(u)) || null;
+  const phone = tel?.trim() || (text.match(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/) || [])[0] || null;
   let kind = 'restaurant';
   if (!address) kind = /catering/i.test(text + name) ? 'catering' : /online|e-?commerce|shop online|code/i.test(scope) ? 'online' : /deliver|meal prep/i.test(text) ? 'delivery' : 'restaurant';
   if (!city) city = kind === 'restaurant' ? 'Bay Area' : { catering: 'Catering', online: 'Online', delivery: 'Delivery' }[kind];
-  return { id: slug, name: name.trim(), city, address, cuisines: cuisines.slice(0, 4), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s+/g, ' ').slice(0, 220) : null, website, phone, url: `${SITE}/restaurant/${slug}/` };
+  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/` };
 }
 
 // ---------- 3. geocode ----------
@@ -128,6 +136,8 @@ async function geocode(addr, cache) {
   if (process.env.DEBUG_SAMPLES) { await mkdir('data/debug', { recursive: true });
     const d = await get(`${SITE}/all-restaurants/`); if (d) await writeFile('data/debug/all-restaurants.html', d);
     const r = await get(`${SITE}/wp-json/wp/v2/restaurant?per_page=2&_embed=wp:term`, 'json'); if (r) await writeFile('data/debug/rest-sample.json', JSON.stringify({ total: r.headers.get('x-wp-total'), pages: r.headers.get('x-wp-totalpages'), items: r.body }, null, 1));
+    for (const t of ['featured-partner', 'wellness-participant', 'bahfl-buzz', 'testimony']) { const x = await get(`${SITE}/wp-json/wp/v2/${t}?per_page=100&_embed=wp:term`, 'json'); if (x) await writeFile(`data/debug/${t}.json`, JSON.stringify({ total: x.headers.get('x-wp-total'), items: x.body.map((i) => ({ slug: i.slug, link: i.link, title: i.title?.rendered, content: i.content?.rendered, class_list: i.class_list, acf: i.acf, terms: (i._embedded?.['wp:term'] || []).flat().map((q) => q && [q.taxonomy, q.name]) })) }, null, 1)); }
+    const pg = await get(`${SITE}/wp-json/wp/v2/pages?per_page=100&_fields=slug,link,title,content`, 'json'); if (pg) await writeFile('data/debug/pages.json', JSON.stringify(pg.body.map((i) => ({ slug: i.slug, link: i.link, title: i.title?.rendered, text: strip(i.content?.rendered).slice(0, 6000) })), null, 1));
     for (const slug of ['adriatic-cafe-league-city', 'bbs-tex-orleans-webster', 'a-plate-from-paris-llc']) { const h = await get(`${SITE}/restaurant/${slug}/`); if (h) await writeFile(`data/debug/${slug}.html`, h); } }
   console.log('Finding listings…');
   const rest = await fromRest(); console.log(`  REST: ${rest.size}`);
@@ -143,7 +153,7 @@ async function geocode(addr, cache) {
   console.log('Geocoding…');
   for (const p of out) {
     Object.assign(p, overrides[p.id] || {});
-    if (p.lat == null && p.address && /\d/.test(p.address.split(',')[0])) { const g = await geocode(p.address, cache); if (g) [p.lat, p.lng] = g; }
+    if (p.lat == null && p.address && /\d/.test(p.address)) { const g = await geocode(p.address, cache); if (g) [p.lat, p.lng] = g; }
     p.approx = p.lat == null; if (p.lat == null) { p.lat = null; p.lng = null; }
     if (!p.address && p.kind === 'restaurant') miss.address.push(p.id); if (!p.offer) miss.offer.push(p.id); if (p.approx && p.kind === 'restaurant') miss.geocode.push(p.id); if (!p.cuisines.length) miss.cuisine.push(p.id);
   }
