@@ -121,7 +121,7 @@ function parseListing(slug, html, rest) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   if (A.offer) lines.unshift(A.offer);
   const OFFER = /\d+\s?%\s*(off|discount)|%\s*off|discount|\bfree\b|complimentary|buy one|bogo|\$\d+\s*off|minimum purchase|per transaction|waived/i;
-  const offerIdx = lines.findIndex((l) => OFFER.test(l) && l.length < 400 && !/cardholders typically|typically enjoy|pays for itself/i.test(l));
+  const offerIdx = lines.findIndex((l) => OFFER.test(l) && l.length < 400 && !/cardholders typically|typically enjoy|pays for itself|black friday|each card at checkout|cyber monday|gift (a )?card|buy now|get the card/i.test(l));
   let offer = offerIdx >= 0 ? lines[offerIdx] : null;
   if (offer && offer.length < 40 && lines[offerIdx + 1] && lines[offerIdx + 1].length < 300) offer += ' ' + lines[offerIdx + 1];
   const scope = (offer || '') + ' ' + lines.slice(Math.max(0, offerIdx), offerIdx + 4).join(' ');
