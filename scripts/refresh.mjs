@@ -142,7 +142,7 @@ function parseListing(slug, html, rest) {
   if (!address) kind = /catering/i.test(text + name) ? 'catering' : /online|e-?commerce|shop online|code/i.test(scope) ? 'online' : /deliver|meal prep/i.test(text) ? 'delivery' : 'restaurant';
   if (A.city && !city) city = A.city;
   if (!city) city = kind === 'restaurant' ? 'Bay Area' : { catering: 'Catering', online: 'Online', delivery: 'Delivery' }[kind];
-  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/`, price: A.price, features: A.features, menu: A.menu, reserve: A.reserve, highlight: A.highlight };
+  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+\S[^|]*?–\s*bayareahoustonfoodlovers\.com.*$/i, '').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/`, price: A.price, features: A.features, menu: A.menu, reserve: A.reserve, highlight: A.highlight };
 }
 
 // ---------- 3. geocode ----------
