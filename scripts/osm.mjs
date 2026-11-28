@@ -138,15 +138,13 @@ function heightOf(t, k) {
   // 3. buildings (with heights), parking and beaches around each card spot
   const byChunk = new Map(), chunkOf = (la, ln) => Math.floor(la / CHUNK) + '_' + Math.floor(ln / CHUNK);
   for (const k of tiles) { const [ty, tx] = k.split(',').map(Number); const ck = chunkOf((ty + 0.5) * TILE, (tx + 0.5) * TILE); if (!byChunk.has(ck)) byChunk.set(ck, []); byChunk.get(ck).push([ty, tx]); }
-  const groups = []; let cur = [];
-  for (const [ck, list] of [...byChunk].sort()) { cur.push(...list); if (cur.length >= 40) { groups.push(cur); cur = []; } } if (cur.length) groups.push(cur);
-  console.log(`${byChunk.size} chunks in ${groups.length} queries`);
-  for (const list of groups) { const ck = groups.indexOf(list);
-    const boxes = list.map(([ty, tx]) => [ty * TILE, tx * TILE, (ty + 1) * TILE, (tx + 1) * TILE].map((v) => +v.toFixed(5)).join(','));
-    const sel = boxes.map((b) => `way["building"](${b});way["highway"](${b});way["amenity"="parking"](${b});way["leisure"~"^(park|golf_course|pitch|marina)$"](${b});way["natural"~"^(water|beach|wood)$"](${b});way["waterway"~"^(canal|river|riverbank|dock)$"](${b});`).join('');
-    await sleep(1500);
-    const got = await overpass(`[out:json][timeout:180];(${sel});out tags geom;`);
-    console.log(`detail ${ck}: ${got ? got.length : 'failed'}`); if (got) for (const e of got) els.set(e.id, e);
+  console.log(`${byChunk.size} detail blocks`);
+  let n = 0;
+  for (const [ck] of byChunk) {
+    const [cy, cx] = ck.split('_').map(Number), b = [cy * CHUNK, cx * CHUNK, (cy + 1) * CHUNK, (cx + 1) * CHUNK].map((v) => +v.toFixed(5)).join(',');
+    await sleep(1200);
+    const got = await overpass(`[out:json][timeout:120][bbox:${b}];(way["building"];way["amenity"="parking"];way["leisure"~"^(park|golf_course|pitch|marina)$"];way["natural"~"^(water|beach|wood)$"];way["waterway"~"^(canal|river|riverbank|dock)$"];way["highway"~"^(service|pedestrian|footway)$"];);out tags geom;`);
+    console.log(`detail ${++n}/${byChunk.size} ${ck}: ${got ? got.length : 'failed'}`); if (got) for (const e of got) els.set(e.id, e);
   }
   const bTiles = new Set(tiles), out = new Map(), O = (ck) => { if (!out.has(ck)) out.set(ck, { b: [], s: [], w: [], g: [], l: [], k: [] }); return out.get(ck); };
   for (const el of els.values()) {
