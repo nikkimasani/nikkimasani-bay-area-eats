@@ -1,0 +1,35 @@
+{
+ "total": "2",
+ "items": [
+  {
+   "slug": "kemah-steak-company",
+   "link": "https://bayareahoustonfoodlovers.com/featured-partner/kemah-steak-company/",
+   "title": "Kemah Steak Company",
+   "class_list": [
+    "post-8429",
+    "featured-partner",
+    "type-featured-partner",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "number-13-prime-steak-and-seafood",
+   "link": "https://bayareahoustonfoodlovers.com/featured-partner/number-13-prime-steak-and-seafood/",
+   "title": "Number 13 Prime Steak and Seafood",
+   "class_list": [
+    "post-7473",
+    "featured-partner",
+    "type-featured-partner",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  }
+ ]
+}

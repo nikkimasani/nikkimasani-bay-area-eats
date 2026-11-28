@@ -1,0 +1,125 @@
+{
+ "total": "8",
+ "items": [
+  {
+   "slug": "7438",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/7438/",
+   "title": "Barcenas Mexican Restaurant (Friendswood)",
+   "class_list": [
+    "post-7438",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "angelos-pizza-pasta",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/angelos-pizza-pasta/",
+   "title": "Angelo&#8217;s Pizza &#038; Pasta",
+   "class_list": [
+    "post-7435",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "burger-joint",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/burger-joint/",
+   "title": "Burger Joint",
+   "class_list": [
+    "post-7433",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "test",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/test/",
+   "title": "Jackie&#8217;s Bar and Grill",
+   "class_list": [
+    "post-7424",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "restaurant-4",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/restaurant-4/",
+   "title": "Restaurant 4",
+   "class_list": [
+    "post-7355",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "restaurant-3",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/restaurant-3/",
+   "title": "Restaurant 3",
+   "class_list": [
+    "post-7354",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "restaurant-2",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/restaurant-2/",
+   "title": "Restaurant 2",
+   "class_list": [
+    "post-7353",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  },
+  {
+   "slug": "restaurant-1",
+   "link": "https://bayareahoustonfoodlovers.com/bahfl-buzz/restaurant-1/",
+   "title": "Restaurant 1",
+   "class_list": [
+    "post-7352",
+    "bahfl-buzz",
+    "type-bahfl-buzz",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry"
+   ],
+   "acf": [],
+   "terms": []
+  }
+ ]
+}
