@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-11-28T22:27:37.468Z",
+ "refreshed": "2026-11-28T22:28:56.494Z",
  "seed": false,
  "featured": [
   {
@@ -6083,7 +6083,7 @@
    "guests": null,
    "excludes": [],
    "kind": "restaurant",
-   "offer": null,
+   "offer": "UP TO $9.99 OFF one appetizer per table with a purchase of any adult entree",
    "lat": 29.546879,
    "lng": -95.017507,
    "website": "https://saltgrass.com",

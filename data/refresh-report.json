@@ -1,5 +1,5 @@
 {
- "ran": "2026-11-28T22:27:37.467Z",
+ "ran": "2026-11-28T22:28:56.492Z",
  "found": {
   "rest": 208,
   "sitemap": 208,
@@ -16,10 +16,8 @@
    ]
   },
   "offer": {
-   "count": 1,
-   "ids": [
-    "saltgrass-steak-house-kemah"
-   ]
+   "count": 0,
+   "ids": []
   },
   "geocode": {
    "count": 3,
