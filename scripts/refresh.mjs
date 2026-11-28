@@ -62,6 +62,32 @@ async function fromDirectory() {
   return urls;
 }
 
+// ---------- structured fields the site keeps for every listing (Advanced Custom Fields) ----------
+function fromAcf(a) {
+  if (!a) return {}; const b = a.business_address && typeof a.business_address === 'object' ? a.business_address : null;
+  const street = b && [b.street_number, b.street_name_short || b.street_name].filter(Boolean).join(' ');
+  const address = b ? (street ? `${street}, ${b.city || ''}, ${b.state_short || 'TX'} ${b.post_code || ''}`.replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim() : (b.address || '').replace(/,\s*USA$/, '')) : null;
+  const ok = b && b.lat > 28.5 && b.lat < 30.5 && b.lng < -94 && b.lng > -96;
+  const clean = (h) => decode(String(h || '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() || null;
+  const url = (u) => (typeof u === 'string' && /^https?:/.test(u) ? u : null);
+  return { address: address || null, lat: ok ? +(+b.lat).toFixed(6) : null, lng: ok ? +(+b.lng).toFixed(6) : null, city: b?.city || null, phone: a.business_number || null, website: url(a.business_website),
+    offer: clean(a.discount_description) || clean(a.discount), price: a.price_range || null, features: Array.isArray(a.features) && a.features.length ? a.features : null, menu: url(a.menu_url), reserve: url(a.reservations_link), highlight: clean(a.monthly_highlight_excerpt) };
+}
+const WELL_CATS = [['Home services', /a\/c|air|heat|plumb|roof|pest|electric|clean(?!se)|pool|lawn|landscap|handyman|construct|remodel|garage|window|floor|paint|moving|storage|hvac|solar|fence/i],
+  ['Beauty & spa', /spa\b|salon|hair|nail|brow|lash|esthetic|facial|skin|laser|med ?spa|inject|botox|beauty|wax|tan\b|barber|massage/i],
+  ['Fitness', /fitness|pilates|yoga|gym|crossfit|sweat|training|muscle|boxing|martial|dance|cycle|barre/i],
+  ['Health & wellness', /health|wellness|chiro|dental|dentist|clinic|therapy|iv\b|nutrition|medical|vision|optom|restorative|longevity|counsel|pharmacy|doctor|md\b/i],
+  ['Shopping', /boutique|jewel|bead|bauble|shop|store|gift|market|bubbly|wine|florist|apparel|clothing|furniture/i],
+  ['Real estate & finance', /realt|real estate|realty|mortgage|insurance|loan|financ|tax|bank|broker|title/i],
+  ['Kids & family fun', /zoo|sports|camp|kids|party|play|museum|tour|escape|bowling|golf|fishing|charter|boat/i],
+  ['Pets', /pet|vet|groom|dog|cat\b|animal/i], ['Auto', /auto|car\b|tire|detail|collision|mechanic|oil/i], ['Business services', /strateg|marketing|print|postal|ship|consult|design|photo|women in business|legal|law/i]];
+const wellCat = (t) => (WELL_CATS.find(([, re]) => re.test(t)) || ['Other'])[0];
+async function fetchType(type) {
+  const out = [];
+  for (let page = 1; page < 20; page++) { const r = await get(`${SITE}/wp-json/wp/v2/${type}?per_page=100&page=${page}`, 'json'); if (!r || !Array.isArray(r.body) || !r.body.length) break; out.push(...r.body); if (page >= +(r.headers.get('x-wp-totalpages') || 1)) break; }
+  return out;
+}
+
 // ---------- 2. read a listing ----------
 const CU_FIX = { 'tex mex': 'Tex-Mex', bbq: 'BBQ', 'bar-b-que': 'BBQ', barbecue: 'BBQ', 'coffee shop': 'Coffee', 'sports bar': 'Sports Bar' };
 const normCuisines = (list) => { const seen = new Set(), out = []; for (const c of list) { const n = CU_FIX[c.toLowerCase()] || c.replace(/\b\w/g, (m) => m.toUpperCase()); if (!seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); out.push(n); } } return out.slice(0, 4); };
@@ -82,7 +108,8 @@ function parseListing(slug, html, rest) {
   if (!address && gm) { try { const u = new URL(decode(gm[1])); const q = u.searchParams.get('destination') || u.searchParams.get('daddr') || u.searchParams.get('q') || u.searchParams.get('query') || decodeURIComponent((u.pathname.match(/\/(?:place|dir\/[^/]*)\/([^/@]+)/) || [])[1] || '').replace(/\+/g, ' ');
     if (q && /\d/.test(q) && !/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(q)) address = q.trim(); } catch {} }
   if (!address) { const m = text.match(ADDR); if (m) address = m[0].replace(/\s+/g, ' ').trim(); }
-  if (rest?.acf) { const a = rest.acf.address || rest.acf.restaurant_address || rest.acf.location?.address; if (typeof a === 'string' && a.length > 6) address = a; }
+  const acf = rest?.acf && typeof rest.acf === 'object' ? rest.acf : null, A = fromAcf(acf);
+  if (A.address) address = A.address; if (A.lat != null) { lat = A.lat; lng = A.lng; }
   // city
   const terms = rest?.terms || [];
   const cityTerm = terms.find((t) => /city|location|area|town/i.test(t.tax) && !t.weak) || terms.find((t) => TOWNS.some((x) => x.toLowerCase() === t.name.toLowerCase()));
@@ -92,6 +119,7 @@ function parseListing(slug, html, rest) {
   if (!cuisines.length) cuisines = [...new Set([...html.matchAll(/rel="tag"[^>]*>([^<]+)</g)].map((m) => decode(m[1]).trim()).filter((n) => !NOT_CUISINE.has(n.toLowerCase())))];
   // offer
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+  if (A.offer) lines.unshift(A.offer);
   const offerIdx = lines.findIndex((l) => /\d+\s?%\s*(off|discount)|%\s*off|discount/i.test(l) && l.length < 400 && !/cardholders typically/i.test(l));
   let offer = offerIdx >= 0 ? lines[offerIdx] : null;
   if (offer && offer.length < 40 && lines[offerIdx + 1] && lines[offerIdx + 1].length < 300) offer += ' ' + lines[offerIdx + 1];
@@ -108,12 +136,13 @@ function parseListing(slug, html, rest) {
   if (/food only/i.test(scope) && !excludes.includes('alcohol')) excludes.push('drinks');
   // website
   const ext = [...html.matchAll(/href=['"](https?:\/\/[^'"]+)['"]/g)].map((m) => decode(m[1])).filter((u) => !/bayareahoustonfoodlovers|bahfl|google\.|goo\.gl|facebook\.com\/sharer|twitter|x\.com|wp\.org|wordpress|elementor|gravatar|schema\.org|w\.org|fonts\.|gstatic|youtube|pinterest|linkedin|mailchimp|list-manage|gmpg\.org|knex\.dev|groups\/BayAreaFoodLovers/i.test(u));
-  const website = wsite || ext.find((u) => !/facebook|instagram|tiktok|yelp/i.test(u)) || ext.find((u) => /facebook|instagram/i.test(u)) || null;
-  const phone = tel?.trim() || (text.match(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/) || [])[0] || null;
+  const website = A.website || wsite || ext.find((u) => !/facebook|instagram|tiktok|yelp/i.test(u)) || ext.find((u) => /facebook|instagram/i.test(u)) || null;
+  const phone = A.phone || tel?.trim() || (text.match(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/) || [])[0] || null;
   let kind = 'restaurant';
   if (!address) kind = /catering/i.test(text + name) ? 'catering' : /online|e-?commerce|shop online|code/i.test(scope) ? 'online' : /deliver|meal prep/i.test(text) ? 'delivery' : 'restaurant';
+  if (A.city && !city) city = A.city;
   if (!city) city = kind === 'restaurant' ? 'Bay Area' : { catering: 'Catering', online: 'Online', delivery: 'Delivery' }[kind];
-  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/` };
+  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/`, price: A.price, features: A.features, menu: A.menu, reserve: A.reserve, highlight: A.highlight };
 }
 
 // ---------- 3. geocode ----------
@@ -157,12 +186,25 @@ async function geocode(addr, cache) {
     p.approx = p.lat == null; if (p.lat == null) { p.lat = null; p.lng = null; }
     if (!p.address && p.kind === 'restaurant') miss.address.push(p.id); if (!p.offer) miss.offer.push(p.id); if (p.approx && p.kind === 'restaurant') miss.geocode.push(p.id); if (!p.cuisines.length) miss.cuisine.push(p.id);
   }
+  // Living & Wellness partners (no detail page needed — everything is in the structured fields)
+  console.log('Wellness partners…');
+  for (const it of await fetchType('wellness-participant')) {
+    const A = fromAcf(it.acf), name = decode(it.title?.rendered || '').trim(), offer = A.offer || null;
+    const pct = +(((offer || '').match(/(\d{1,2})\s?%/) || [])[1] || 0) || null;
+    out.push({ id: 'w-' + it.slug, name, city: A.city || (A.address ? 'Bay Area' : 'Service area'), address: A.address, cuisines: [wellCat(name + ' ' + (offer || ''))], pct, guests: null, excludes: /exclud/i.test(offer || '') ? [(offer.match(/exclud\w*:?\s*([^|.]+)/i) || [])[1]?.trim()].filter(Boolean) : [],
+      kind: 'wellness', offer, website: A.website, phone: A.phone, url: it.link, lat: A.lat, lng: A.lng, approx: A.lat == null });
+  }
+  // featured partners and the weekly BAHFL Buzz column
+  const featured = (await fetchType('featured-partner')).map((it) => ({ name: decode(it.title?.rendered || ''), url: it.link, text: strip(it.content?.rendered || '').slice(0, 240) }));
+  for (const f of featured) { const key = f.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10); const m = out.find((p) => p.kind === 'restaurant' && p.name.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(key)); if (m) { m.featured = true; f.id = m.id; } }
+  const np = await get(`${SITE}/wp-json/wp/v2/posts?per_page=8&_fields=title,link,date,excerpt`, 'json');
+  const news = (np?.body || []).map((p) => ({ title: decode(p.title?.rendered || ''), url: p.link, date: p.date, text: strip(p.excerpt?.rendered || '').slice(0, 200) }));
   out.sort((a, b) => a.name.localeCompare(b.name) || a.city.localeCompare(b.city));
   await writeFile(CACHE, JSON.stringify(cache, null, 1));
   const report = { ran: new Date().toISOString(), found: { rest: rest.size, sitemap: sm.size, directory: dir.size, total: out.length }, missing: Object.fromEntries(Object.entries(miss).map(([k, v]) => [k, { count: v.length, ids: v }])) };
   await writeFile(REPORT, JSON.stringify(report, null, 1));
   console.log(JSON.stringify(report.found), Object.fromEntries(Object.entries(miss).map(([k, v]) => [k, v.length])));
   if (out.length < Math.max(10, (prev.seed ? 0 : prev.places.length) * 0.6)) { console.error(`Only ${out.length} listings (had ${prev.places.length}) — keeping the old file.`); process.exit(1); }
-  await writeFile(OUT, JSON.stringify({ source: `${SITE}/all-restaurants/`, refreshed: new Date().toISOString(), seed: false, places: out }, null, 1));
+  await writeFile(OUT, JSON.stringify({ source: `${SITE}/all-restaurants/`, refreshed: new Date().toISOString(), seed: false, featured, news, places: out }, null, 1));
   console.log(`Wrote ${out.length} places to ${OUT}`);
 })();
