@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 11 * * *'   # daily, ~5 am Houston
   workflow_dispatch:
+    inputs:
+      samples:
+        description: Save raw page samples to data/debug
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -15,6 +20,8 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/refresh.mjs
+        env:
+          DEBUG_SAMPLES: ${{ inputs.samples && '1' || '' }}
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"

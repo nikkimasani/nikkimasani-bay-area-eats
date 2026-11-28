@@ -124,6 +124,11 @@ async function geocode(addr, cache) {
 (async () => {
   await mkdir('data', { recursive: true });
   const prev = await readJson(OUT, { places: [] }), cache = await readJson(CACHE, {}), overrides = await readJson(OVR, {});
+  // raw samples so parsing can be checked against the real pages (data/debug/)
+  if (process.env.DEBUG_SAMPLES) { await mkdir('data/debug', { recursive: true });
+    const d = await get(`${SITE}/all-restaurants/`); if (d) await writeFile('data/debug/all-restaurants.html', d);
+    const r = await get(`${SITE}/wp-json/wp/v2/restaurant?per_page=2&_embed=wp:term`, 'json'); if (r) await writeFile('data/debug/rest-sample.json', JSON.stringify({ total: r.headers.get('x-wp-total'), pages: r.headers.get('x-wp-totalpages'), items: r.body }, null, 1));
+    for (const slug of ['adriatic-cafe-league-city', 'bbs-tex-orleans-webster', 'a-plate-from-paris-llc']) { const h = await get(`${SITE}/restaurant/${slug}/`); if (h) await writeFile(`data/debug/${slug}.html`, h); } }
   console.log('Finding listings…');
   const rest = await fromRest(); console.log(`  REST: ${rest.size}`);
   const sm = await fromSitemap(); console.log(`  sitemap: ${sm.size}`);
