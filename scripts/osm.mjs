@@ -131,17 +131,20 @@ function heightOf(t, k) {
   const els = new Map();
   for (const t of GEO.towns) {
     const r = t.r + 900, dla = r / M_LAT, dln = r / M_LNG, b = [t.c[0] - dla, t.c[1] - dln, t.c[0] + dla, t.c[1] + dln].map((v) => +v.toFixed(5)).join(',');
-    await sleep(3000);
+    await sleep(1500);
     const got = await overpass(`[out:json][timeout:180];(way["highway"~"^(residential|unclassified|living_street|service|tertiary|tertiary_link|secondary_link|primary_link)$"](${b});way["leisure"~"^(park|golf_course|marina)$"](${b});way["natural"="water"](${b});way["waterway"~"^(canal|river)$"](${b}););out tags geom;`);
     if (got) for (const e of got) els.set(e.id, e); console.log(`town ${t.n}: ${got ? got.length : 'failed'}`);
   }
   // 3. buildings (with heights), parking and beaches around each card spot
   const byChunk = new Map(), chunkOf = (la, ln) => Math.floor(la / CHUNK) + '_' + Math.floor(ln / CHUNK);
   for (const k of tiles) { const [ty, tx] = k.split(',').map(Number); const ck = chunkOf((ty + 0.5) * TILE, (tx + 0.5) * TILE); if (!byChunk.has(ck)) byChunk.set(ck, []); byChunk.get(ck).push([ty, tx]); }
-  for (const [ck, list] of byChunk) {
+  const groups = []; let cur = [];
+  for (const [ck, list] of [...byChunk].sort()) { cur.push(...list); if (cur.length >= 40) { groups.push(cur); cur = []; } } if (cur.length) groups.push(cur);
+  console.log(`${byChunk.size} chunks in ${groups.length} queries`);
+  for (const list of groups) { const ck = groups.indexOf(list);
     const boxes = list.map(([ty, tx]) => [ty * TILE, tx * TILE, (ty + 1) * TILE, (tx + 1) * TILE].map((v) => +v.toFixed(5)).join(','));
     const sel = boxes.map((b) => `way["building"](${b});way["highway"](${b});way["amenity"="parking"](${b});way["leisure"~"^(park|golf_course|pitch|marina)$"](${b});way["natural"~"^(water|beach|wood)$"](${b});way["waterway"~"^(canal|river|riverbank|dock)$"](${b});`).join('');
-    await sleep(3000);
+    await sleep(1500);
     const got = await overpass(`[out:json][timeout:180];(${sel});out tags geom;`);
     console.log(`detail ${ck}: ${got ? got.length : 'failed'}`); if (got) for (const e of got) els.set(e.id, e);
   }
