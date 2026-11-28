@@ -10,7 +10,7 @@ const store = {
 };
 const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); };
 
-let ALL = [], PLACES = [], WELL = [], DATA = {};
+let ALL = [], PLACES = [], WELL = [], DATA = {}, renderHdr = () => {};
 const S = {
   mood: store.get('mood', null), areas: new Set(store.get('areas', [])), party: store.get('party', 2), extras: new Set(store.get('extras', [])),
   favs: new Set(store.get('favs', [])), visits: store.get('visits', []), buy: store.get('buy', '2026-11'), week: store.get('week', {}), days: store.get('days', ['Fri', 'Sat', 'Sun']),
@@ -56,60 +56,90 @@ const km = (a, b) => { const R = 6371, dLa = ((b[0] - a[0]) * Math.PI) / 180, dL
 const dist = (p) => { if (!S.me) return null; const q = pos(p); return q ? km(S.me, q) * 0.621 : null; };
 const locate = () => new Promise((res, rej) => { if (!navigator.geolocation) return rej(new Error('no geolocation')); navigator.geolocation.getCurrentPosition((g) => { S.me = [g.coords.latitude, g.coords.longitude]; res(S.me); }, rej, { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 }); });
 
-// ---------- cards ----------
+// ---------- cards & detail sheet ----------
 const guestTxt = (p) => (p.guests == null ? null : p.guests === 1 ? 'cardholder only' : `up to ${p.guests} guests`);
-function spotCard(p, cls = 'spot') {
-  const m = meta(p), d = dist(p), visits = S.visits.filter((v) => v.id === p.id).length, partyWarn = p.kind === 'restaurant' && p.guests && S.party > p.guests;
-  const kindTxt = { online: '🌐 Online', delivery: '🚚 Delivery', catering: '🎉 Catering' }[p.kind];
-  const where = kindTxt || `${esc(p.city)}${d != null && p.lat != null ? ` · ${d.toFixed(1)} mi` : ''}${p.kind === 'wellness' ? ' · 💆 Living & Wellness' : ''}`;
-  const tel = p.phone ? 'tel:' + p.phone.replace(/[^\d+]/g, '') : null;
-  return `<article class="${cls}" data-id="${esc(p.id)}">
+const kindTxt = (p) => ({ online: '🌐 Online', delivery: '🚚 Delivery', catering: '🎉 Catering' }[p.kind] || (p.kind === 'wellness' && !p.address ? '🚐 Comes to you' : null));
+const dealPill = (p) => (p.pct ? `${p.pct}% off` : /free/i.test(p.offer || '') ? 'Freebie' : /bogo|buy one/i.test(p.offer || '') ? 'BOGO' : /\$\d/.test(p.offer || '') ? '$ off' : 'Perk');
+function rulePills(p) {
+  const out = [];
+  if (p.guests === 1) out.push('🙋 Cardholder only'); else if (p.guests) out.push(`👥 Up to ${p.guests}`);
+  if ((p.excludes || []).some((x) => /alcohol|drink/.test(x))) out.push('🚫🍷 No alcohol');
+  if ((p.excludes || []).includes('to-go')) out.push('🍽️ Dine-in');
+  if (p.minimum) out.push(`$${p.minimum} min`);
+  return out;
+}
+function card(p) {
+  const m = meta(p), d = dist(p), tried = S.visits.some((v) => v.id === p.id);
+  const sub = [p.price && `<b>${esc(p.price)}</b>`, esc((p.cuisines || [])[0] || ''), kindTxt(p) || esc(p.city), d != null && p.lat != null ? `${d.toFixed(1)} mi` : ''].filter(Boolean).join(' · ');
+  return `<article class="card" data-id="${esc(p.id)}">
     <div class="top"><div class="em" style="background:${m.color}22">${m.emoji}</div>
-      <div><div class="nm">${esc(p.name)}${p.featured ? '<span class="badge">★ Featured</span>' : ''}</div><div class="ct">${where}${p.price ? ' · ' + esc(p.price) : ''}${visits ? ` · ✓ ${visits}×` : ''}</div></div>
-      ${p.pct ? `<span class="pct">${p.pct}%</span>` : '<span class="pct" style="background:var(--accent)">perk</span>'}</div>
-    <div class="offer">${esc(p.offer || 'Card discount — see listing')}</div>
-    ${p.minimum ? `<div class="ex">$${p.minimum} minimum purchase</div>` : ''}
-    ${(p.excludes || []).length ? `<div class="ex">Excludes: ${esc(p.excludes.join(', '))}</div>` : ''}
-    ${partyWarn ? `<div class="warnline">Heads up: the discount covers ${guestTxt(p)} — you're ${S.party}.</div>` : ''}
-    ${p.highlight ? `<div class="meta">✨ ${esc(p.highlight)}</div>` : ''}
-    <div class="tags">${(p.cuisines || []).map((c) => `<span class="tag">${esc(c)}</span>`).join('')}${(p.features || []).map((f) => `<span class="tag">${/dog/i.test(f) ? '🐕' : /bar/i.test(f) ? '🍸' : /patio|outdoor/i.test(f) ? '🌤️' : /kid/i.test(f) ? '🧒' : '•'} ${esc(f)}</span>`).join('')}${p.approx && p.kind === 'restaurant' ? '<span class="tag" title="Map spot is approximate">≈ map pin</span>' : ''}</div>
-    <div class="acts">
-      ${p.lat != null || p.kind === 'restaurant' ? `<button data-act="map">🗺️ Map</button>` : ''}
-      ${mapsLink(p) ? `<a href="${mapsLink(p)}" target="_blank" rel="noopener">🧭 Go</a>` : ''}
-      ${tel ? `<a href="${tel}">📞 Call</a>` : ''}
-      ${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener">📋 Menu</a>` : ''}
-      ${p.reserve ? `<a href="${esc(p.reserve)}" target="_blank" rel="noopener">📅 Book</a>` : ''}
-      ${p.website ? `<a href="${esc(p.website)}" target="_blank" rel="noopener">🌐 Site</a>` : ''}
-      <a href="${esc(p.url)}" target="_blank" rel="noopener">📄 Listing</a>
-      <button data-act="fav" class="fav ${S.favs.has(p.id) ? 'on' : ''}">${S.favs.has(p.id) ? '❤️' : '🤍'}</button>
-      <button data-act="log">✓ Log</button>
-    </div></article>`;
+      <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${sub}</div></div>
+      <button class="fav" data-act="fav" aria-label="Favorite">${S.favs.has(p.id) ? '❤️' : '🤍'}</button></div>
+    <div class="offer">${esc(p.offer || 'Card perk — see listing')}</div>
+    <div class="pills"><span class="pill deal">${dealPill(p)}</span>${p.featured ? '<span class="pill star">★ Featured</span>' : ''}${tried ? '<span class="pill">✓ Tried</span>' : ''}${rulePills(p).slice(0, 2).map((r) => `<span class="pill warn">${r}</span>`).join('')}</div>
+  </article>`;
+}
+function actions(p, cls = 'acts', withMap = true) {
+  const tel = p.phone ? 'tel:' + p.phone.replace(/[^\d+]/g, '') : null, go = mapsLink(p);
+  return `<div class="${cls}" data-id="${esc(p.id)}">
+    ${go ? `<a href="${go}" target="_blank" rel="noopener"><span>🧭</span>Go</a>` : ''}
+    ${tel ? `<a href="${tel}"><span>📞</span>Call</a>` : ''}
+    ${withMap && p.lat != null ? '<button data-act="map"><span>🗺️</span>Map</button>' : ''}
+    <button data-act="log"><span>✅</span>I went</button>
+    <button data-act="fav" class="fav2"><span>${S.favs.has(p.id) ? '❤️' : '🤍'}</span>Save</button>
+    ${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>` : ''}
+    ${p.reserve ? `<a href="${esc(p.reserve)}" target="_blank" rel="noopener"><span>📅</span>Book</a>` : ''}
+    ${p.website ? `<a href="${esc(p.website)}" target="_blank" rel="noopener"><span>🌐</span>Site</a>` : ''}
+    <a href="${esc(p.url)}" target="_blank" rel="noopener"><span>📄</span>Listing</a>
+  </div>`;
+}
+function openSheet(html) { $('#panel').innerHTML = `<button class="x" aria-label="Close">✕</button>` + html; $('#sheet').hidden = false; $('#panel').scrollTop = 0; }
+function closeSheet() { $('#sheet').hidden = true; if (map.sel) { map.sel = null; map.dirty = true; } }
+function openDetail(p, fromMap = false) {
+  const m = meta(p), rules = [];
+  if (p.guests === 1) rules.push('Discount covers the cardholder only'); else if (p.guests) rules.push(`Discount covers up to ${p.guests} guests on one ticket`);
+  if (S.party > (p.guests || 99) && p.kind === 'restaurant') rules.push(`⚠️ You're set to a party of ${S.party}`);
+  if (p.minimum) rules.push(`$${p.minimum} minimum purchase`);
+  if ((p.excludes || []).length) rules.push('Not valid on: ' + p.excludes.join(', '));
+  const facts = [p.price, ...(p.cuisines || []), ...(p.features || []).filter((f) => !/dine in|take ?out|cater/i.test(f))].filter(Boolean);
+  openSheet(`<div class="top" style="display:flex;gap:12px;align-items:center"><div class="em" style="background:${m.color}22">${m.emoji}</div>
+      <div style="flex:1;min-width:0"><h2>${esc(p.name)}</h2><div class="meta">${esc(kindTxt(p) || p.city)}${p.address ? ' · ' + esc(p.address) : ''}</div></div>
+</div>
+    <div class="bigoffer">${esc(p.offer || 'Card perk — see the listing')}</div>
+    ${rules.length ? `<ul class="rules">${rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    ${p.highlight ? `<p class="meta">✨ ${esc(p.highlight)}</p>` : ''}
+    ${facts.length ? `<div class="pills">${facts.map((f) => `<span class="pill">${esc(f)}</span>`).join('')}</div>` : ''}
+    ${actions(p, 'acts', !fromMap)}`);
 }
 document.addEventListener('click', (ev) => {
-  const b = ev.target.closest('[data-act]'); if (!b) return; const card = b.closest('[data-id]'); if (!card) return; const p = ALL.find((q) => q.id === card.dataset.id); if (!p) return;
-  const act = b.dataset.act;
-  if (act === 'map') { show('map'); setTimeout(() => map.focus(p.id), 60); }
-  else if (act === 'fav') { S.favs.has(p.id) ? S.favs.delete(p.id) : S.favs.add(p.id); save(); b.classList.toggle('on'); b.textContent = S.favs.has(p.id) ? '❤️' : '🤍'; }
-  else if (act === 'log') { show('card'); $('#logPlace').value = p.id; $('#logBill').focus(); }
+  if (ev.target.closest('#sheet .x, #sheet .backdrop')) return closeSheet();
+  const b = ev.target.closest('[data-act]'), host = ev.target.closest('[data-id]');
+  if (b && host) { ev.stopPropagation(); const p = ALL.find((q) => q.id === host.dataset.id); if (!p) return;
+    if (b.dataset.act === 'map') { closeSheet(); show('map'); setTimeout(() => map.focus(p.id), 60); }
+    else if (b.dataset.act === 'fav') { S.favs.has(p.id) ? S.favs.delete(p.id) : S.favs.add(p.id); save(); document.querySelectorAll(`[data-id="${CSS.escape(p.id)}"] .fav`).forEach((f) => (f.textContent = S.favs.has(p.id) ? '❤️' : '🤍')); document.querySelectorAll(`[data-id="${CSS.escape(p.id)}"] .fav2 span`).forEach((f) => (f.textContent = S.favs.has(p.id) ? '❤️' : '🤍')); }
+    else if (b.dataset.act === 'log') { closeSheet(); show('card'); $('#logBox').hidden = false; $('#logPlace').value = p.id; $('#logPlace').dispatchEvent(new Event('change')); $('#logBill').focus(); }
+    else if (b.dataset.act === 'spin') $('#pickBtn').click();
+    return; }
+  const c = ev.target.closest('article.card[data-id]'); if (c && !c.classList.contains('hero')) { const p = ALL.find((q) => q.id === c.dataset.id); if (p) openDetail(p); }
 });
 
 // ---------- pick ----------
 function filtered() {
-  let L = PLACES.filter((p) => !S.areas.size || S.areas.has(p.city));
+  let L = PLACES.filter((p) => p.kind === 'restaurant' && p.lat != null && (!S.areas.size || S.areas.has(p.city)));
   for (const x of EXTRAS) if (S.extras.has(x.id)) L = L.filter(x.f);
   if (S.mood) { const m = MOODS.find((q) => q.id === S.mood); if (m) L = L.filter(m.f); }
   return L;
 }
 function renderPick() {
-  $('#moods').innerHTML = MOODS.map((m) => `<button data-m="${m.id}" class="${S.mood === m.id ? 'on' : ''}"><b>${m.e}</b>${m.t}</button>`).join('');
+  $('#moods').innerHTML = MOODS.map((m) => `<button data-m="${m.id}" class="chip ${S.mood === m.id ? 'on' : ''}">${m.e} ${m.t}</button>`).join('');
   const towns = [...new Set(PLACES.filter((p) => p.kind === 'restaurant').map((p) => p.city))].sort();
   $('#areaChips').innerHTML = towns.map((t) => `<button class="chip ${S.areas.has(t) ? 'on' : ''}" data-a="${esc(t)}">${esc(t)}</button>`).join('');
   $('#partyChips').innerHTML = [1, 2, 3, 4, 5, 6].map((n) => `<button class="chip ${S.party === n ? 'on' : ''}" data-p="${n}">${n === 6 ? '6+' : n}</button>`).join('');
   $('#extraChips').innerHTML = EXTRAS.map((x) => `<button class="chip ${S.extras.has(x.id) ? 'on' : ''}" data-x="${x.id}">${x.t}</button>`).join('');
   $('#filtSum').textContent = `${S.areas.size ? [...S.areas].join(', ') : 'Anywhere'} · party of ${S.party === 6 ? '6+' : S.party}${S.extras.size ? ` · ${S.extras.size} extra` : ''}`;
   const L = filtered(); const sorted = S.me ? [...L].sort((a, b) => (dist(a) ?? 999) - (dist(b) ?? 999)) : L;
-  $('#matchCount').textContent = `${L.length} card spot${L.length === 1 ? '' : 's'} match`;
-  $('#matches').innerHTML = sorted.slice(0, 60).map((p) => spotCard(p)).join('');
+  $('#matchCount').textContent = `${L.length} spot${L.length === 1 ? '' : 's'} match${S.me ? ' — closest first' : ''}`;
+  $('#matches').innerHTML = sorted.slice(0, 40).map(card).join('');
 }
 $('#moods').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; S.mood = S.mood === b.dataset.m ? null : b.dataset.m; save(); renderPick(); $('#pickOut').innerHTML = ''; });
 $('#filtBox').addEventListener('click', (e) => {
@@ -126,23 +156,25 @@ function weightedPick(L, avoid = new Set()) {
 }
 $('#pickBtn').addEventListener('click', () => {
   const L = filtered().filter((p) => p.kind === 'restaurant' || p.kind === 'delivery'); const p = weightedPick(L);
-  $('#pickOut').innerHTML = p ? spotCard(p, 'spot hero') : '<p class="meta" style="margin-top:12px">Nothing matches — loosen a filter or pick another mood.</p>';
+  if (!p) { $('#pickOut').innerHTML = '<p class="meta" style="margin-top:12px">Nothing matches — loosen a filter or pick another mood.</p>'; return; }
+  const m = meta(p);
+  $('#pickOut').innerHTML = `<article class="card hero" data-id="${esc(p.id)}"><div class="top"><div class="em">${m.emoji}</div><div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[p.price, (p.cuisines || [])[0], p.city].filter(Boolean).map(esc).join(' · ')}</div></div><button class="fav" data-act="fav">${S.favs.has(p.id) ? '❤️' : '🤍'}</button></div>
+    <div class="offer">${esc(p.offer || '')}</div><div class="pills">${rulePills(p).map((r) => `<span class="pill">${r}</span>`).join('')}</div></article>
+    <div class="heroacts" data-id="${esc(p.id)}"><button data-act="spin"><span>🎲</span>Again</button>${mapsLink(p) ? `<a href="${mapsLink(p)}" target="_blank" rel="noopener"><span>🧭</span>Go</a>` : ''}<button data-act="map"><span>🗺️</span>Map</button><button data-act="log"><span>✅</span>I went</button>${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>` : p.phone ? `<a href="tel:${p.phone.replace(/[^\d+]/g, '')}"><span>📞</span>Call</a>` : `<a href="${esc(p.url)}" target="_blank" rel="noopener"><span>📄</span>Listing</a>`}</div>`;
 });
 $('#nearBtn').addEventListener('click', async () => { try { toast('Finding you…'); await locate(); renderPick(); renderBrowse(); toast('Sorted by distance'); } catch { toast('Location is off — allow it in your browser'); } });
 
 // ---------- map ----------
-const map = window.__map = new BayMap($('#map'), { onSelect: (p) => openSheet(p), onKiosk: () => openKiosk() });
+const map = window.__map = new BayMap($('#map'), { onSelect: (p) => openDetail(p, true), onKiosk: () => openKiosk() });
 const unlocated = () => ALL.filter((p) => p.lat == null && !(p.kind === 'restaurant' && GEO.towns.some((t) => t.n === p.city)));
+const groupOf = (p) => (p.kind === 'wellness' ? p.cuisines[0] : { online: 'Online', delivery: 'Delivery', catering: 'Catering' }[p.kind] || 'Shops & products');
 function openKiosk(filter = '') {
-  const L = unlocated(), cats = [...new Set(L.map((p) => p.kind === 'wellness' ? p.cuisines[0] : { online: 'Online', delivery: 'Delivery', catering: 'Catering' }[p.kind] || 'Shops & products'))].sort();
-  const pick = L.filter((p) => !filter || (p.kind === 'wellness' ? p.cuisines[0] : { online: 'Online', delivery: 'Delivery', catering: 'Catering' }[p.kind] || 'Shops & products') === filter);
-  const el = $('#sheet'); el.hidden = false; $('#mapHint').style.opacity = 0;
-  el.innerHTML = `<button class="x" aria-label="Close">✕</button><h3 style="margin-top:0">🚐 Partners that come to you</h3><p class="meta" style="margin-top:-4px">Service businesses, delivery, catering and online shops — no storefront to pin, so they live here.</p>
-    <div class="chips scroll" style="margin:8px 0"><button class="chip ${!filter ? 'on' : ''}" data-kf="">All ${L.length}</button>${cats.map((c) => `<button class="chip ${filter === c ? 'on' : ''}" data-kf="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-    <div class="kiosklist">${pick.map((p) => spotCard(p, 'spot')).join('')}</div>`;
+  const L = unlocated(), cats = [...new Set(L.map(groupOf))].sort(), pick = L.filter((p) => !filter || groupOf(p) === filter);
+  openSheet(`<h2>🚐 They come to you</h2><p class="meta" style="margin:2px 0 0">Service businesses, delivery, catering and online shops — no storefront to pin.</p>
+    <div class="chips scroll" style="margin:10px -16px 0"><button class="chip ${!filter ? 'on' : ''}" data-kf="">All ${L.length}</button>${cats.map((c) => `<button class="chip ${filter === c ? 'on' : ''}" data-kf="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="kiosklist">${pick.map(card).join('')}</div>`);
 }
-function openSheet(p) { const el = $('#sheet'); el.hidden = false; el.innerHTML = `<button class="x" aria-label="Close">✕</button>` + spotCard(p, 'spot').replace('class="spot"', 'class="spot" style="border:0;box-shadow:none;padding:0"'); $('#mapHint').style.opacity = 0; el.querySelector('[data-act=map]')?.remove(); }
-$('#sheet').addEventListener('click', (e) => { const kf = e.target.closest('[data-kf]'); if (kf) return openKiosk(kf.dataset.kf); if (e.target.closest('.x')) { $('#sheet').hidden = true; map.sel = null; map.dirty = true; } });
+$('#panel').addEventListener('click', (e) => { const kf = e.target.closest('[data-kf]'); if (kf) openKiosk(kf.dataset.kf); });
 $('#zIn').onclick = () => map.zoomAt(1.8, map.W / 2, map.H / 2);
 $('#zOut').onclick = () => map.zoomAt(1 / 1.8, map.W / 2, map.H / 2);
 $('#zHome').onclick = () => map.home();
@@ -156,9 +188,9 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 function renderWeek() {
   $('#dayChips').innerHTML = DAYS.map((d) => `<button class="chip ${S.days.includes(d) ? 'on' : ''}" data-d="${d}">${d}</button>`).join('');
   const rows = DAYS.filter((d) => S.days.includes(d)).map((d) => { const w = S.week[d], p = w && ALL.find((q) => q.id === w.id);
-    return `<div class="day" data-day="${d}"><div class="dn">${d}</div><div class="bd">${p ? `<b>${meta(p).emoji} ${esc(p.name)}</b><span class="meta">${esc(p.city)} · ${p.pct}% · ${esc((p.cuisines || []).join(', '))}</span>` : '<span class="meta">— tap Plan my week</span>'}</div>
-      ${p ? `<button data-wa="lock" class="${w.lock ? 'on' : ''}" title="Keep">🔒</button><button data-wa="swap" title="Swap">🔄</button><button data-wa="open" title="Details">›</button>` : ''}</div>`; });
-  $('#weekOut').innerHTML = rows.join('') || '<p class="meta">Pick some days above.</p>';
+    return `<div class="day" data-day="${d}"><div class="dn">${d}</div><div class="bd" data-wa="open">${p ? `<b>${meta(p).emoji} ${esc(p.name)}</b><span class="meta">${esc(p.city)} · ${dealPill(p)} · ${esc((p.cuisines || [])[0] || '')}</span>` : '<span class="meta">— tap Plan it</span>'}</div>
+      ${p ? `<button data-wa="lock" class="${w.lock ? 'on' : ''}" title="Keep">🔒</button><button data-wa="swap" title="Swap">🔄</button>` : ''}</div>`; });
+  $('#weekOut').innerHTML = rows.join('') || '<p class="meta">Pick some nights above.</p>';
 }
 function planDay(d, used) {
   const L = filtered().filter((p) => p.kind === 'restaurant'); const usedP = Object.values(S.week).map((w) => ALL.find((q) => q.id === w.id)).filter(Boolean);
@@ -173,33 +205,39 @@ $('#planClear').onclick = () => { S.week = {}; save(); renderWeek(); };
 $('#weekOut').addEventListener('click', (e) => { const b = e.target.closest('[data-wa]'); if (!b) return; const d = b.closest('[data-day]').dataset.day, w = S.week[d];
   if (b.dataset.wa === 'lock') w.lock = !w.lock;
   else if (b.dataset.wa === 'swap') { const used = new Set(Object.values(S.week).map((x) => x.id)); delete S.week[d]; planDay(d, used); }
-  else if (b.dataset.wa === 'open') { show('map'); setTimeout(() => map.focus(w.id), 60); return; }
+  else if (b.dataset.wa === 'open') { if (w) openDetail(ALL.find((q) => q.id === w.id)); return; }
   save(); renderWeek(); });
+
+$('#weekToggle').onclick = () => { const b = $('#weekBox'); b.hidden = !b.hidden; $('#weekToggle').classList.toggle('on', !b.hidden); if (!b.hidden) { $('#askBox').hidden = true; $('#askToggle').classList.remove('on'); } };
+$('#askToggle').onclick = () => { const b = $('#askBox'); b.hidden = !b.hidden; $('#askToggle').classList.toggle('on', !b.hidden); if (!b.hidden) { $('#weekBox').hidden = true; $('#weekToggle').classList.remove('on'); $('#askTxt').focus(); } };
 
 // ---------- browse ----------
 function renderBrowse() {
-  const B = S.b, SRC = B.kind === 'food' ? PLACES : B.kind === 'wellness' ? WELL : ALL;
+  const B = S.b, SRC = B.kind === 'food' ? PLACES.filter((p) => p.lat != null || p.kind === 'restaurant') : B.kind === 'wellness' ? WELL : unlocated();
   document.querySelectorAll('#bKind button').forEach((b) => b.classList.toggle('on', b.dataset.k === B.kind));
   const towns = [...new Set(SRC.map((p) => p.city))].sort(), cus = [...new Set(SRC.flatMap((p) => p.cuisines || []))].sort();
-  $('#bTown').innerHTML = towns.map((t) => `<button class="chip ${B.town === t ? 'on' : ''}" data-bt="${esc(t)}">${esc(t)} <small>${SRC.filter((p) => p.city === t).length}</small></button>`).join('');
-  $('#bCuisine').innerHTML = cus.map((c) => `<button class="chip ${B.cuisine === c ? 'on' : ''}" data-bc="${esc(c)}">${(meta({ cuisines: [c] }).emoji)} ${esc(c)}</button>`).join('');
-  $('#bMisc').innerHTML = `<button class="chip ${B.fav ? 'on' : ''}" data-bf="1">❤️ Favorites</button>`;
+  if (B.town && !towns.includes(B.town)) B.town = null; if (B.cuisine && !cus.includes(B.cuisine)) B.cuisine = null;
+  $('#bTown').innerHTML = `<option value="">📍 Town</option>` + towns.map((t) => `<option ${B.town === t ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  $('#bCuisine').innerHTML = `<option value="">${B.kind === 'food' ? '🍽️ Type' : '✨ Type'}</option>` + cus.map((c) => `<option ${B.cuisine === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  $('#bFav').classList.toggle('on', B.fav);
   const q = B.q.trim().toLowerCase();
   let L = SRC.filter((p) => (!B.town || p.city === B.town) && (!B.cuisine || (p.cuisines || []).includes(B.cuisine)) && (!B.fav || S.favs.has(p.id)) && (!q || [p.name, p.city, p.address, p.offer, ...(p.cuisines || []), ...(p.features || [])].join(' ').toLowerCase().includes(q)));
-  const sorts = { az: (a, b) => a.name.localeCompare(b.name), pct: (a, b) => (b.pct || 0) - (a.pct || 0) || a.name.localeCompare(b.name), near: (a, b) => (dist(a) ?? 999) - (dist(b) ?? 999), town: (a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name) };
+  const sorts = { az: (a, b) => a.name.localeCompare(b.name), pct: (a, b) => (b.pct || 0) - (a.pct || 0) || a.name.localeCompare(b.name), near: (a, b) => (dist(a) ?? 999) - (dist(b) ?? 999) };
   L.sort(sorts[B.sort]);
-  $('#bCount').textContent = `${L.length} of ${SRC.length}`;
-  $('#bList').innerHTML = L.map((p) => spotCard(p)).join('');
+  $('#bCount').textContent = `${L.length} of ${SRC.length} ${B.kind === 'food' ? 'restaurants' : B.kind === 'wellness' ? 'wellness partners' : 'partners'}`;
+  $('#bList').innerHTML = L.map(card).join('');
 }
 $('#bKind').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; S.b.kind = b.dataset.k; S.b.town = S.b.cuisine = null; renderBrowse(); });
 $('#q').addEventListener('input', (e) => { S.b.q = e.target.value; renderBrowse(); });
+$('#bTown').addEventListener('change', (e) => { S.b.town = e.target.value || null; renderBrowse(); });
+$('#bCuisine').addEventListener('change', (e) => { S.b.cuisine = e.target.value || null; renderBrowse(); });
+$('#bFav').addEventListener('click', () => { S.b.fav = !S.b.fav; renderBrowse(); });
 $('#bSort').addEventListener('change', async (e) => { S.b.sort = e.target.value; if (S.b.sort === 'near' && !S.me) { try { await locate(); } catch { toast('Location is off'); } } renderBrowse(); });
-document.querySelector('#v-browse').addEventListener('click', (e) => { const t = e.target.closest('[data-bt]'), c = e.target.closest('[data-bc]'), f = e.target.closest('[data-bf]');
-  if (t) S.b.town = S.b.town === t.dataset.bt ? null : t.dataset.bt; else if (c) S.b.cuisine = S.b.cuisine === c.dataset.bc ? null : c.dataset.bc; else if (f) S.b.fav = !S.b.fav; else return; renderBrowse(); });
 
 // ---------- card ----------
 const validThrough = (ym) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + 13, 1); return d; }; // bought March → good through April next year
 function renderCard() {
+  renderHdr();
   $('#buyMonth').value = S.buy; const end = validThrough(S.buy), last = new Date(end.getFullYear(), end.getMonth() + 1, 0), days = Math.ceil((last - new Date()) / 864e5);
   const endTxt = end.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   $('#cvValid').textContent = 'Valid through ' + endTxt; $('#cvLeft').textContent = days > 0 ? `${days} days left` : 'Expired';
@@ -216,14 +254,14 @@ function renderCard() {
   const keep = $('#logPlace').value; $('#logPlace').innerHTML = opts.join(''); if (keep) $('#logPlace').value = keep;
   if (!$('#logDate').value) $('#logDate').value = new Date().toISOString().slice(0, 10);
   const tried = new Set(S.visits.map((v) => v.id)), rest = ALL.filter((p) => p.kind === 'restaurant' || p.kind === 'wellness');
-  $('#stampCount').textContent = `— ${[...tried].length} of ${rest.length} tried`;
+  $('#stampCount').textContent = `${[...tried].length} of ${rest.length}`;
   const order = [...rest].sort((a, b) => (tried.has(b.id) - tried.has(a.id)) || a.name.localeCompare(b.name));
   $('#stamps').innerHTML = order.slice(0, Math.max(24, tried.size)).map((p) => `<div class="stamp ${tried.has(p.id) ? 'got' : ''}" title="${esc(p.name)}">${meta(p).emoji}<small>${esc(p.name)}</small></div>`).join('');
   $('#visits').innerHTML = S.visits.length ? [...S.visits].map((v, i) => [v, i]).reverse().map(([v, i]) => { const p = ALL.find((q) => q.id === v.id); return `<div class="visit"><span>${esc(v.date)} · <b>${esc(p ? p.name : v.name)}</b></span><span>$${v.bill.toFixed(2)} → saved <b>$${v.saved.toFixed(2)}</b> <button data-del="${i}" aria-label="Delete">✕</button></span></div>`; }).join('') : '<p class="meta">No visits yet. Log one after your next meal.</p>';
 }
 $('#buyMonth').addEventListener('change', (e) => { if (e.target.value) { S.buy = e.target.value; save(); renderCard(); } });
 $('#logBtn').onclick = () => { const p = ALL.find((q) => q.id === $('#logPlace').value), bill = parseFloat($('#logBill').value); if (!p || !(bill > 0)) return toast('Pick a place and enter the bill');
-  const saved = p.pct ? Math.round(bill * p.pct) / 100 : Math.round(bill * 100) / 100; S.visits.push({ id: p.id, name: p.name, date: $('#logDate').value, bill, saved }); save(); $('#logBill').value = ''; renderCard(); toast(`Saved $${saved.toFixed(2)} at ${p.name} 🎉`); };
+  const saved = p.pct ? Math.round(bill * p.pct) / 100 : Math.round(bill * 100) / 100; S.visits.push({ id: p.id, name: p.name, date: $('#logDate').value, bill, saved }); save(); $('#logBill').value = ''; $('#logBox').hidden = true; renderCard(); toast(`Saved $${saved.toFixed(2)} at ${p.name} 🎉`); };
 $('#visits').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; S.visits.splice(+b.dataset.del, 1); save(); renderCard(); });
 $('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bay-area-eats.json'; a.click(); };
 $('#importIn').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.favs) S.favs = new Set(j.favs); if (j.visits) S.visits = j.visits; if (j.buy) S.buy = j.buy; if (j.week) S.week = j.week; save(); renderAll(); toast('Imported'); } catch { toast('That file did not look right'); } };
@@ -240,14 +278,15 @@ function renderMemberExtras() {
   ];
   $('#ruleGrid').innerHTML = rules.map(([e, t, d]) => `<div><b>${e}</b><strong>${t}</strong><span>${d}</span></div>`).join('');
   const F = (DATA.featured || []).map((f) => ({ ...f, p: ALL.find((q) => q.id === f.id) }));
-  $('#featuredBox').innerHTML = F.length ? `<h3>Featured partners</h3>` + F.map((f) => `<div class="feat" data-feat="${esc(f.id || '')}" data-url="${esc(f.url)}"><span style="font-size:28px">${f.p ? meta(f.p).emoji : '⭐'}</span><div><b>${esc(f.name)}</b><span class="meta">${esc(f.p?.offer || f.text || '')}${f.p ? ' · ' + esc(f.p.city) : ''}</span></div></div>`).join('') : '';
-  $('#newsBox').innerHTML = (DATA.news || []).length ? `<h3>The BAHFL Buzz</h3><div class="news">` + DATA.news.slice(0, 5).map((n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><span>${new Date(n.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${esc(n.text)}</span></a>`).join('') + '</div>' : '';
+  $('#featuredBox').innerHTML = F.length ? `<h3 style="margin-top:18px">Featured partners</h3>` + F.map((f) => `<div class="feat" data-feat="${esc(f.id || '')}" data-url="${esc(f.url)}"><span style="font-size:28px">${f.p ? meta(f.p).emoji : '⭐'}</span><div><b>${esc(f.name)}</b><span class="meta">${esc(f.p?.offer || f.text || '')}${f.p ? ' · ' + esc(f.p.city) : ''}</span></div></div>`).join('') : '';
+  $('#newsSec').hidden = !(DATA.news || []).length; $('#newsBox').innerHTML = (DATA.news || []).length ? `<div class="news">` + DATA.news.slice(0, 5).map((n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><span>${new Date(n.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${esc(n.text)}</span></a>`).join('') + '</div>' : '';
 }
-$('#featuredBox').addEventListener('click', (e) => { const f = e.target.closest('[data-feat]'); if (!f) return; if (f.dataset.feat) { show('map'); setTimeout(() => map.focus(f.dataset.feat), 60); } else window.open(f.dataset.url, '_blank'); });
+$('#featuredBox').addEventListener('click', (e) => { const f = e.target.closest('[data-feat]'); if (!f) return; const p = ALL.find((q) => q.id === f.dataset.feat); if (p) openDetail(p); else window.open(f.dataset.url, '_blank'); });
+$('#logOpen').onclick = () => { $('#logBox').hidden = !$('#logBox').hidden; };
 $('#logPlace').addEventListener('change', () => { const p = ALL.find((q) => q.id === $('#logPlace').value); $('#logBill').placeholder = p && !p.pct ? 'Amount you saved ($)' : 'Bill before discount ($)'; });
 
 // ---------- ask ----------
-fetch('/api/ask').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.ready) $('#askTab').hidden = false; }).catch(() => {});
+fetch('/api/ask').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.ready) $('#askToggle').hidden = false; }).catch(() => {});
 $('#askBtn').onclick = async () => {
   const want = $('#askTxt').value.trim(); if (!want) return; $('#askOut').innerHTML = '<p class="meta">Thinking…</p>';
   const list = PLACES.filter((p) => p.kind === 'restaurant').map((p) => `${p.name} | ${p.city} | ${(p.cuisines || []).join('/')} | ${p.offer}${p.excludes?.length ? ' | excludes ' + p.excludes.join(', ') : ''}`).join('\n');
@@ -277,15 +316,14 @@ function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard();
   ALL = (DATA.places || []).map((p) => ({ ...p, cuisines: p.cuisines?.length ? p.cuisines : ['Restaurant'] }));
   PLACES = ALL.filter((p) => p.kind !== 'wellness'); WELL = ALL.filter((p) => p.kind === 'wellness');
   const rest = ALL.filter((p) => p.kind === 'restaurant'), towns = new Set(rest.map((p) => p.city));
-  $('#hdr').innerHTML = `<span><b>${rest.length}</b> restaurants</span><span><b>${WELL.length}</b> wellness</span><span><b>${towns.size}</b> towns</span><span>up to <b>${Math.max(0, ...rest.map((p) => p.pct || 0))}%</b> off food</span><span>💳 <b>$30</b>/yr</span>`;
-  if (DATA.seed) { const n = $('#seedNote'); n.hidden = false; n.textContent = `Showing the first ${ALL.length} listings. The full card list (300+ spots) fills in after the first daily refresh.`; }
+  renderHdr = () => { const saved = S.visits.reduce((x, v) => x + v.saved, 0); $('#hdr').innerHTML = `<div><b>${rest.length}</b><span>restaurants</span></div><div><b>${WELL.length}</b><span>wellness</span></div><div><b>${towns.size}</b><span>towns</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`; }; renderHdr();
   $('#refreshed').textContent = DATA.refreshed ? 'updated ' + new Date(DATA.refreshed).toLocaleDateString() : 'starter list';
   const cus = [...new Set(rest.flatMap((p) => p.cuisines))].sort();
   $('#mapCuisine').innerHTML += cus.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#mapTown').innerHTML += [...towns].filter((t) => GEO.towns.some((q) => q.n === t)).sort().map((t) => `<option>${esc(t)}</option>`).join('');
   map.setPlaces(ALL); map.setShown(PLACES.map((p) => p.id)); map.unlocated = unlocated().length;
   renderAll();
-  const h = location.hash.slice(1); if (['pick', 'map', 'week', 'browse', 'card', 'ask'].includes(h)) show(h);
+  const h = location.hash.slice(1); if (['pick', 'map', 'browse', 'card'].includes(h)) show(h); if (h === 'week') $('#weekToggle').click();
   if (h === 'surprise') $('#pickBtn').click();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

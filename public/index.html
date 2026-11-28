@@ -21,158 +21,142 @@
 <header class="brandbar">
   <div class="brand">
     <img class="brand-logo" src="icon.svg" alt="" width="52" height="52">
-    <div class="brand-txt">
-      <h1>Bay Area Eats</h1>
-      <span class="brand-tag">Your BAHFL member hub · eat, save, explore</span>
-    </div>
-    <div class="brand-btns">
-      <button class="hbtn" id="themeBtn" aria-label="Theme">🌓</button>
-    </div>
+    <div class="brand-txt"><h1>Bay Area Eats</h1><span class="brand-tag">Food Lovers card · Galveston Bay</span></div>
+    <button class="hbtn" id="themeBtn" aria-label="Theme">🌓</button>
   </div>
-  <p id="hdr" class="hstats"></p>
-  <div id="seedNote" class="note" hidden></div>
+  <div class="stats" id="hdr"></div>
 </header>
 
 <section class="view on" id="v-pick">
   <h2>What are you feeling?</h2>
-  <div class="mood" id="moods"></div>
+  <div class="chips scroll" id="moods"></div>
   <details class="pickfilters" id="filtBox"><summary><span>⚙️ Filters</span><em id="filtSum">Anywhere · party of 2</em></summary>
-    <h3>Where?</h3>
-    <div class="chips" id="areaChips"></div>
-    <h3>Party size <small class="meta">— most spots cap the discount at 4 guests</small></h3>
-    <div class="chips" id="partyChips"></div>
-    <h3>Extras</h3>
-    <div class="chips" id="extraChips"></div>
+    <h3>Where</h3><div class="chips" id="areaChips"></div>
+    <h3>Party size</h3><div class="chips" id="partyChips"></div>
+    <h3>Extras</h3><div class="chips" id="extraChips"></div>
   </details>
-  <div class="row pickrow">
+  <div class="pickrow">
     <button class="btn big" id="pickBtn">🎲 Pick for me</button>
-    <button class="btn ghost big" id="nearBtn" title="Closest to me">📍 Near</button>
+    <button class="btn ghost big" id="nearBtn">📍 Near</button>
   </div>
   <div id="pickOut"></div>
+  <div class="tools">
+    <button class="tool" id="weekToggle"><span>🗓️</span><b>Plan my week</b><em>One spot a night, mixed towns</em></button>
+    <button class="tool" id="askToggle" hidden><span>✨</span><b>Ask Claude</b><em>Describe the night you want</em></button>
+  </div>
+  <div class="drawer" id="weekBox" hidden>
+    <div class="chips" id="dayChips"></div>
+    <div class="row" style="margin:10px 0"><button class="btn sm" id="planBtn">Plan it</button><button class="btn ghost sm" id="planClear">Clear</button></div>
+    <div id="weekOut"></div>
+  </div>
+  <div class="drawer" id="askBox" hidden>
+    <textarea id="askTxt" placeholder="e.g. Date night near Kemah, seafood, want the discount to cover drinks"></textarea>
+    <button class="btn sm" id="askBtn" style="margin-top:8px">✨ Get ideas</button>
+    <div id="askOut" style="margin-top:10px"></div>
+  </div>
   <div class="count" id="matchCount"></div>
   <div class="grid" id="matches"></div>
+</section>
+
+<section class="view" id="v-browse">
+  <div class="seg" id="bKind"><button data-k="food" class="on">🍽️ Food</button><button data-k="wellness">💆 Wellness</button><button data-k="away">🚐 To you</button></div>
+  <input class="search" id="q" type="search" placeholder="Search name, town, cuisine, deal…" autocomplete="off">
+  <div class="filterrow">
+    <select id="bTown" class="sel"></select>
+    <select id="bCuisine" class="sel"></select>
+    <select id="bSort" class="sel"><option value="az">↕ A–Z</option><option value="pct">Best deal</option><option value="near">Nearest</option></select>
+    <button class="chip" id="bFav">❤️</button>
+  </div>
+  <div class="count" id="bCount"></div>
+  <div class="grid" id="bList"></div>
 </section>
 
 <section class="view" id="v-map">
   <div class="mapwrap" id="mapWrap">
     <canvas id="map"></canvas>
     <div class="mapbar">
-      <select id="mapCuisine" aria-label="Filter by cuisine"><option value="">All food spots</option><option value="__well">💆 Living &amp; Wellness</option><option value="__all">Everything</option></select>
+      <select id="mapCuisine" aria-label="Show"><option value="">All food spots</option><option value="__well">💆 Wellness</option><option value="__all">Everything</option></select>
       <select id="mapTown" aria-label="Jump to a town"><option value="">Jump to…</option></select>
     </div>
     <div class="zoombox">
       <button id="zIn" aria-label="Zoom in">＋</button><button id="zOut" aria-label="Zoom out">－</button>
       <button id="zHome" aria-label="Whole bay">🏝️</button><button id="zMe" aria-label="Where am I">📍</button><button id="zNight" aria-label="Day or night">🌗</button>
     </div>
-    <div class="maphint" id="mapHint">Tap a town badge to zoom in · tap a storefront for the deal · tap a local to see what they're craving</div>
-    <div class="sheet" id="sheet" hidden></div>
+    <div class="maphint" id="mapHint">Tap a town to zoom in · tap a storefront for the deal</div>
   </div>
-</section>
-
-<section class="view" id="v-week">
-  <h2>This week's card plan</h2>
-  <p class="sub">A different spot (and ideally a different town and cuisine) for each night you pick. 🔒 keeps a day, 🔄 swaps it. Uses your Pick filters.</p>
-  <div class="chips" id="dayChips"></div>
-  <div class="row" style="margin:12px 0"><button class="btn" id="planBtn">🗓️ Plan my week</button><button class="btn ghost" id="planClear">Clear</button></div>
-  <div id="weekOut"></div>
-</section>
-
-<section class="view" id="v-browse">
-  <h2>Every card spot</h2>
-  <input class="search" id="q" type="search" placeholder="Search name, town, cuisine…" autocomplete="off">
-  <div class="seg" id="bKind"><button data-k="food" class="on">🍽️ Food &amp; drink</button><button data-k="wellness">💆 Living &amp; Wellness</button><button data-k="all">All</button></div>
-  <div class="chips scroll" id="bTown" style="margin-top:10px"></div>
-  <div class="chips scroll" id="bCuisine" style="margin-top:8px"></div>
-  <div class="row" style="margin-top:8px">
-    <div class="chips" id="bMisc"></div>
-    <select id="bSort" class="sel"><option value="az">A–Z</option><option value="pct">Biggest discount</option><option value="near">Nearest</option><option value="town">By town</option></select>
-  </div>
-  <div class="count" id="bCount"></div>
-  <div class="grid" id="bList"></div>
 </section>
 
 <section class="view" id="v-card">
-  <h2>Member hub</h2>
   <div class="cardvis">
-    <div class="cv-top"><span>BAY AREA HOUSTON</span><b>FOOD LOVERS</b><em>VIP Rewards Card · Member</em></div>
+    <div class="cv-top"><span>BAY AREA HOUSTON</span><b>FOOD LOVERS</b><em>VIP Rewards Card</em></div>
     <div class="cv-mid" id="cvSave">$0 saved</div>
     <div class="cv-bot"><span id="cvValid">Valid through —</span><span id="cvLeft"></span></div>
   </div>
-  <div class="panel">
-    <label class="meta">Month I bought it <input type="month" id="buyMonth"></label>
-    <p class="meta" id="validTxt"></p>
-    <div id="renewNote"></div>
+  <div id="renewNote"></div>
+  <div class="meterwrap"><div class="meter"><i id="meterBar"></i></div><p class="meta" id="meterTxt"></p></div>
+  <button class="btn big" id="logOpen">＋ Log a visit</button>
+  <div class="drawer" id="logBox" hidden>
+    <div class="logform">
+      <select id="logPlace" class="sel"></select>
+      <input id="logBill" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Bill before discount ($)">
+      <input id="logDate" type="date">
+      <button class="btn" id="logBtn">Save visit</button>
+    </div>
   </div>
-  <div class="statrow" id="memberStats"></div>
-
   <div id="featuredBox"></div>
 
-  <h3>How the card works</h3>
-  <ul class="facts">
-    <li><b>$30 a year</b> for discounts at 300+ locally owned businesses around Galveston Bay — restaurants and Living &amp; Wellness partners.</li>
-    <li><b>Typical savings:</b> 10–15% off your total ticket at participating restaurants. Wellness partners each set their own perk (a % off, a free add-on, a first-visit deal).</li>
-    <li><b>Rolling expiration:</b> 12 full months starting the month after you buy (bought March 2026 → good through April 2027).</li>
-    <li><b>Every spot sets its own rules.</b> The most common ones are below — and each listing in this app shows that spot's exact offer and exclusions.</li>
-  </ul>
-  <h3>The fine print you'll see most</h3>
-  <div class="rulegrid" id="ruleGrid"></div>
-  <h3>Tips for using it <small class="meta">— good habits, not official BAHFL rules</small></h3>
-  <ul class="facts">
-    <li>Have the card ready and mention it before you order or before the bill is run.</li>
-    <li>Check the listing first: guest limits (often "up to 4 on one ticket"), alcohol, to-go and specials exclusions vary.</li>
-    <li>Some spots use a code instead (e.g. at a kiosk or in their app) — it's written in the offer.</li>
-    <li>Tip on the pre-discount total — the staff did the full meal's work.</li>
-  </ul>
+  <details class="sec"><summary>📜 Card rules &amp; fine print</summary><div class="secbody">
+    <ul class="facts">
+      <li><b>$30 a year</b> for discounts at 300+ locally owned restaurants and Living &amp; Wellness businesses.</li>
+      <li><b>Savings:</b> usually 10–15% off your ticket at restaurants; wellness partners each set their own perk.</li>
+      <li><b>Expiration:</b> 12 full months starting the month after you buy (bought March 2026 → good through April 2027).</li>
+      <li><b>Each spot sets its own rules</b> — every listing shows its exact offer and exclusions.</li>
+    </ul>
+    <h4>What you'll see most</h4>
+    <div class="rulegrid" id="ruleGrid"></div>
+    <h4>Good habits <small class="meta">(tips, not official rules)</small></h4>
+    <ul class="facts">
+      <li>Mention the card before you order or before the bill is run.</li>
+      <li>Check the listing for guest limits, alcohol, to-go and specials.</li>
+      <li>Some spots use a code at the kiosk, in their app or online — it's in the offer.</li>
+      <li>Tip on the pre-discount total.</li>
+    </ul>
+  </div></details>
 
-  <h3>Paying for itself</h3>
-  <div class="meter"><i id="meterBar"></i></div>
-  <p class="meta" id="meterTxt"></p>
-  <h3>Log a visit</h3>
-  <div class="panel logform">
-    <select id="logPlace" class="sel"></select>
-    <input id="logBill" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Bill before discount ($)">
-    <input id="logDate" type="date">
-    <button class="btn" id="logBtn">＋ Log it</button>
-  </div>
-  <h3>Passport <small class="meta" id="stampCount"></small></h3>
-  <div class="stamps" id="stamps"></div>
-  <h3>Visits</h3>
-  <div id="visits"></div>
+  <details class="sec"><summary>🗂️ My visits &amp; passport <em id="stampCount"></em></summary><div class="secbody">
+    <div class="stamps" id="stamps"></div>
+    <div id="visits"></div>
+  </div></details>
 
-  <div id="newsBox"></div>
+  <details class="sec"><summary>⚙️ My card</summary><div class="secbody">
+    <label class="rowlabel">Month I bought it <input type="month" id="buyMonth"></label>
+    <p class="meta" id="validTxt"></p>
+    <div class="statrow" id="memberStats"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="exportBtn">⬇️ Export my data</button><label class="btn ghost sm">⬆️ Import<input type="file" id="importIn" accept="application/json" hidden></label></div>
+  </div></details>
 
-  <h3>Community &amp; links</h3>
+  <details class="sec" id="newsSec"><summary>📰 The BAHFL Buzz</summary><div class="secbody" id="newsBox"></div></details>
+
+  <details class="sec"><summary>👥 Community &amp; links</summary><div class="secbody">
   <div class="linkgrid">
-    <a href="https://www.facebook.com/groups/BayAreaFoodLovers/" target="_blank" rel="noopener"><b>👥 Facebook group</b><span>Posts, specials and "you have to try it" spots</span></a>
+    <a href="https://www.facebook.com/groups/BayAreaFoodLovers/" target="_blank" rel="noopener"><b>👥 Facebook group</b><span>Specials and "you have to try it" spots</span></a>
     <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener"><b>💳 Buy or renew</b><span>Gift one too — $30</span></a>
     <a href="https://bayareahoustonfoodlovers.com/new-restaurant-suggestion/" target="_blank" rel="noopener"><b>🍽️ Suggest a restaurant</b><span>Tell BAHFL who to add</span></a>
-    <a href="https://bayareahoustonfoodlovers.com/the-bahfl-buzz/" target="_blank" rel="noopener"><b>📰 The BAHFL Buzz</b><span>Weekly food column</span></a>
-    <a href="https://bayareahoustonfoodlovers.com/start-a-fundraiser/" target="_blank" rel="noopener"><b>🎗️ Start a fundraiser</b><span>Sell cards for your school or group</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/start-a-fundraiser/" target="_blank" rel="noopener"><b>🎗️ Start a fundraiser</b><span>Sell cards for your group</span></a>
     <a href="https://bayareahoustonfoodlovers.com/become-a-partner/" target="_blank" rel="noopener"><b>🤝 Know a business?</b><span>Partner info to pass along</span></a>
     <a href="mailto:info@bahfl.com"><b>✉️ info@bahfl.com</b><span>Questions about your card</span></a>
-    <a href="https://bayareahoustonfoodlovers.com/contact/" target="_blank" rel="noopener"><b>📮 Contact page</b><span>Form on the BAHFL site</span></a>
-  </div>
-  <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="exportBtn">⬇️ Export my data</button><label class="btn ghost sm">⬆️ Import<input type="file" id="importIn" accept="application/json" hidden></label></div>
+  </div></div></details>
 </section>
-
-<section class="view" id="v-ask">
-  <h2>Tell Claude what you're craving</h2>
-  <p class="sub">Describe the mood, who's coming and where you'll be. Claude picks from the card list.</p>
-  <textarea id="askTxt" placeholder="e.g. Date night near Kemah, seafood, want the discount to cover drinks"></textarea>
-  <button class="btn big" id="askBtn" style="margin-top:10px">✨ Get recommendations</button>
-  <div id="askOut" style="margin-top:14px"></div>
-</section>
-<p class="foot">Listings from <a href="https://bayareahoustonfoodlovers.com/all-restaurants/" target="_blank" rel="noopener">Bay Area Houston Food Lovers</a> · <span id="refreshed"></span></p>
+<p class="foot">Listings from <a href="https://bayareahoustonfoodlovers.com/all-restaurants/" target="_blank" rel="noopener">Bay Area Houston Food Lovers</a> · map © OpenStreetMap contributors · <span id="refreshed"></span></p>
 </div>
 
 <nav class="tabs" id="tabs">
-  <button data-v="pick" class="on"><span>🎲</span>Pick</button>
+  <button data-v="pick" class="on"><span>🎯</span>Pick</button>
+  <button data-v="browse"><span>🔎</span>Explore</button>
   <button data-v="map"><span>🗺️</span>Map</button>
-  <button data-v="week"><span>📅</span>Week</button>
-  <button data-v="browse"><span>🔎</span>Browse</button>
   <button data-v="card"><span>🪪</span>Member</button>
-  <button data-v="ask" id="askTab" hidden><span>✨</span>Ask</button>
 </nav>
+<div class="sheet" id="sheet" hidden><div class="backdrop"></div><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast"></div>
 <script type="module" src="app.js"></script>
 </body>
