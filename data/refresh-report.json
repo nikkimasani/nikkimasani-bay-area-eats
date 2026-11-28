@@ -1,5 +1,5 @@
 {
- "ran": "2026-11-28T17:51:46.354Z",
+ "ran": "2026-11-28T22:26:27.710Z",
  "found": {
   "rest": 208,
   "sitemap": 208,
@@ -16,15 +16,8 @@
    ]
   },
   "offer": {
-   "count": 6,
-   "ids": [
-    "citizen-rec",
-    "velvet-taco",
-    "ishtia",
-    "saltgrass-steak-house-kemah",
-    "michiru-seafood",
-    "here-ya-geaux"
-   ]
+   "count": 0,
+   "ids": []
   },
   "geocode": {
    "count": 3,
