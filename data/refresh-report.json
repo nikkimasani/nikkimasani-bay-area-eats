@@ -1,23 +1,18 @@
 {
- "ran": "2026-11-28T17:49:04.419Z",
+ "ran": "2026-11-28T17:51:46.354Z",
  "found": {
   "rest": 208,
   "sitemap": 208,
   "directory": 24,
-  "total": 208
+  "total": 286
  },
  "missing": {
   "address": {
-   "count": 8,
+   "count": 3,
    "ids": [
-    "tacos-los-parientes",
     "the-messy-apron-girlies",
-    "the-perfect-rack-bbq-chicken-wings-and-more",
-    "skinny-ritas-cantina-and-grille",
     "spaghetti-spice-bomb",
-    "gunslinger-salsa",
-    "good-karma-bowls",
-    "donutnv-webster"
+    "gunslinger-salsa"
    ]
   },
   "offer": {
@@ -32,16 +27,11 @@
    ]
   },
   "geocode": {
-   "count": 8,
+   "count": 3,
    "ids": [
-    "tacos-los-parientes",
     "the-messy-apron-girlies",
-    "the-perfect-rack-bbq-chicken-wings-and-more",
-    "skinny-ritas-cantina-and-grille",
     "spaghetti-spice-bomb",
-    "gunslinger-salsa",
-    "good-karma-bowls",
-    "donutnv-webster"
+    "gunslinger-salsa"
    ]
   },
   "cuisine": {
