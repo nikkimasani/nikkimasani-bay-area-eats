@@ -68,6 +68,7 @@ function spotCard(p, cls = 'spot') {
       <div><div class="nm">${esc(p.name)}${p.featured ? '<span class="badge">★ Featured</span>' : ''}</div><div class="ct">${where}${p.price ? ' · ' + esc(p.price) : ''}${visits ? ` · ✓ ${visits}×` : ''}</div></div>
       ${p.pct ? `<span class="pct">${p.pct}%</span>` : '<span class="pct" style="background:var(--accent)">perk</span>'}</div>
     <div class="offer">${esc(p.offer || 'Card discount — see listing')}</div>
+    ${p.minimum ? `<div class="ex">$${p.minimum} minimum purchase</div>` : ''}
     ${(p.excludes || []).length ? `<div class="ex">Excludes: ${esc(p.excludes.join(', '))}</div>` : ''}
     ${partyWarn ? `<div class="warnline">Heads up: the discount covers ${guestTxt(p)} — you're ${S.party}.</div>` : ''}
     ${p.highlight ? `<div class="meta">✨ ${esc(p.highlight)}</div>` : ''}
@@ -130,9 +131,18 @@ $('#pickBtn').addEventListener('click', () => {
 $('#nearBtn').addEventListener('click', async () => { try { toast('Finding you…'); await locate(); renderPick(); renderBrowse(); toast('Sorted by distance'); } catch { toast('Location is off — allow it in your browser'); } });
 
 // ---------- map ----------
-const map = new BayMap($('#map'), { onSelect: (p) => openSheet(p) });
+const map = window.__map = new BayMap($('#map'), { onSelect: (p) => openSheet(p), onKiosk: () => openKiosk() });
+const unlocated = () => ALL.filter((p) => p.lat == null && !(p.kind === 'restaurant' && GEO.towns.some((t) => t.n === p.city)));
+function openKiosk(filter = '') {
+  const L = unlocated(), cats = [...new Set(L.map((p) => p.kind === 'wellness' ? p.cuisines[0] : { online: 'Online', delivery: 'Delivery', catering: 'Catering' }[p.kind] || 'Shops & products'))].sort();
+  const pick = L.filter((p) => !filter || (p.kind === 'wellness' ? p.cuisines[0] : { online: 'Online', delivery: 'Delivery', catering: 'Catering' }[p.kind] || 'Shops & products') === filter);
+  const el = $('#sheet'); el.hidden = false; $('#mapHint').style.opacity = 0;
+  el.innerHTML = `<button class="x" aria-label="Close">✕</button><h3 style="margin-top:0">🚐 Partners that come to you</h3><p class="meta" style="margin-top:-4px">Service businesses, delivery, catering and online shops — no storefront to pin, so they live here.</p>
+    <div class="chips scroll" style="margin:8px 0"><button class="chip ${!filter ? 'on' : ''}" data-kf="">All ${L.length}</button>${cats.map((c) => `<button class="chip ${filter === c ? 'on' : ''}" data-kf="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="kiosklist">${pick.map((p) => spotCard(p, 'spot')).join('')}</div>`;
+}
 function openSheet(p) { const el = $('#sheet'); el.hidden = false; el.innerHTML = `<button class="x" aria-label="Close">✕</button>` + spotCard(p, 'spot').replace('class="spot"', 'class="spot" style="border:0;box-shadow:none;padding:0"'); $('#mapHint').style.opacity = 0; el.querySelector('[data-act=map]')?.remove(); }
-$('#sheet').addEventListener('click', (e) => { if (e.target.closest('.x')) { $('#sheet').hidden = true; map.sel = null; map.dirty = true; } });
+$('#sheet').addEventListener('click', (e) => { const kf = e.target.closest('[data-kf]'); if (kf) return openKiosk(kf.dataset.kf); if (e.target.closest('.x')) { $('#sheet').hidden = true; map.sel = null; map.dirty = true; } });
 $('#zIn').onclick = () => map.zoomAt(1.8, map.W / 2, map.H / 2);
 $('#zOut').onclick = () => map.zoomAt(1 / 1.8, map.W / 2, map.H / 2);
 $('#zHome').onclick = () => map.home();
@@ -273,7 +283,7 @@ function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard();
   const cus = [...new Set(rest.flatMap((p) => p.cuisines))].sort();
   $('#mapCuisine').innerHTML += cus.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#mapTown').innerHTML += [...towns].filter((t) => GEO.towns.some((q) => q.n === t)).sort().map((t) => `<option>${esc(t)}</option>`).join('');
-  map.setPlaces(ALL); map.setShown(PLACES.map((p) => p.id));
+  map.setPlaces(ALL); map.setShown(PLACES.map((p) => p.id)); map.unlocated = unlocated().length;
   renderAll();
   const h = location.hash.slice(1); if (['pick', 'map', 'week', 'browse', 'card', 'ask'].includes(h)) show(h);
   if (h === 'surprise') $('#pickBtn').click();

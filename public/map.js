@@ -233,6 +233,8 @@ export class BayMap {
     if (best.type === 'place') { this.sel = best.pl; this.bubble = null; this.opts.onSelect?.(best.pl.p); this.dirty = true; }
     else if (best.type === 'town') { if (best.t) this.focusTown(best.t.n); else { const ts = best.grp.towns, e = ts.reduce((a, t) => a + t.en[0], 0) / ts.length, n = ts.reduce((a, t) => a + t.en[1], 0) / ts.length; this.flyTo(e, n, this.s * 3.2); } }
     else if (best.type === 'local') { const L = best.L; this.bubble = { L, until: performance.now() + 4500 }; }
+    else if (best.type === 'kiosk') this.opts.onKiosk?.();
+    else if (best.type === 'mark' && best.m.kind === 'kiosk') this.opts.onKiosk?.();
     else if (best.type === 'mark') this.bubble = { mark: best.m, until: performance.now() + 3000 };
   }
 
@@ -390,6 +392,8 @@ export class BayMap {
     else if (m.kind === 'obelisk') { const [x, y] = this.scr(e, n), h = Math.max(16, 170 * s * HK); g.fillStyle = '#e4dccb'; g.beginPath(); g.moveTo(x - h * 0.06, y); g.lineTo(x - h * 0.03, y - h); g.lineTo(x + h * 0.03, y - h); g.lineTo(x + h * 0.06, y); g.fill(); g.fillStyle = '#c9a43a'; g.beginPath(); g.arc(x, y - h * 1.04, h * 0.04, 0, 6.29); g.fill(); }
     else if (m.kind === 'lighthouse') { const [x, y] = this.scr(e, n), h = Math.max(12, 35 * s * HK); g.fillStyle = '#333'; g.fillRect(x - h * 0.12, y - h, h * 0.24, h); g.fillStyle = '#fff'; g.fillRect(x - h * 0.12, y - h * 0.7, h * 0.24, h * 0.15); g.fillStyle = night ? '#ffe680' : '#f2c14e'; g.beginPath(); g.arc(x, y - h * 1.05, h * 0.12, 0, 6.29); g.fill(); }
     else if (m.kind === 'bridge') { const [x, y] = this.scr(e, n), h = Math.max(10, 55 * s * HK); g.strokeStyle = '#9aa4ad'; g.lineWidth = Math.max(1, 3 * s); for (const dx of [-h * 0.5, h * 0.5]) { g.beginPath(); g.moveTo(x + dx, y); g.lineTo(x + dx, y - h); g.stroke(); for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(x + dx, y - h); g.lineTo(x + dx - k * h * 0.18, y); g.moveTo(x + dx, y - h); g.lineTo(x + dx + k * h * 0.18, y); g.stroke(); } } }
+    else if (m.kind === 'kiosk') { this.box(g, e, n, 70, 50, 14, '#ffffff', '#0f7c8c'); const [x, y] = this.scr(e, n, 14), z = Math.max(10, 60 * s * HK);
+      g.font = `${Math.max(12, Math.min(30, 40 * s))}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('🚐', x, y); }
     else if (m.kind === 'pier') { this.box(g, e, n - 150, 18, 150, 3, '#b48a5a', '#c89a66'); }
     // ferris wheel is animated → drawn in the dynamic layer
   }
@@ -447,6 +451,11 @@ export class BayMap {
         this.hits.push({ type: 'town', t: q.towns.length > 1 ? null : q.towns[0], grp: q, x, y, r: 26 }); }
     }
     for (const m of this.marks) if (s > 0.05 && this.visible(m.en[0], m.en[1])) { const [x, y] = this.scr(...m.en); this.hits.push({ type: 'mark', m, x, y: y - 20, r: 26 }); }
+    // the "comes to you" stop: every partner without a storefront, reachable from the map at any zoom
+    const kio = this.marks.find((m) => m.kind === 'kiosk'); if (kio && this.unlocated) { const [x, y0] = this.scr(...kio.en, 14), y = y0 - (s > 0.07 ? 34 : 10);
+      g.font = '800 11px Inter,system-ui,sans-serif'; const label = `🚐 ${this.unlocated} come to you`, w = g.measureText(label).width + 16;
+      g.fillStyle = '#0f7c8c'; this.round(g, x - w / 2, y - 11, w, 22, 11); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fff'; g.fillText(label, x, y + 0.5);
+      this.hits.push({ type: 'kiosk', x, y, r: Math.max(26, w / 2) }); }
     // you-are-here
     if (this.me) { const [x, y] = this.scr(this.me.e, this.me.n), pu = 8 + Math.sin(this.t * 3) * 3; g.fillStyle = 'rgba(31,111,235,.2)'; g.beginPath(); g.arc(x, y, pu + 8, 0, 6.29); g.fill(); g.fillStyle = '#1f6feb'; g.beginPath(); g.arc(x, y, 7, 0, 6.29); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); }
     // speech bubble

@@ -24,4 +24,5 @@ Run it yourself: `node scripts/refresh.mjs` (Node 20+, no dependencies), or **Ac
 
 ## Deploy
 Static site, no build step — output directory is `public/`.
+- **Cloudflare Pages**: connect this same repo (Workers & Pages → Create → Pages → Connect to Git), framework preset *None*, build command empty, output directory `public`. `functions/api/ask.js` powers Ask when `ANTHROPIC_API_KEY` is set. Every push (including the daily data refresh) deploys to both hosts.
 - **Vercel**: import the repo; `vercel.json` sets `outputDirectory: public`. `api/ask.js` powers the Ask tab when `ANTHROPIC_API_KEY` is set.

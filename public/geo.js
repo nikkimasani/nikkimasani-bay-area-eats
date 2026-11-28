@@ -96,5 +96,6 @@ export const GEO = {
     { n: 'Bolivar Lighthouse', c: [29.3744, -94.7613], kind: 'lighthouse' },
     { n: 'Fred Hartman Bridge', c: [29.708, -95.019], kind: 'bridge' },
     { n: 'Texas City Dike', c: [29.338, -94.765], kind: 'lighthouse' },
+    { n: 'Comes to you', c: [29.468, -95.185], kind: 'kiosk' },
   ],
 };

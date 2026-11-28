@@ -143,3 +143,6 @@ section.view{display:none}section.view.on{display:block}
 .badge{background:#f4c542;color:#3a2c00;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:2px}
 .renew{background:#fff3df;color:#8a4b10;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
 .logform .sel,.logform input{width:100%;min-width:0;max-width:100%}
+.sheet{max-height:72%;overflow:auto}
+.kiosklist{display:grid;gap:8px}
+.kiosklist .spot{box-shadow:none}

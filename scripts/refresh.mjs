@@ -120,7 +120,8 @@ function parseListing(slug, html, rest) {
   // offer
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   if (A.offer) lines.unshift(A.offer);
-  const offerIdx = lines.findIndex((l) => /\d+\s?%\s*(off|discount)|%\s*off|discount/i.test(l) && l.length < 400 && !/cardholders typically/i.test(l));
+  const OFFER = /\d+\s?%\s*(off|discount)|%\s*off|discount|\bfree\b|complimentary|buy one|bogo|\$\d+\s*off|minimum purchase|per transaction|waived/i;
+  const offerIdx = lines.findIndex((l) => OFFER.test(l) && l.length < 400 && !/cardholders typically|typically enjoy|pays for itself/i.test(l));
   let offer = offerIdx >= 0 ? lines[offerIdx] : null;
   if (offer && offer.length < 40 && lines[offerIdx + 1] && lines[offerIdx + 1].length < 300) offer += ' ' + lines[offerIdx + 1];
   const scope = (offer || '') + ' ' + lines.slice(Math.max(0, offerIdx), offerIdx + 4).join(' ');
@@ -131,9 +132,12 @@ function parseListing(slug, html, rest) {
   if (/no (guest )?limit|entire (party|table|ticket|group)|whole (party|table)/i.test(scope)) guests = null;
   const excludes = [];
   const exText = scope.match(/(?:exclud\w*|not valid (?:on|for|with)|does not (?:include|apply to)|except|not including|cannot be combined|can'?t be combined|no )([^.;]{0,140})/gi)?.join(' ') || '';
-  for (const [k, re] of [['alcohol', /alcohol|liquor|beer|wine|drinks|bar tab/i], ['to-go', /to-?go|take-?out|carry-?out/i], ['happy hour', /happy hour/i], ['specials', /specials?\b|daily special/i], ['other offers', /combin|other (offers?|discounts?|promotions?|coupons?)/i], ['delivery', /delivery|third[- ]party/i], ['tax & tip', /\btax|gratuity|tip\b/i], ['crawfish', /crawfish/i], ['crab cakes', /crab ?cakes?/i], ['catering', /catering/i], ['weekends', /weekend|saturday|sunday/i], ['holidays', /holiday/i]])
+  for (const [k, re] of [['alcohol', /alcohol|liquor|beer|wine|drinks|bar tab/i], ['to-go', /to-?go|take-?out|carry-?out/i], ['happy hour', /happy hour/i], ['specials', /specials?\b|daily special/i], ['other offers', /combin|other (offers?|discounts?|promotions?|coupons?)/i], ['delivery', /delivery|third[- ]party/i], ['tax & tip', /\btax|gratuity|tip\b/i], ['crawfish', /crawfish/i], ['crab cakes', /crab ?cakes?/i], ['catering', /catering/i], ['weekends', /weekend|saturday|sunday/i], ['subscriptions', /subscription/i], ['holidays', /holiday/i]])
     if (re.test(exText)) excludes.push(k);
   if (/food only/i.test(scope) && !excludes.includes('alcohol')) excludes.push('drinks');
+  if (/dine[- ]?in only/i.test(scope) && !excludes.includes('to-go')) excludes.push('to-go');
+  const minimum = +((scope.match(/\$(\d+)\s*minimum|minimum (?:purchase )?(?:of )?\$(\d+)/i) || []).slice(1).find(Boolean) || 0) || null;
+  if (/limit (?:1|one) per (?:transaction|ticket|table|visit)/i.test(scope) && guests == null) guests = 1;
   // website
   const ext = [...html.matchAll(/href=['"](https?:\/\/[^'"]+)['"]/g)].map((m) => decode(m[1])).filter((u) => !/bayareahoustonfoodlovers|bahfl|google\.|goo\.gl|facebook\.com\/sharer|twitter|x\.com|wp\.org|wordpress|elementor|gravatar|schema\.org|w\.org|fonts\.|gstatic|youtube|pinterest|linkedin|mailchimp|list-manage|gmpg\.org|knex\.dev|groups\/BayAreaFoodLovers/i.test(u));
   const website = A.website || wsite || ext.find((u) => !/facebook|instagram|tiktok|yelp/i.test(u)) || ext.find((u) => /facebook|instagram/i.test(u)) || null;
@@ -142,7 +146,7 @@ function parseListing(slug, html, rest) {
   if (!address) kind = /catering/i.test(text + name) ? 'catering' : /online|e-?commerce|shop online|code/i.test(scope) ? 'online' : /deliver|meal prep/i.test(text) ? 'delivery' : 'restaurant';
   if (A.city && !city) city = A.city;
   if (!city) city = kind === 'restaurant' ? 'Bay Area' : { catering: 'Catering', online: 'Online', delivery: 'Delivery' }[kind];
-  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+\S[^|]*?–\s*bayareahoustonfoodlovers\.com.*$/i, '').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/`, price: A.price, features: A.features, menu: A.menu, reserve: A.reserve, highlight: A.highlight };
+  return { id: slug, name: name.trim(), city, address, cuisines: normCuisines(cuisines), pct, guests, excludes, kind, offer: offer ? offer.split(name.trim()).join(' ').replace(/\s*[–-]\s*bayareahoustonfoodlovers\.com.*$/i, '').replace(/\s*Go To Website\s*/gi, ' ').replace(/\s+\S[^|]*?–\s*bayareahoustonfoodlovers\.com.*$/i, '').replace(/\s+/g, ' ').trim().slice(0, 220) : null, lat, lng, website, phone, url: `${SITE}/restaurant/${slug}/`, price: A.price, minimum, features: A.features, menu: A.menu, reserve: A.reserve, highlight: A.highlight };
 }
 
 // ---------- 3. geocode ----------
