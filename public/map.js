@@ -288,7 +288,10 @@ export class BayMap {
     // water — real shoreline when the OpenStreetMap land shapes are loaded, hand-drawn otherwise
     const sand = night ? '#a39a7c' : '#ecdcae', water = night ? '#24476b' : '#5fb2d9', deep = night ? '#1c3a5a' : '#4aa0cc', grass = night ? '#4e6b45' : '#9cc982';
     if (this.land) {
-      g.fillStyle = water; g.fillRect(0, 0, this.W, this.H);
+      // outside the data box it's land to the north and west; inside it, water until the land shapes cover it
+      g.fillStyle = grass; g.fillRect(0, 0, this.W, this.H);
+      const bb = GEO.bounds; g.fillStyle = water; this.poly(g, [en(bb.s, bb.w), en(bb.s, bb.e), en(bb.n, bb.e), en(bb.n, bb.w)]); g.fill();
+      g.fillStyle = deep; this.poly(g, [en(28.3, -96.5), en(28.3, -93.5), en(29.55, -93.5), en(29.55, bb.e), en(bb.s, bb.e), en(bb.s, -96.5)]); g.fill();
       g.lineJoin = 'round'; g.strokeStyle = sand; g.lineWidth = Math.max(2.5, 40 * s); for (const r of this.land) { this.poly(g, r); g.stroke(); }
       g.fillStyle = grass; for (const r of this.land) { this.poly(g, r); g.fill(); }
       // town ground on top of the land
