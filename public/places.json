@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-11-28T22:26:27.712Z",
+ "refreshed": "2026-11-28T22:27:37.468Z",
  "seed": false,
  "featured": [
   {
@@ -6083,7 +6083,7 @@
    "guests": null,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "BLACK FRIDAY, $10 OFF each card at checkout!",
+   "offer": null,
    "lat": 29.546879,
    "lng": -95.017507,
    "website": "https://saltgrass.com",
