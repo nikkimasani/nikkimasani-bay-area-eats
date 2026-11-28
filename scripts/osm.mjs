@@ -33,6 +33,16 @@ async function overpass(q) {
 // Douglas–Peucker in metres
 function simplify(pts, tol) {
   if (pts.length < 4) return pts;
+  const [f, l] = [pts[0], pts[pts.length - 1]];
+  if (f[0] === l[0] && f[1] === l[1]) {   // closed ring: split at the point farthest from the start, simplify both halves
+    let far = 1, fd = -1; for (let i = 1; i < pts.length - 1; i++) { const d = ((pts[i][0] - f[0]) * M_LAT) ** 2 + ((pts[i][1] - f[1]) * M_LNG) ** 2; if (d > fd) { fd = d; far = i; } }
+    const a = simplifyOpen(pts.slice(0, far + 1), tol), b = simplifyOpen(pts.slice(far), tol);
+    return a.concat(b.slice(1));
+  }
+  return simplifyOpen(pts, tol);
+}
+function simplifyOpen(pts, tol) {
+  if (pts.length < 3) return pts;
   const P = pts.map(([la, ln]) => [ln * M_LNG, la * M_LAT]), keep = new Array(pts.length).fill(false); keep[0] = keep[pts.length - 1] = true;
   const st = [[0, pts.length - 1]];
   while (st.length) { const [a, b] = st.pop(); let idx = -1, md = tol;
