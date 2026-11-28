@@ -1,0 +1,512 @@
+{
+ "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
+ "refreshed": null,
+ "seed": true,
+ "note": "Seed of the first 24 listings; the daily refresh replaces this with the full list.",
+ "places": [
+  {
+   "id": "a-plate-from-paris-llc",
+   "name": "A Plate From Paris",
+   "city": "Catering",
+   "address": null,
+   "cuisines": [
+    "Cajun",
+    "French"
+   ],
+   "pct": 20,
+   "guests": null,
+   "excludes": [],
+   "kind": "catering",
+   "offer": "20% off catering (25% for military & first responders)",
+   "website": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/a-plate-from-paris-llc/",
+   "lat": null,
+   "lng": null,
+   "approx": true
+  },
+  {
+   "id": "adriatic-cafe-league-city",
+   "name": "Adriatic Cafe",
+   "city": "League City",
+   "address": "1804 FM 646 Rd F, League City, TX 77573",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off the total bill, up to 4 guests",
+   "website": "https://adriaticcafe.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/adriatic-cafe-league-city/",
+   "lat": 29.4818,
+   "lng": -95.0715,
+   "approx": true
+  },
+  {
+   "id": "aki-sushi-ramen",
+   "name": "Aki Sushi & Ramen",
+   "city": "League City",
+   "address": "Gulf Fwy S, League City, TX",
+   "cuisines": [
+    "Japanese",
+    "Sushi"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off your order, up to 4 guests",
+   "website": "https://akisushiramenlg.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/aki-sushi-ramen/",
+   "lat": null,
+   "lng": null,
+   "approx": true
+  },
+  {
+   "id": "angelos-pizza-and-pasta-clear-lake",
+   "name": "Angelo's Pizza and Pasta",
+   "city": "Webster",
+   "address": "400 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Italian",
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off a group order, up to 4 guests",
+   "website": "https://angelospizza-pasta.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/angelos-pizza-and-pasta-clear-lake/",
+   "lat": 29.5393,
+   "lng": -95.1268,
+   "approx": true
+  },
+  {
+   "id": "the-angry-chickz",
+   "name": "The Angry Chickz",
+   "city": "Clear Lake",
+   "address": "18207 Egret Bay Blvd, Houston, TX 77058",
+   "cuisines": [
+    "American",
+    "Chicken"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off your total purchase",
+   "website": "https://angrychickz.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-angry-chickz/",
+   "lat": 29.5545,
+   "lng": -95.088,
+   "approx": true
+  },
+  {
+   "id": "antoninis-subs-steaks-ii-texas-city",
+   "name": "Antonini's Subs & Steaks II",
+   "city": "Texas City",
+   "address": "Palmer Hwy, Texas City, TX",
+   "cuisines": [
+    "American",
+    "Sandwiches"
+   ],
+   "pct": 10,
+   "guests": 1,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off the cardholder's order",
+   "website": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/antoninis-subs-steaks-ii-texas-city/",
+   "lat": null,
+   "lng": null,
+   "approx": true
+  },
+  {
+   "id": "antonios-deer-park",
+   "name": "Antonio's Italian Grill",
+   "city": "Deer Park",
+   "address": "1105 Center St, Deer Park, TX 77536",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off a group order, no guest limit · BYOB",
+   "website": "https://antoniositaliangrill.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/antonios-deer-park/",
+   "lat": 29.6925,
+   "lng": -95.1232,
+   "approx": true
+  },
+  {
+   "id": "aokicho-league-city-tx",
+   "name": "Aokicho",
+   "city": "League City",
+   "address": "2800 Marina Bay Dr Suite A, League City, TX 77573",
+   "cuisines": [
+    "Japanese",
+    "Sushi"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off the total ticket, up to 4 guests",
+   "website": "https://aokicho.net",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/aokicho-league-city-tx/",
+   "lat": 29.5452,
+   "lng": -95.0335,
+   "approx": true
+  },
+  {
+   "id": "art-of-coffee-clear-lake",
+   "name": "Art of Coffee – Clear Lake",
+   "city": "Clear Lake",
+   "address": "1849 El Dorado Blvd, Houston, TX 77062",
+   "cuisines": [
+    "Cafe",
+    "Coffee"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off for groups up to 4",
+   "website": "https://artofcoffee15.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/art-of-coffee-clear-lake/",
+   "lat": 29.5803,
+   "lng": -95.118,
+   "approx": true
+  },
+  {
+   "id": "art-of-coffee-kemah",
+   "name": "Art of Coffee – Kemah",
+   "city": "Kemah",
+   "address": "609 Bradford Ave, Kemah, TX 77565",
+   "cuisines": [
+    "Cafe",
+    "Coffee"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off for groups up to 4",
+   "website": "https://artofcoffee15.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/art-of-coffee-kemah/",
+   "lat": 29.5428,
+   "lng": -95.0205,
+   "approx": true
+  },
+  {
+   "id": "athenas-corner",
+   "name": "Athena's Corner",
+   "city": "Seabrook",
+   "address": "2900 E NASA Pkwy #310, Seabrook, TX 77586",
+   "cuisines": [
+    "Greek",
+    "Mediterranean"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off for groups up to 4",
+   "website": "https://athenascornertx.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/athenas-corner/",
+   "lat": 29.556,
+   "lng": -95.0255,
+   "approx": true
+  },
+  {
+   "id": "bcubs-sauce",
+   "name": "B'Cubs Sauce",
+   "city": "Online",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Sauces"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "online",
+   "offer": "10% off online orders with the card's online code",
+   "website": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bcubs-sauce/",
+   "lat": null,
+   "lng": null,
+   "approx": true
+  },
+  {
+   "id": "the-backyard-seabrook",
+   "name": "The Backyard Seabrook",
+   "city": "Seabrook",
+   "address": "1301 4th St, Seabrook, TX 77586",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "drinks"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off food, up to 4 guests on one ticket",
+   "website": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-backyard-seabrook/",
+   "lat": 29.5657,
+   "lng": -95.019,
+   "approx": true
+  },
+  {
+   "id": "bakehouse",
+   "name": "Bakehouse",
+   "city": "Friendswood",
+   "address": "622 S Friendswood Dr, Friendswood, TX 77546",
+   "cuisines": [
+    "Bakery",
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off for groups up to 4 on one ticket",
+   "website": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bakehouse/",
+   "lat": 29.519,
+   "lng": -95.196,
+   "approx": true
+  },
+  {
+   "id": "barcenas-mexican-restaurant-friendswood",
+   "name": "Barcenas Mexican Restaurant",
+   "city": "Friendswood",
+   "address": "2200 W Bay Area Blvd, Friendswood, TX 77546",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off dine-in, up to 4 guests",
+   "website": "https://barcenasmexicanrestaurant.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-friendswood/",
+   "lat": 29.519,
+   "lng": -95.178,
+   "approx": true
+  },
+  {
+   "id": "barcenas-mexican-restaurant-la-marque",
+   "name": "Barcenas Mexican Restaurant",
+   "city": "La Marque",
+   "address": "11013 Delany Rd, La Marque, TX 77568",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off dine-in, up to 4 guests",
+   "website": "https://barcenasmexicanrestaurant.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-la-marque/",
+   "lat": 29.369,
+   "lng": -95.001,
+   "approx": true
+  },
+  {
+   "id": "barcenas-mexican-restaurant-league-city",
+   "name": "Barcenas Mexican Restaurant",
+   "city": "League City",
+   "address": "2660 Marina Bay Dr Suite 125, League City, TX 77573",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off dine-in, up to 4 guests",
+   "website": "https://barcenasmexicanrestaurant.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-league-city/",
+   "lat": 29.539,
+   "lng": -95.036,
+   "approx": true
+  },
+  {
+   "id": "barcenas-mexican-restaurant-pearland",
+   "name": "Barcenas Mexican Restaurant",
+   "city": "Pearland",
+   "address": "1930 Pearland Pkwy Ste 106, Pearland, TX 77581",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off dine-in, up to 4 guests",
+   "website": "https://barcenasmexicanrestaurant.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-pearland/",
+   "lat": 29.583,
+   "lng": -95.256,
+   "approx": true
+  },
+  {
+   "id": "barge-295-seabrook",
+   "name": "Barge 295",
+   "city": "Seabrook",
+   "address": "2613½ E NASA Pkwy, Seabrook, TX 77586",
+   "cuisines": [
+    "American",
+    "Seafood",
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "crawfish",
+    "crab cakes"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off, up to 4 guests on one ticket",
+   "website": "https://thebarge295.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barge-295-seabrook/",
+   "lat": 29.554,
+   "lng": -95.03,
+   "approx": true
+  },
+  {
+   "id": "bbs-tex-orleans-pearland",
+   "name": "BB's Tex-Orleans",
+   "city": "Pearland",
+   "address": "9719 Broadway St, Pearland, TX 77584",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 15,
+   "guests": 1,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% off the cardholder's order",
+   "website": "https://bbstexorleans.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bbs-tex-orleans-pearland/",
+   "lat": 29.556,
+   "lng": -95.388,
+   "approx": true
+  },
+  {
+   "id": "bbs-tex-orleans-webster",
+   "name": "BB's Tex-Orleans",
+   "city": "Webster",
+   "address": "1039 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 15,
+   "guests": 1,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% off the cardholder's order",
+   "website": "https://bbstexorleans.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bbs-tex-orleans-webster/",
+   "lat": 29.534,
+   "lng": -95.137,
+   "approx": true
+  },
+  {
+   "id": "bennos-cajun-seafood-restaurant",
+   "name": "Benno's Cajun Seafood",
+   "city": "Galveston",
+   "address": "1212 Seawall Blvd, Galveston, TX 77550",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off one ticket, up to 4 guests",
+   "website": "https://bennosofgalveston.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bennos-cajun-seafood-restaurant/",
+   "lat": 29.296,
+   "lng": -94.783,
+   "approx": true
+  },
+  {
+   "id": "the-bing-pizzeria-draft-house",
+   "name": "The Bing Pizzeria & Draft House",
+   "city": "Alvin",
+   "address": "1755 Highway 35 Bypass N, Alvin, TX 77511",
+   "cuisines": [
+    "Pizza",
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off food, up to 4 guests",
+   "website": "https://thebingpizzeriaanddrafthousetx.com",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-bing-pizzeria-draft-house/",
+   "lat": 29.437,
+   "lng": -95.235,
+   "approx": true
+  },
+  {
+   "id": "bitewise",
+   "name": "Bitewise",
+   "city": "Delivery",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Meal Prep"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "delivery",
+   "offer": "15% off all delivery orders",
+   "website": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bitewise/",
+   "lat": null,
+   "lng": null,
+   "approx": true
+  }
+ ]
+}
