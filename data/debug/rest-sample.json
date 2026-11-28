@@ -1,0 +1,515 @@
+{
+ "total": "208",
+ "pages": "104",
+ "items": [
+  {
+   "id": 9099,
+   "date": "2026-11-26T02:56:25",
+   "date_gmt": "2026-11-26T02:56:25",
+   "guid": {
+    "rendered": "https://bayareahoustonfoodlovers.com/?post_type=restaurant&#038;p=9099"
+   },
+   "modified": "2026-11-26T02:56:25",
+   "modified_gmt": "2026-11-26T02:56:25",
+   "slug": "kirby-ice-house-clear-lake",
+   "status": "publish",
+   "type": "restaurant",
+   "link": "https://bayareahoustonfoodlovers.com/restaurant/kirby-ice-house-clear-lake/",
+   "title": {
+    "rendered": "Kirby Ice House &#8211; Clear Lake"
+   },
+   "featured_media": 0,
+   "template": "",
+   "meta": {
+    "_acf_changed": false
+   },
+   "city": [
+    81
+   ],
+   "cuisine": [
+    142
+   ],
+   "dining-type": [],
+   "class_list": [
+    "post-9099",
+    "restaurant",
+    "type-restaurant",
+    "status-publish",
+    "hentry",
+    "city-clear-lake",
+    "cuisine-patio-bar"
+   ],
+   "acf": {
+    "business_address": {
+     "address": "Kirby Ice House - Clear Lake, Bay Area Boulevard, Houston, TX, USA",
+     "lat": 29.5516793,
+     "lng": -95.12472009999999,
+     "zoom": 14,
+     "place_id": "ChIJy6wNeQCdQIYR-VwzVygHsoI",
+     "name": "Kirby Ice House - Clear Lake",
+     "street_number": 530,
+     "street_name": "Bay Area Boulevard",
+     "street_name_short": "Bay Area Blvd",
+     "city": "Houston",
+     "state": "Texas",
+     "state_short": "TX",
+     "post_code": 77058,
+     "country": "United States",
+     "country_short": "US"
+    },
+    "business_number": "(832) 224-9009",
+    "business_website": "https://www.kirbyicehouse.com",
+    "discount": "",
+    "discount_description": "<b>10% OFF</b> Cardholders ticket only | Includes alcohol and special",
+    "place_id": "ChIJy6wNeQCdQIYR-VwzVygHsoI",
+    "logo": "",
+    "price_range": "$",
+    "menu_url": "",
+    "reservations_link": "",
+    "features": [
+     "Full Bar",
+     "Dog Friendly"
+    ],
+    "monthly_highlight_excerpt": ""
+   },
+   "_links": {
+    "self": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant/9099",
+      "targetHints": {
+       "allow": [
+        "GET"
+       ]
+      }
+     }
+    ],
+    "collection": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant"
+     }
+    ],
+    "about": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/types/restaurant"
+     }
+    ],
+    "version-history": [
+     {
+      "count": 1,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant/9099/revisions"
+     }
+    ],
+    "predecessor-version": [
+     {
+      "id": 9100,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant/9099/revisions/9100"
+     }
+    ],
+    "wp:attachment": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/media?parent=9099"
+     }
+    ],
+    "wp:term": [
+     {
+      "taxonomy": "city",
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/city?post=9099"
+     },
+     {
+      "taxonomy": "cuisine",
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine?post=9099"
+     },
+     {
+      "taxonomy": "dining-type",
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/dining-type?post=9099"
+     }
+    ],
+    "curies": [
+     {
+      "name": "wp",
+      "href": "https://api.w.org/{rel}",
+      "templated": true
+     }
+    ]
+   },
+   "_embedded": {
+    "wp:term": [
+     [
+      {
+       "id": 81,
+       "link": "https://bayareahoustonfoodlovers.com/city/clear-lake/",
+       "name": "Clear Lake",
+       "slug": "clear-lake",
+       "taxonomy": "city",
+       "acf": [],
+       "_links": {
+        "self": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/city/81",
+          "targetHints": {
+           "allow": [
+            "GET"
+           ]
+          }
+         }
+        ],
+        "collection": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/city"
+         }
+        ],
+        "about": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/taxonomies/city"
+         }
+        ],
+        "wp:post_type": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant?city=81"
+         }
+        ],
+        "curies": [
+         {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+         }
+        ]
+       }
+      }
+     ],
+     [
+      {
+       "id": 142,
+       "link": "https://bayareahoustonfoodlovers.com/cuisine/patio-bar/",
+       "name": "Patio Bar",
+       "slug": "patio-bar",
+       "taxonomy": "cuisine",
+       "acf": [],
+       "_links": {
+        "self": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine/142",
+          "targetHints": {
+           "allow": [
+            "GET"
+           ]
+          }
+         }
+        ],
+        "collection": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine"
+         }
+        ],
+        "about": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/taxonomies/cuisine"
+         }
+        ],
+        "wp:post_type": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant?cuisine=142"
+         }
+        ],
+        "curies": [
+         {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+         }
+        ]
+       }
+      }
+     ],
+     []
+    ]
+   }
+  },
+  {
+   "id": 9082,
+   "date": "2026-11-19T05:31:06",
+   "date_gmt": "2026-11-19T05:31:06",
+   "guid": {
+    "rendered": "https://bayareahoustonfoodlovers.com/?post_type=restaurant&#038;p=9082"
+   },
+   "modified": "2026-11-19T05:31:19",
+   "modified_gmt": "2026-11-19T05:31:19",
+   "slug": "anchor-bar-and-grill-bbq",
+   "status": "publish",
+   "type": "restaurant",
+   "link": "https://bayareahoustonfoodlovers.com/restaurant/anchor-bar-and-grill-bbq/",
+   "title": {
+    "rendered": "Anchor Bar and Grill &#038; BBQ"
+   },
+   "featured_media": 9085,
+   "template": "",
+   "meta": {
+    "_acf_changed": false
+   },
+   "city": [
+    89
+   ],
+   "cuisine": [
+    140,
+    141
+   ],
+   "dining-type": [],
+   "class_list": [
+    "post-9082",
+    "restaurant",
+    "type-restaurant",
+    "status-publish",
+    "has-post-thumbnail",
+    "hentry",
+    "city-kemah",
+    "cuisine-bbq",
+    "cuisine-southern"
+   ],
+   "acf": {
+    "business_address": {
+     "address": "Anchor bar and Grill, 5th Street, Kemah, TX, USA",
+     "lat": 29.5448466,
+     "lng": -95.0182974,
+     "zoom": 14,
+     "place_id": "ChIJK-UsBfdjP4YR961islBAyAE",
+     "name": "Anchor bar and Grill",
+     "street_number": 601,
+     "street_name": "5th Street",
+     "street_name_short": "5th St",
+     "city": "Kemah",
+     "state": "Texas",
+     "state_short": "TX",
+     "post_code": 77565,
+     "country": "United States",
+     "country_short": "US"
+    },
+    "business_number": "(346) 279-5837",
+    "business_website": "https://anchorbarandgrills.com/",
+    "discount": "",
+    "discount_description": "<b>10% OFF</b> Cardholders ticket only | Can be combined with specials",
+    "place_id": "ChIJK-UsBfdjP4YR961islBAyAE",
+    "logo": "",
+    "price_range": "$",
+    "menu_url": "",
+    "reservations_link": "",
+    "features": [
+     "Romantic",
+     "Family",
+     "Dine In",
+     "Full Bar",
+     "Dog Friendly",
+     "Take Out"
+    ],
+    "monthly_highlight_excerpt": ""
+   },
+   "_links": {
+    "self": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant/9082",
+      "targetHints": {
+       "allow": [
+        "GET"
+       ]
+      }
+     }
+    ],
+    "collection": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant"
+     }
+    ],
+    "about": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/types/restaurant"
+     }
+    ],
+    "version-history": [
+     {
+      "count": 2,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant/9082/revisions"
+     }
+    ],
+    "predecessor-version": [
+     {
+      "id": 9084,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant/9082/revisions/9084"
+     }
+    ],
+    "wp:featuredmedia": [
+     {
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/media/9085"
+     }
+    ],
+    "wp:attachment": [
+     {
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/media?parent=9082"
+     }
+    ],
+    "wp:term": [
+     {
+      "taxonomy": "city",
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/city?post=9082"
+     },
+     {
+      "taxonomy": "cuisine",
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine?post=9082"
+     },
+     {
+      "taxonomy": "dining-type",
+      "embeddable": true,
+      "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/dining-type?post=9082"
+     }
+    ],
+    "curies": [
+     {
+      "name": "wp",
+      "href": "https://api.w.org/{rel}",
+      "templated": true
+     }
+    ]
+   },
+   "_embedded": {
+    "wp:term": [
+     [
+      {
+       "id": 89,
+       "link": "https://bayareahoustonfoodlovers.com/city/kemah/",
+       "name": "Kemah",
+       "slug": "kemah",
+       "taxonomy": "city",
+       "acf": [],
+       "_links": {
+        "self": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/city/89",
+          "targetHints": {
+           "allow": [
+            "GET"
+           ]
+          }
+         }
+        ],
+        "collection": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/city"
+         }
+        ],
+        "about": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/taxonomies/city"
+         }
+        ],
+        "wp:post_type": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant?city=89"
+         }
+        ],
+        "curies": [
+         {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+         }
+        ]
+       }
+      }
+     ],
+     [
+      {
+       "id": 140,
+       "link": "https://bayareahoustonfoodlovers.com/cuisine/bbq/",
+       "name": "BBQ",
+       "slug": "bbq",
+       "taxonomy": "cuisine",
+       "acf": [],
+       "_links": {
+        "self": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine/140",
+          "targetHints": {
+           "allow": [
+            "GET"
+           ]
+          }
+         }
+        ],
+        "collection": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine"
+         }
+        ],
+        "about": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/taxonomies/cuisine"
+         }
+        ],
+        "wp:post_type": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant?cuisine=140"
+         }
+        ],
+        "curies": [
+         {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+         }
+        ]
+       }
+      },
+      {
+       "id": 141,
+       "link": "https://bayareahoustonfoodlovers.com/cuisine/southern/",
+       "name": "Southern",
+       "slug": "southern",
+       "taxonomy": "cuisine",
+       "acf": [],
+       "_links": {
+        "self": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine/141",
+          "targetHints": {
+           "allow": [
+            "GET"
+           ]
+          }
+         }
+        ],
+        "collection": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/cuisine"
+         }
+        ],
+        "about": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/taxonomies/cuisine"
+         }
+        ],
+        "wp:post_type": [
+         {
+          "href": "https://bayareahoustonfoodlovers.com/wp-json/wp/v2/restaurant?cuisine=141"
+         }
+        ],
+        "curies": [
+         {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+         }
+        ]
+       }
+      }
+     ],
+     []
+    ]
+   }
+  }
+ ]
+}

@@ -1,13 +1,12 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": null,
- "seed": true,
- "note": "Seed of the first 24 listings; the daily refresh replaces this with the full list.",
+ "refreshed": "2026-11-28T17:41:57.300Z",
+ "seed": false,
  "places": [
   {
    "id": "a-plate-from-paris-llc",
-   "name": "A Plate From Paris",
-   "city": "Catering",
+   "name": "A Plate From Paris LLC",
+   "city": "Catering/Various",
    "address": null,
    "cuisines": [
     "Cajun",
@@ -17,16 +16,38 @@
    "guests": null,
    "excludes": [],
    "kind": "catering",
-   "offer": "20% off catering (25% for military & first responders)",
-   "website": null,
+   "offer": "20% OFF [CATERING] of any catering services and food ( 25% OFF if military/first responder)!",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
    "url": "https://bayareahoustonfoodlovers.com/restaurant/a-plate-from-paris-llc/",
+   "approx": true,
    "lat": null,
-   "lng": null,
-   "approx": true
+   "lng": null
+  },
+  {
+   "id": "abu-omar-halal",
+   "name": "Abu Omar Halal",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "Mediterranean",
+    "Middle Eastern"
+   ],
+   "pct": 20,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "20% OFF Dine-in orders | 10% OFF to-go orders | Enter BAHFL20 when entered at kiosk or BAHFL10 when ordering through the app.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 747-3444",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/abu-omar-halal/",
+   "approx": true,
+   "lat": null,
+   "lng": null
   },
   {
    "id": "adriatic-cafe-league-city",
-   "name": "Adriatic Cafe",
+   "name": "Adriatic Cafe League City",
    "city": "League City",
    "address": "1804 FM 646 Rd F, League City, TX 77573",
    "cuisines": [
@@ -38,36 +59,59 @@
     "alcohol"
    ],
    "kind": "restaurant",
-   "offer": "10% off the total bill, up to 4 guests",
-   "website": "https://adriaticcafe.com",
+   "offer": "10% OFF on your total bill, up to four guests on one ticket. Not valid on alcohol.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 678-8112",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/adriatic-cafe-league-city/",
-   "lat": 29.4818,
-   "lng": -95.0715,
-   "approx": true
+   "approx": true,
+   "lat": null,
+   "lng": null
   },
   {
    "id": "aki-sushi-ramen",
    "name": "Aki Sushi & Ramen",
    "city": "League City",
-   "address": "Gulf Fwy S, League City, TX",
+   "address": null,
    "cuisines": [
-    "Japanese",
-    "Sushi"
+    "Japanese"
    ],
    "pct": 10,
    "guests": 4,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off your order, up to 4 guests",
-   "website": "https://akisushiramenlg.com",
+   "offer": "10% OFF your order | Up to 4 guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 738-1513",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/aki-sushi-ramen/",
+   "approx": true,
    "lat": null,
-   "lng": null,
-   "approx": true
+   "lng": null
+  },
+  {
+   "id": "anchor-bar-and-grill-bbq",
+   "name": "Anchor Bar and Grill & BBQ",
+   "city": "Kemah",
+   "address": null,
+   "cuisines": [
+    "BBQ",
+    "Southern",
+    "Bbq"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholders ticket only | Can be combined with specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 279-5837",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/anchor-bar-and-grill-bbq/",
+   "approx": true,
+   "lat": null,
+   "lng": null
   },
   {
    "id": "angelos-pizza-and-pasta-clear-lake",
-   "name": "Angelo's Pizza and Pasta",
+   "name": "Angelo’s Pizza and Pasta (Clear Lake)",
    "city": "Webster",
    "address": "400 W Bay Area Blvd, Webster, TX 77598",
    "cuisines": [
@@ -78,56 +122,38 @@
    "guests": 4,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off a group order, up to 4 guests",
-   "website": "https://angelospizza-pasta.com",
+   "offer": "10% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 332-2404",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/angelos-pizza-and-pasta-clear-lake/",
-   "lat": 29.5393,
-   "lng": -95.1268,
-   "approx": true
-  },
-  {
-   "id": "the-angry-chickz",
-   "name": "The Angry Chickz",
-   "city": "Clear Lake",
-   "address": "18207 Egret Bay Blvd, Houston, TX 77058",
-   "cuisines": [
-    "American",
-    "Chicken"
-   ],
-   "pct": 10,
-   "guests": null,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% off your total purchase",
-   "website": "https://angrychickz.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-angry-chickz/",
-   "lat": 29.5545,
-   "lng": -95.088,
-   "approx": true
+   "lat": 29.546054,
+   "lng": -95.13256,
+   "approx": false
   },
   {
    "id": "antoninis-subs-steaks-ii-texas-city",
-   "name": "Antonini's Subs & Steaks II",
+   "name": "Antonini’s Subs & Steaks II",
    "city": "Texas City",
-   "address": "Palmer Hwy, Texas City, TX",
+   "address": null,
    "cuisines": [
     "American",
     "Sandwiches"
    ],
    "pct": 10,
-   "guests": 1,
+   "guests": null,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off the cardholder's order",
-   "website": null,
+   "offer": "10% OFF on Cardholder’s order only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
    "url": "https://bayareahoustonfoodlovers.com/restaurant/antoninis-subs-steaks-ii-texas-city/",
+   "approx": true,
    "lat": null,
-   "lng": null,
-   "approx": true
+   "lng": null
   },
   {
    "id": "antonios-deer-park",
-   "name": "Antonio's Italian Grill",
+   "name": "Antonio’s (Deer Park)",
    "city": "Deer Park",
    "address": "1105 Center St, Deer Park, TX 77536",
    "cuisines": [
@@ -137,21 +163,542 @@
    "guests": null,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off a group order, no guest limit · BYOB",
-   "website": "https://antoniositaliangrill.com",
+   "offer": "10% OFF Group Order | No Guest Limit | BYOB",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 479-0605",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/antonios-deer-park/",
-   "lat": 29.6925,
-   "lng": -95.1232,
-   "approx": true
+   "lat": 29.701751,
+   "lng": -95.123737,
+   "approx": false
   },
   {
    "id": "aokicho-league-city-tx",
-   "name": "Aokicho",
+   "name": "Aokicho League City TX",
    "city": "League City",
    "address": "2800 Marina Bay Dr Suite A, League City, TX 77573",
    "cuisines": [
-    "Japanese",
-    "Sushi"
+    "Japanese"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF total ticket, up to four guests on one ticket. Not valid on alcohol or in combination with other discounts or specials.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4400",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/aokicho-league-city-tx/",
+   "lat": 29.5392,
+   "lng": -95.064857,
+   "approx": false
+  },
+  {
+   "id": "art-of-coffee-clear-lake",
+   "name": "Art of Coffee- Clear Lake",
+   "city": "Clear Lake",
+   "address": "1849 El Dorado Blvd, Clear Lake, TX 77062",
+   "cuisines": [
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to four Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 224-9117",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/art-of-coffee-clear-lake/",
+   "lat": 29.577181,
+   "lng": -95.122259,
+   "approx": false
+  },
+  {
+   "id": "art-of-coffee-kemah",
+   "name": "Art of Coffee- Kemah",
+   "city": "Kemah",
+   "address": "609 Bradford Ave, Kemah, TX 77565",
+   "cuisines": [
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to four Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 532-6371",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/art-of-coffee-kemah/",
+   "lat": 29.543527,
+   "lng": -95.018354,
+   "approx": false
+  },
+  {
+   "id": "athenas-corner",
+   "name": "Athena’s Corner",
+   "city": "Seabrook",
+   "address": "2900 E NASA Pkwy #310, Seabrook, TX 77586",
+   "cuisines": [
+    "Greek"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to four Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 309-9070",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/athenas-corner/",
+   "lat": 29.559762,
+   "lng": -95.038141,
+   "approx": false
+  },
+  {
+   "id": "bcubs-sauce",
+   "name": "B’Cubs Sauce",
+   "city": "Online",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "online",
+   "offer": "10% OFF [ONLINE] Total Purchase of Our Products Using Online Code BAHFL2024",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bcubs-sauce/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "bakehouse",
+   "name": "Bakehouse",
+   "city": "Friendswood",
+   "address": "622 S Friendswood Dr, Friendswood, TX 77546",
+   "cuisines": [
+    "Bakery",
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to four on one ticket.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 993-4130",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bakehouse/",
+   "lat": 29.527519,
+   "lng": -95.198821,
+   "approx": false
+  },
+  {
+   "id": "barcenas-mexican-restaurant-friendswood",
+   "name": "Barcenas Mexican Restaurant (Friendswood)",
+   "city": "Friendswood",
+   "address": "2200 W Bay Area Blvd, Friendswood, TX 77546",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF orders; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 648-4445",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-friendswood/",
+   "lat": 29.53447,
+   "lng": -95.159218,
+   "approx": false
+  },
+  {
+   "id": "barcenas-mexican-restaurant-la-marque",
+   "name": "Barcenas Mexican Restaurant (La Marque)",
+   "city": "La Marque",
+   "address": "11013 Delany Rd, La Marque, TX 77568",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF orders; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 908-9800",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-la-marque/",
+   "lat": 29.382956,
+   "lng": -95.020867,
+   "approx": false
+  },
+  {
+   "id": "barcenas-mexican-restaurant-league-city",
+   "name": "Barcenas Mexican Restaurant (League City)",
+   "city": "League City",
+   "address": "2660 Marina Bay Dr Suite#125, League City, TX 77573",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF orders; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4294",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-league-city/",
+   "lat": 29.535874,
+   "lng": -95.067756,
+   "approx": false
+  },
+  {
+   "id": "barcenas-mexican-restaurant-pearland",
+   "name": "Barcenas Mexican Restaurant (Pearland)",
+   "city": "Pearland",
+   "address": "1930 Pearland Pkwy Ste. 106, Pearland, TX 77581",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF orders; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 724-9005",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-pearland/",
+   "lat": 29.573815,
+   "lng": -95.263572,
+   "approx": false
+  },
+  {
+   "id": "barge-295-seabrook",
+   "name": "Barge 295 (Seabrook)",
+   "city": "Seabrook",
+   "address": "2613 ½ E NASA Pkwy, Seabrook, TX 77586",
+   "cuisines": [
+    "American",
+    "Draft House",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "crawfish",
+    "crab cakes"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF | Up to 4 Guests on the same ticket | Not valid on crawfish or crabcake",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-7603",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/barge-295-seabrook/",
+   "lat": 29.560195,
+   "lng": -95.034862,
+   "approx": false
+  },
+  {
+   "id": "bbs-tex-orleans-pearland",
+   "name": "BB’s Tex-Orleans (Pearland)",
+   "city": "Pearland",
+   "address": "9719 Broadway St, Pearland, TX 77584",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "832-425-2048",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bbs-tex-orleans-pearland/",
+   "lat": 29.554999,
+   "lng": -95.430712,
+   "approx": false
+  },
+  {
+   "id": "bbs-tex-orleans-webster",
+   "name": "BB’s Tex-Orleans (Webster)",
+   "city": "Webster",
+   "address": "1039 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 767-9644",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bbs-tex-orleans-webster/",
+   "lat": 29.541763,
+   "lng": -95.138527,
+   "approx": false
+  },
+  {
+   "id": "bennos-cajun-seafood-restaurant",
+   "name": "Benno’s Cajun Seafood Restaurant",
+   "city": "Galveston",
+   "address": "1212 Seawall Blvd, Galveston, TX 77550",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off on one ticket | Up to four guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 762-4621",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bennos-cajun-seafood-restaurant/",
+   "lat": 29.298271,
+   "lng": -94.777894,
+   "approx": false
+  },
+  {
+   "id": "bitewise",
+   "name": "Bitewise",
+   "city": "Delivery/Meal Prep",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "delivery",
+   "offer": "15% OFF [DELIVERY] on all orders. Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bitewise/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "boardwalk-icehouse",
+   "name": "Boardwalk Icehouse",
+   "city": "Kemah",
+   "address": null,
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests | Not valid on specials or in combination of other discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 339-7276",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/boardwalk-icehouse/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "boba-mama",
+   "name": "Boba Mama",
+   "city": "League City",
+   "address": "3311 FM Rd 518 East suite 101, League City, TX 77573",
+   "cuisines": [
+    "Smoothies"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on their total ticket Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4063",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/boba-mama/",
+   "lat": 29.52575,
+   "lng": -95.051795,
+   "approx": false
+  },
+  {
+   "id": "bonnies-donuts",
+   "name": "Bonnie’s Donuts",
+   "city": "League City",
+   "address": "2047 W Main St STE A4, League City, TX 77573",
+   "cuisines": [
+    "Donuts"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF your order, up to 4 guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 554-7655",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bonnies-donuts/",
+   "lat": 29.502025,
+   "lng": -95.117991,
+   "approx": false
+  },
+  {
+   "id": "boomerjacks-grill",
+   "name": "BoomerJack’s Grill",
+   "city": "Webster",
+   "address": "20961 Gulf Fwy, Webster, TX 77598",
+   "cuisines": [
+    "American",
+    "Sports Bar"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on food purchase | Up to 4 Guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 768-2649",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/boomerjacks-grill/",
+   "lat": 29.524213,
+   "lng": -95.126016,
+   "approx": false
+  },
+  {
+   "id": "brick-and-spoon-texas-city",
+   "name": "Brick and Spoon (Texas City)",
+   "city": "Texas City",
+   "address": "10000 Emmett F Lowry Expy Suite 1134, Texas City, TX 77591",
+   "cuisines": [
+    "American",
+    "Brunch"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Ticket | Up to 4 Guests | One Ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/brick-and-spoon-texas-city/",
+   "lat": 29.402928,
+   "lng": -95.023971,
+   "approx": false
+  },
+  {
+   "id": "bucks-pizza-clear-lake",
+   "name": "Buck’s Pizza (Clear Lake)",
+   "city": "Houston",
+   "address": "907 El Dorado Blvd, Houston, TX 77062",
+   "cuisines": [
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF [TAKEOUT] Dine In & Carry Out Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 474-2825",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bucks-pizza-clear-lake/",
+   "lat": 29.565996,
+   "lng": -95.134999,
+   "approx": false
+  },
+  {
+   "id": "buttermilk-sky-pie-shop",
+   "name": "Buttermilk Sky Pie Shop",
+   "city": "Friendswood",
+   "address": "700 Baybrook Mall Suite D103, Friendswood, TX 77546",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on your entire purchase Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 483-3010",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/buttermilk-sky-pie-shop/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "cafe-petra-greek-league-city",
+   "name": "Cafe Petra Greek",
+   "city": "League City",
+   "address": null,
+   "cuisines": [
+    "Greek",
+    "Lebanese"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 532-6196",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/cafe-petra-greek-league-city/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "chang-yai-thai-noodle-cafe",
+   "name": "Chang Yai Thai Noodle & Cafe",
+   "city": "Pasadena",
+   "address": "5409 Crenshaw Rd Suite #140, Pasadena, TX 77505",
+   "cuisines": [
+    "Thai"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF on your Cardholder’s order, one card per person",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 374-8526",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/chang-yai-thai-noodle-cafe/",
+   "lat": 29.638878,
+   "lng": -95.15829,
+   "approx": false
+  },
+  {
+   "id": "chuys-pasadena",
+   "name": "Chuy’s (Pasadena)",
+   "city": "Pasadena",
+   "address": "3525 East Sam Houston Pkwy S, Pasadena, TX 77505",
+   "cuisines": [
+    "Tex-Mex",
+    "Tex Mex"
    ],
    "pct": 10,
    "guests": 4,
@@ -160,92 +707,3032 @@
     "other offers"
    ],
    "kind": "restaurant",
-   "offer": "10% off the total ticket, up to 4 guests",
-   "website": "https://aokicho.net",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/aokicho-league-city-tx/",
-   "lat": 29.5452,
-   "lng": -95.0335,
-   "approx": true
+   "offer": "10% OFF ticket, up to 4 guests. Not valid on alcohol or in combination with other discounts or services.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 998-0400",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/chuys-pasadena/",
+   "lat": 29.659258,
+   "lng": -95.155748,
+   "approx": false
   },
   {
-   "id": "art-of-coffee-clear-lake",
-   "name": "Art of Coffee – Clear Lake",
-   "city": "Clear Lake",
-   "address": "1849 El Dorado Blvd, Houston, TX 77062",
+   "id": "chuys-webster",
+   "name": "Chuy’s (Webster)",
+   "city": "Webster",
+   "address": "20975 Gulf Fwy, Webster, TX 77598",
    "cuisines": [
-    "Cafe",
-    "Coffee"
+    "Tex-Mex",
+    "Tex Mex"
    ],
    "pct": 10,
    "guests": 4,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off for groups up to 4",
-   "website": "https://artofcoffee15.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/art-of-coffee-clear-lake/",
-   "lat": 29.5803,
-   "lng": -95.118,
-   "approx": true
+   "offer": "10% OFF Ticket | Up to 4 People Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 554-2489",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/chuys-webster/",
+   "lat": 29.523831,
+   "lng": -95.12577,
+   "approx": false
   },
   {
-   "id": "art-of-coffee-kemah",
-   "name": "Art of Coffee – Kemah",
-   "city": "Kemah",
-   "address": "609 Bradford Ave, Kemah, TX 77565",
+   "id": "citizen-rec",
+   "name": "Citizen Rec",
+   "city": "Webster",
+   "address": "19403 Gulf Fwy suite 400, Webster, TX 77598",
    "cuisines": [
-    "Cafe",
-    "Coffee"
+    "Australian"
+   ],
+   "pct": null,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": null,
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 591-4800",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/citizen-rec/",
+   "lat": 29.544995,
+   "lng": -95.145435,
+   "approx": false
+  },
+  {
+   "id": "city-cellars-htx",
+   "name": "City Cellars HTX",
+   "city": "Houston",
+   "address": null,
+   "cuisines": [
+    "Seafood",
+    "Wine Bar"
    ],
    "pct": 10,
    "guests": 4,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off for groups up to 4",
-   "website": "https://artofcoffee15.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/art-of-coffee-kemah/",
-   "lat": 29.5428,
-   "lng": -95.0205,
-   "approx": true
+   "offer": "10% OFF Cardholder’s ticket | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 715-5082",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/city-cellars-htx/",
+   "approx": true,
+   "lat": null,
+   "lng": null
   },
   {
-   "id": "athenas-corner",
-   "name": "Athena's Corner",
-   "city": "Seabrook",
-   "address": "2900 E NASA Pkwy #310, Seabrook, TX 77586",
-   "cuisines": [
-    "Greek",
-    "Mediterranean"
-   ],
+   "id": "clear-creek-winery-distillery",
+   "name": "Clear Creek Winery & Distillery",
+   "city": "Bay Area",
+   "address": null,
+   "cuisines": [],
    "pct": 10,
-   "guests": 4,
+   "guests": 2,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "10% off for groups up to 4",
-   "website": "https://athenascornertx.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/athenas-corner/",
-   "lat": 29.556,
-   "lng": -95.0255,
-   "approx": true
+   "offer": "10% off everything | Up to 2 people Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 334-8300",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/clear-creek-winery-distillery/",
+   "approx": true,
+   "lat": null,
+   "lng": null
   },
   {
-   "id": "bcubs-sauce",
-   "name": "B'Cubs Sauce",
-   "city": "Online",
+   "id": "clutch-city-cluckers",
+   "name": "Clutch City Cluckers",
+   "city": "Friendswood",
    "address": null,
    "cuisines": [
     "American",
-    "Sauces"
+    "Food Truck",
+    "Halal",
+    "Wings"
+   ],
+   "pct": 20,
+   "guests": null,
+   "excludes": [],
+   "kind": "delivery",
+   "offer": "20% OFF entire menu! Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 279-6979",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/clutch-city-cluckers/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "cool-cow-creamery-kemah",
+   "name": "Cool Cow Creamery (Kemah)",
+   "city": "Kemah",
+   "address": "609 Bradford Ave Unit 111, Kemah, TX 77565",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-6393",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/cool-cow-creamery-kemah/",
+   "lat": 29.543527,
+   "lng": -95.018354,
+   "approx": false
+  },
+  {
+   "id": "coopers-landing-friendswood",
+   "name": "Cooper’s Landing Friendswood",
+   "city": "Friendswood",
+   "address": "804 S Friendswood Dr, Friendswood, TX 77546",
+   "cuisines": [
+    "American",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF at both restaurants on one ticket, up to four guests. Not valid on alcohol or combination with other specials or discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 993-4185",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/coopers-landing-friendswood/",
+   "lat": 29.524969,
+   "lng": -95.19577,
+   "approx": false
+  },
+  {
+   "id": "coopers-landing-galveston",
+   "name": "Cooper’s Landing Galveston",
+   "city": "Galveston",
+   "address": "11150 Termini-San Luis Pass Rd, Galveston, TX 77554",
+   "cuisines": [
+    "American",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF at both restaurants on one ticket, up to four guests. Not valid on alcohol or combination with other specials or discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 539-5534",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/coopers-landing-galveston/",
+   "lat": 29.240593,
+   "lng": -94.877634,
+   "approx": false
+  },
+  {
+   "id": "crafty-crab-lc",
+   "name": "Crafty Crab LC",
+   "city": "League City",
+   "address": "112 Gulf Fwy N, League City, TX 77573",
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests | Cannot be used on alcohol or King Crab",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 849-9000",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/crafty-crab-lc/",
+   "lat": 29.50378,
+   "lng": -95.114006,
+   "approx": false
+  },
+  {
+   "id": "crazy-alans-swamp-shack-baybrook-and-kemah",
+   "name": "Crazy Alan’s Swamp Shack Baybrook and Kemah",
+   "city": "Friendswood",
+   "address": "1330 W Bay Area Blvd, Friendswood, TX 77546",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s food order | Not valid on boiled items, discounted items or drinks | Not valid on alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 284-4895",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/crazy-alans-swamp-shack-baybrook-and-kemah/",
+   "lat": 29.538912,
+   "lng": -95.146262,
+   "approx": false
+  },
+  {
+   "id": "cuban-cafe-baytown",
+   "name": "Cuban Cafe (Baytown)",
+   "city": "Baytown",
+   "address": "4232 Decker Dr, Baytown, TX 77520",
+   "cuisines": [
+    "Sandwiches"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 424-2233",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/cuban-cafe-baytown/",
+   "lat": 29.769621,
+   "lng": -95.01183,
+   "approx": false
+  },
+  {
+   "id": "cuban-cafe-deer-park",
+   "name": "Cuban Cafe (Deer Park)",
+   "city": "Deer Park",
+   "address": "1625 Center St, Deer Park, TX 77536",
+   "cuisines": [
+    "Sandwiches"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 429-3273",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/cuban-cafe-deer-park/",
+   "lat": 29.697348,
+   "lng": -95.12363,
+   "approx": false
+  },
+  {
+   "id": "the-cuban-cafe",
+   "name": "Cuban Cafe (Kemah)",
+   "city": "Kemah",
+   "address": null,
+   "cuisines": [
+    "Sandwiches"
+   ],
+   "pct": 15,
+   "guests": 1,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholders meal Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4412",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-cuban-cafe/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "damn-fine-coffee-and-fried-pies-seabrook",
+   "name": "Damn Fine Coffee and Fried Pies (Seabrook)",
+   "city": "Seabrook",
+   "address": "910 Hall Ave, Seabrook, TX 77586",
+   "cuisines": [
+    "Bakery",
+    "Cafe"
    ],
    "pct": 10,
    "guests": null,
    "excludes": [],
-   "kind": "online",
-   "offer": "10% off online orders with the card's online code",
-   "website": null,
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/bcubs-sauce/",
+   "kind": "restaurant",
+   "offer": "10% OFF Group Orders Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 205-6273",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/damn-fine-coffee-and-fried-pies-seabrook/",
+   "lat": 29.559213,
+   "lng": -95.023441,
+   "approx": false
+  },
+  {
+   "id": "daniels-meat-market-and-restaurant",
+   "name": "Daniel’s Meat Market and Restaurant",
+   "city": "Baytown",
+   "address": "6010 Thompson Rd, Baytown, TX 77521",
+   "cuisines": [
+    "American",
+    "Sandwiches"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on total purchase, up to four guests on one ticket.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 424-8612",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/daniels-meat-market-and-restaurant/",
+   "lat": 29.78714,
+   "lng": -95.031816,
+   "approx": false
+  },
+  {
+   "id": "delicias-restaurant",
+   "name": "Delicias Restaurant",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "Guatemalan",
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Not valid with other specials or discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 957-9855",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/delicias-restaurant/",
+   "approx": true,
    "lat": null,
-   "lng": null,
-   "approx": true
+   "lng": null
+  },
+  {
+   "id": "delicias-sweet-2",
+   "name": "Delicias Sweet",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "Sweets"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Not valid on specials or discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 483-0051",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/delicias-sweet-2/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "dickinson-bar-b-que-southern-comfort",
+   "name": "Dickinson Bar B Que & Southern Comfort",
+   "city": "Dickinson",
+   "address": "2111 FM 517 Rd E, Dickinson, TX 77539",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "happy hour",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on one ticket, up to four guests. Regular priced menu items only. Not valid on alcohol, specials, happy hour or in combination with other discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 534-2500",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/dickinson-bar-b-que-southern-comfort/",
+   "lat": 29.460069,
+   "lng": -95.059364,
+   "approx": false
+  },
+  {
+   "id": "donutnv-webster",
+   "name": "DonutNV- Webster",
+   "city": "Houston",
+   "address": null,
+   "cuisines": [
+    "Donuts"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on total purchase Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/donutnv-webster/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "double-bayou-crawfish-farm-boil-house-restaurant",
+   "name": "Double Bayou Crawfish Farm & Boil House Restaurant",
+   "city": "Anahuac",
+   "address": "278 Pipeyard Rd, Anahuac, TX 77514",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on Cardholder’s ticket | Cash Only",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 261-7030",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/double-bayou-crawfish-farm-boil-house-restaurant/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "durbs-restaurant",
+   "name": "Durb’s Restaurant",
+   "city": "League City",
+   "address": "109 Meadow Pkwy ste b, League City, TX 77573",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "to-go",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to four on one ticket | Discount not valid on to-go orders or in combination with other discounts or specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 409-1791",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/durbs-restaurant/",
+   "lat": 29.525278,
+   "lng": -95.054721,
+   "approx": false
+  },
+  {
+   "id": "dutchman-grill-oyster-bar",
+   "name": "Dutchman Grill & Oyster Bar",
+   "city": "Seabrook",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 941-9024",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/dutchman-grill-oyster-bar/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "eat-thai-restaurant",
+   "name": "Eat Thai Restaurant",
+   "city": "Webster",
+   "address": "565 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Thai"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF on Cardholder’s order, only. Not valid in combination with other specials or discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 525-4895",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/eat-thai-restaurant/",
+   "lat": 29.544689,
+   "lng": -95.133939,
+   "approx": false
+  },
+  {
+   "id": "eculent-liquid-lab",
+   "name": "Eculent Liquid Lab",
+   "city": "Bay Area",
+   "address": null,
+   "cuisines": [],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off cardholder’s ticket | Up to 2 guests | Not valid on alcohol or in combination with other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 429-4311",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/eculent-liquid-lab/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "eds-bistro",
+   "name": "Ed’s Bistro",
+   "city": "La Porte",
+   "address": "102 W Main St, La Porte, TX 77571",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF on entree Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 402-5200",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/eds-bistro/",
+   "lat": 29.665573,
+   "lng": -95.019361,
+   "approx": false
+  },
+  {
+   "id": "el-jardin-mexican-restaurant",
+   "name": "El Jardin Mexican Restaurant",
+   "city": "Houston",
+   "address": "7849 Harrisburg Blvd, Houston, TX 77012",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 921-3633",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/el-jardin-mexican-restaurant/",
+   "lat": 29.73052,
+   "lng": -95.28517,
+   "approx": false
+  },
+  {
+   "id": "estebans-cafe-y-cantina-league-city",
+   "name": "Esteban’s Cafe y Cantina (League City)",
+   "city": "League City",
+   "address": "402 W Main St, League City, TX 77573",
+   "cuisines": [
+    "Mexican",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "catering"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order; Includes To-Go Orders | Not valid on family packs, catering packages or banquet. Not valid on alcohol.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 332-4195",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/estebans-cafe-y-cantina-league-city/",
+   "lat": 29.506691,
+   "lng": -95.099464,
+   "approx": false
+  },
+  {
+   "id": "fish-and-chips-houston",
+   "name": "Fish and Chips Houston",
+   "city": "Kemah",
+   "address": "609 Bradford Ave #109, Kemah, TX 77565",
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on ticket | Up to 4 Guests, one ticket Not valid on alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4073",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/fish-and-chips-houston/",
+   "lat": 29.543527,
+   "lng": -95.018354,
+   "approx": false
+  },
+  {
+   "id": "fish-company-taco",
+   "name": "Fish Company Taco",
+   "city": "Galveston",
+   "address": "1914 23rd St, Galveston, TX 77550",
+   "cuisines": [
+    "Mexican",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on all orders Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/fish-company-taco/",
+   "lat": 29.292073,
+   "lng": -94.789172,
+   "approx": false
+  },
+  {
+   "id": "flayva-bun",
+   "name": "Flayva & Bun",
+   "city": "La Marque",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Sandwiches",
+    "Wings"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF your order | Up to 4 guests | One ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 440-8387",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/flayva-bun/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "floyds-cajun-seafood-house-pearland",
+   "name": "Floyd’s Cajun Seafood House- Pearland",
+   "city": "Pearland",
+   "address": "1300 Broadway St, Pearland, TX 77581",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "crawfish"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF [TAKEOUT] when dining solo; 10% OFF a ticket with two or more guests | Valid on to-go orders | Not valid on alcohol or with other specials/discounts | Not valid on crawfish or any combos with crawfish.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 993-8385",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/floyds-cajun-seafood-house-pearland/",
+   "lat": 29.543288,
+   "lng": -95.223438,
+   "approx": false
+  },
+  {
+   "id": "floyds-cajun-seafood-house-webster",
+   "name": "Floyd’s Cajun Seafood House- Webster",
+   "city": "Webster",
+   "address": "20760 Gulf Fwy, Webster, TX 77598",
+   "cuisines": [
+    "Cajun",
+    "Seafood"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "crawfish"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF [TAKEOUT] when dining solo; 10% OFF a ticket with two or more guests | Valid on to-go orders | Not valid on alcohol or with other specials/discounts | Not valid on crawfish or any combos with crawfish.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 332-7474",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/floyds-cajun-seafood-house-webster/",
+   "lat": 29.526701,
+   "lng": -95.129551,
+   "approx": false
+  },
+  {
+   "id": "frenchies-italian-restaurant",
+   "name": "Frenchie’s Italian Restaurant",
+   "city": "Houston",
+   "address": "1041 E NASA Pkwy, Houston, TX 77058",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Frenchie’s Italian Restaurant",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 486-7144",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/frenchies-italian-restaurant/",
+   "lat": 29.553844,
+   "lng": -95.082371,
+   "approx": false
+  },
+  {
+   "id": "galveston-bagel-company",
+   "name": "Galveston Bagel Company",
+   "city": "Galveston",
+   "address": null,
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 974-4854",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/galveston-bagel-company/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "galveston-bay-brewing",
+   "name": "Galveston Bay Brewing",
+   "city": "Clear Lake Shores",
+   "address": "902 Marina Bay Dr, Clear Lake Shores, TX 77565",
+   "cuisines": [
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on Food and Alcohol Orders; Groups up to 4",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 339-3210",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/galveston-bay-brewing/",
+   "lat": 29.540731,
+   "lng": -95.031125,
+   "approx": false
+  },
+  {
+   "id": "gilhooleys-restaurant-and-oyster-bar",
+   "name": "Gilhooley’s Restaurant and Oyster Bar",
+   "city": "San Leon",
+   "address": null,
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 2 guests | Not valid on alcohol or in combination with other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 339-3813",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/gilhooleys-restaurant-and-oyster-bar/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "gios-flying-pizza-and-pasta",
+   "name": "Gio’s Flying Pizza and Pasta",
+   "city": "Dickinson",
+   "address": null,
+   "cuisines": [
+    "Italian",
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF your order | Up to 4 guests | Not valid on alcohol or other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 337-0107",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/gios-flying-pizza-and-pasta/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "good-karma-bowls",
+   "name": "Good Karma Bowls",
+   "city": "League City",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on tickets up to four guests on one ticket.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/good-karma-bowls/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "gordon-street-tavern",
+   "name": "Gordon Street Tavern",
+   "city": "Alvin",
+   "address": "114 N Gordon St, Alvin, TX 77511",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF of groups up to 4, one ticket, no split tickets. Not valid on alcohol or in combination with specials or other discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 968-7402",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/gordon-street-tavern/",
+   "lat": 29.423978,
+   "lng": -95.244014,
+   "approx": false
+  },
+  {
+   "id": "gunslinger-salsa",
+   "name": "Gunslinger Salsa",
+   "city": "Online",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF your purchase Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/gunslinger-salsa/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "hb-mexican-kitchen",
+   "name": "HB Mexican Kitchen",
+   "city": "League City",
+   "address": "2508 Gulf Fwy S SUITE 102, League City, TX 77573",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on up to four guests on one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 678-8099",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/hb-mexican-kitchen/",
+   "lat": 29.473466,
+   "lng": -95.095821,
+   "approx": false
+  },
+  {
+   "id": "here-ya-geaux",
+   "name": "Here-Ya-Geaux",
+   "city": "Delivery Service",
+   "address": null,
+   "cuisines": [
+    "Cajun"
+   ],
+   "pct": null,
+   "guests": null,
+   "excludes": [],
+   "kind": "delivery",
+   "offer": null,
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/here-ya-geaux/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "himalayan-taj-clear-lake",
+   "name": "Himalayan Taj (Clear Lake)",
+   "city": "Houston",
+   "address": "1425 NASA Road 1, Houston, TX 77058",
+   "cuisines": [
+    "Indian"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 406-7079",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/himalayan-taj-clear-lake/",
+   "lat": 29.548685,
+   "lng": -95.098347,
+   "approx": false
+  },
+  {
+   "id": "hoppes-grill-league-city",
+   "name": "Hoppe’s Grill League City",
+   "city": "League City",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order | Show your BAHFL card when you are seated to receive a FREE order of seasoned chips, creamy queso and fresh salsa",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 724-1846",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/hoppes-grill-league-city/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "hoppes-grill-texas-city",
+   "name": "Hoppe’s Grill Texas City",
+   "city": "Texas City",
+   "address": "10000 Emmett F Lowry Expy, Texas City, TX 77591",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order | Show your BAHFL card when you are seated to receive a FREE order of seasoned chips, creamy queso and fresh salsa",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 217-7876",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/hoppes-grill-texas-city/",
+   "lat": 29.402928,
+   "lng": -95.023971,
+   "approx": false
+  },
+  {
+   "id": "hubcap-grill-santa-fe",
+   "name": "Hubcap Grill – Santa Fe",
+   "city": "Santa Fe",
+   "address": "12405 FM1764, Santa Fe, TX 77510",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF up to four guests on one ticket. Not valid on alcohol or to-go orders.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 440-9311",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/hubcap-grill-santa-fe/",
+   "lat": 29.390975,
+   "lng": -95.088304,
+   "approx": false
+  },
+  {
+   "id": "hunsa-thai-kitchen-seabrook",
+   "name": "Hunsa Thai Kitchen (Seabrook)",
+   "city": "Seabrook",
+   "address": "4622 E NASA Pkwy, Seabrook, TX 77586",
+   "cuisines": [
+    "Thai"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order, only. Not valid in combination with other specials or discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 532-6339",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/hunsa-thai-kitchen-seabrook/",
+   "lat": 29.566707,
+   "lng": -95.059525,
+   "approx": false
+  },
+  {
+   "id": "hyde-park-webster",
+   "name": "Hyde Park (Webster)",
+   "city": "Webster",
+   "address": "247 E NASA Pkwy, Webster, TX 77598",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF Order | Not valid on alcohol Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 932-5768",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/hyde-park-webster/",
+   "lat": 29.538596,
+   "lng": -95.117042,
+   "approx": false
+  },
+  {
+   "id": "iguana-ranas-cantina-seabrook",
+   "name": "Iguana Ranas Cantina- Seabrook",
+   "city": "Seabrook",
+   "address": "2900 E NASA Pkwy, Seabrook, TX 77586",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on one ticket, up to 4 people | Not valid on alcohol or in conjunction with specials or other discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 864-2855",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/iguana-ranas-cantina-seabrook/",
+   "lat": 29.559762,
+   "lng": -95.038141,
+   "approx": false
+  },
+  {
+   "id": "iguana-ranas-cantina-pearland",
+   "name": "Iguana Ranas Cantina-Pearland",
+   "city": "Pearland",
+   "address": "2536 S Grand Blvd, Pearland, TX 77581",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on one ticket, up to 4 people | Not valid on alcohol or in conjunction with specials or other discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 230-4878",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/iguana-ranas-cantina-pearland/",
+   "lat": 29.561113,
+   "lng": -95.283876,
+   "approx": false
+  },
+  {
+   "id": "indies-coffee-bar-speakeasy",
+   "name": "Indies Coffee Bar & Speakeasy",
+   "city": "Galveston",
+   "address": "1813 61st St, Galveston, TX 77551",
+   "cuisines": [
+    "Cafe",
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF on total purchase, excluding alcohol.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 900-1194",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/indies-coffee-bar-speakeasy/",
+   "lat": 29.282421,
+   "lng": -94.834649,
+   "approx": false
+  },
+  {
+   "id": "ishtia",
+   "name": "Ishtia",
+   "city": "Bay Area",
+   "address": null,
+   "cuisines": [],
+   "pct": null,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": null,
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 429-4311",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/ishtia/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "jackies-bar-and-grill-kemah",
+   "name": "Jackie’s Bar and Grill (Kemah)",
+   "city": "Kemah",
+   "address": "1053 Marina Bay Dr, Kemah, TX 77565",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "crawfish"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Not Valid on Crawfish, Alcohol or Specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 864-2459",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/jackies-bar-and-grill-kemah/",
+   "lat": 29.540617,
+   "lng": -95.031125,
+   "approx": false
+  },
+  {
+   "id": "jeffs-bagel-run",
+   "name": "Jeff’s Bagel Run",
+   "city": "Clear Lake",
+   "address": "923 Bay Area Blvd, Houston, TX 77058",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF full order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 786-1941",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/jeffs-bagel-run/",
+   "lat": 29.553966,
+   "lng": -95.121704,
+   "approx": false
+  },
+  {
+   "id": "joe-lees-seafood-kitchen-kemah",
+   "name": "Joe Lee’s Seafood Kitchen (Kemah)",
+   "city": "Kemah",
+   "address": "1108 Marina Bay Dr, Kemah, TX 77565",
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 535-0148",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/joe-lees-seafood-kitchen-kemah/",
+   "lat": 29.540778,
+   "lng": -95.034261,
+   "approx": false
+  },
+  {
+   "id": "johnaes-kitchen",
+   "name": "Johnae’s Kitchen",
+   "city": "Texas City",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "catering",
+   "offer": "10% OFF [CATERING] on catering orders $500 and more; 25% OFF on your bridal shower and rehearsal dinners if you book your wedding catering with Johnae’s Kitchen",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/johnaes-kitchen/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "kals-joint",
+   "name": "Kal’s Joint",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "Italian",
+    "Lebanese",
+    "Mediterranean"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests | Not valid on alcohol or other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 987-5272",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/kals-joint/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "kemah-steak-company",
+   "name": "Kemah Steak Company",
+   "city": "Kemah",
+   "address": "707 Bradford Ave, Kemah, TX 77565",
+   "cuisines": [
+    "Steakhouse"
+   ],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on food orders, up to 2 guests on one ticket | Not valid on alcohol or specialty steaks",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 334-9463",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/kemah-steak-company/",
+   "lat": 29.542548,
+   "lng": -95.018171,
+   "approx": false
+  },
+  {
+   "id": "kirby-ice-house-clear-lake",
+   "name": "Kirby Ice House – Clear Lake",
+   "city": "Clear Lake",
+   "address": null,
+   "cuisines": [
+    "Patio Bar"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholders ticket only | Includes alcohol and special",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 224-9009",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/kirby-ice-house-clear-lake/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "kolache-factory-league-city",
+   "name": "Kolache Factory (League City)",
+   "city": "League City",
+   "address": "306 Gulf Fwy N, League City, TX 77573",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 784-0010",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/kolache-factory-league-city/",
+   "lat": 29.505437,
+   "lng": -95.114988,
+   "approx": false
+  },
+  {
+   "id": "kolache-shoppe",
+   "name": "Kolache Shoppe",
+   "city": "Pearland",
+   "address": "11940 Broadway St Suite 170, Pearland, TX 77584",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 30,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "30% OFF on order PLUS FOUR FREE small savory or fruit filled kolaches (excluding nutella) from March 4 – March 7 and AFTER March 7, 20% OFF any purchase the rest of the month of March.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 809-3371",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/kolache-shoppe/",
+   "lat": 29.555345,
+   "lng": -95.405822,
+   "approx": false
+  },
+  {
+   "id": "koops-bbq-kitchen-and-catering-galveston",
+   "name": "Koop’s BBQ Kitchen and Catering (Galveston)",
+   "city": "Galveston",
+   "address": "4501 Broadway Avenue J, Galveston, TX 77550",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 539-0059",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/koops-bbq-kitchen-and-catering-galveston/",
+   "lat": 29.293403,
+   "lng": -94.817261,
+   "approx": false
+  },
+  {
+   "id": "la-catrina-taqueria-cantina",
+   "name": "La Catrina Taqueria & Cantina",
+   "city": "Friendswood",
+   "address": null,
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 993-4180",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/la-catrina-taqueria-cantina/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "la-cocina-local-catering-custom-meals",
+   "name": "La Cocina (Local Catering & Custom Meals)",
+   "city": "Galveston",
+   "address": "1506 39th St, Galveston, TX 77550",
+   "cuisines": [
+    "American",
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF [CATERING] anything in the store",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/la-cocina-local-catering-custom-meals/",
+   "lat": 29.290584,
+   "lng": -94.808713,
+   "approx": false
+  },
+  {
+   "id": "la-costa-seafood-grill-alvin",
+   "name": "La Costa Seafood Grill (Alvin)",
+   "city": "Alvin",
+   "address": null,
+   "cuisines": [
+    "Mexican",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF groups up to four, not valid on alcohol, seafood boils or dessert",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 824-4384",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/la-costa-seafood-grill-alvin/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "las-anitas-mexican-restaurant",
+   "name": "Las Anita’s Mexican Restaurant",
+   "city": "Seabrook",
+   "address": null,
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Includes alcohol | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 326-2200",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/las-anitas-mexican-restaurant/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "legends-sports-grill",
+   "name": "Legends Sports Grill",
+   "city": "League City",
+   "address": "6011 W Main St b106, League City, TX 77573",
+   "cuisines": [
+    "Sports Bar"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF your order | Up to 4 guests | Not valid on alcohol or other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 932-3974",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/legends-sports-grill/",
+   "lat": 29.489003,
+   "lng": -95.158144,
+   "approx": false
+  },
+  {
+   "id": "lobster-beer",
+   "name": "Lobster & Beer",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 1,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholders order | Includes Alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-2131",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lobster-beer/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "local-dogs",
+   "name": "Local Dogs",
+   "city": "Galveston",
+   "address": "1325 Mike Gaido Blvd, Galveston, TX 77550",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF your order | Up to 4 guests | Not valid on alcohol or other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 333-0604",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/local-dogs/",
+   "lat": 29.291979,
+   "lng": -94.809338,
+   "approx": false
+  },
+  {
+   "id": "locals-kitchen-and-market",
+   "name": "Locals Kitchen and Market",
+   "city": "Friendswood",
+   "address": "607 S Friendswood Dr STE 6, Friendswood, TX 77546",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Total Purchase, excluding wine Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 817-0226",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/locals-kitchen-and-market/",
+   "lat": 29.526808,
+   "lng": -95.19778,
+   "approx": false
+  },
+  {
+   "id": "lorenas-wine-bar",
+   "name": "Lorena’s Wine Bar",
+   "city": "Houston",
+   "address": null,
+   "cuisines": [
+    "Desserts",
+    "Small Bites",
+    "Wine Bar"
+   ],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Up to 2 guests | Includes alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 809-3972",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lorenas-wine-bar/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "lukas-bbq-steakhouse-clear-lake",
+   "name": "Lukas BBQ Steakhouse (Clear Lake)",
+   "city": "Houston",
+   "address": "17052 Saturn Ln, Houston, TX 77058",
+   "cuisines": [
+    "American",
+    "Steakhouse"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF [TAKEOUT] Dine In & To Go No limit on Guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 286-8669",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lukas-bbq-steakhouse-clear-lake/",
+   "lat": 29.559701,
+   "lng": -95.112681,
+   "approx": false
+  },
+  {
+   "id": "lunas-baytown",
+   "name": "Luna’s Baytown",
+   "city": "Baytown",
+   "address": "730 W Cedar Bayou Lynchburg Rd, Baytown, TX 77521",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on in-house orders only; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 421-5661",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lunas-baytown/",
+   "lat": 29.777715,
+   "lng": -94.9761,
+   "approx": false
+  },
+  {
+   "id": "lunas-friendswood",
+   "name": "Luna’s Friendswood",
+   "city": "Friendswood",
+   "address": "704 W Parkwood Ave, Friendswood, TX 77546",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on in-house orders only; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lunas-friendswood/",
+   "lat": 29.506646,
+   "lng": -95.191365,
+   "approx": false
+  },
+  {
+   "id": "lunas-mexican-restaurant-league-city",
+   "name": "Luna’s Mexican Restaurant – League City",
+   "city": "League City",
+   "address": "6555 South Shore Blvd, League City, TX 77573",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on in-house orders only; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 334-0300",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lunas-mexican-restaurant-league-city/",
+   "lat": 29.50603,
+   "lng": -95.042933,
+   "approx": false
+  },
+  {
+   "id": "lunas-mexican-restaurant-texas-city",
+   "name": "Luna’s Mexican Restaurant – Texas City",
+   "city": "Texas City",
+   "address": "9300 Emmett F Lowry Expy STE 168, Texas City, TX 77591",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "to-go"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on in-house orders only; not valid on alcohol or to-go purchases; up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 986-7919",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/lunas-mexican-restaurant-texas-city/",
+   "lat": 29.401345,
+   "lng": -95.01781,
+   "approx": false
+  },
+  {
+   "id": "mac-ies-on-23rd",
+   "name": "MAC-IES on 23rd",
+   "city": "Galveston",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% off Cardholder’s order | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 370-4540",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mac-ies-on-23rd/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "mac-ies-on-broadway",
+   "name": "MAC-IES on Broadway",
+   "city": "Galveston",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% Off Cardholder’s order | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 295-4051",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mac-ies-on-broadway/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "maggianos-little-italy-friendswood",
+   "name": "Maggiano’s Little Italy (Friendswood)",
+   "city": "Friendswood",
+   "address": "700 Baybrook Mall G120, Friendswood, TX 77546",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 15,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 282-9729",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/maggianos-little-italy-friendswood/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "magnolia-cajun-comfort-pearland",
+   "name": "Magnolia Cajun Comfort (Pearland)",
+   "city": "Pearland",
+   "address": "1807 Broadway St, Pearland, TX 77581",
+   "cuisines": [
+    "Cajun"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 229-4384",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/magnolia-cajun-comfort-pearland/",
+   "lat": 29.547938,
+   "lng": -95.237428,
+   "approx": false
+  },
+  {
+   "id": "main-st-bistro",
+   "name": "Main St Bistro",
+   "city": "League City",
+   "address": "100 Perkins Ave, League City, TX 77573",
+   "cuisines": [
+    "American",
+    "French"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s food order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 332-8800",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/main-st-bistro/",
+   "lat": 29.51004,
+   "lng": -95.092624,
+   "approx": false
+  },
+  {
+   "id": "mamacitas-mexican-restaurant",
+   "name": "Mamacita’s Mexican Restaurant",
+   "city": "Webster",
+   "address": "515 E Nasa Rd 1, Webster, TX 77598",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 332-5362",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mamacitas-mexican-restaurant/",
+   "lat": 29.541399,
+   "lng": -95.113221,
+   "approx": false
+  },
+  {
+   "id": "mamaritas-mexican-restaurant",
+   "name": "Mamarita’s Mexican Restaurant",
+   "city": "Pasadena",
+   "address": "7325 Spencer Hwy, Pasadena, TX 77505",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 476-9545",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mamaritas-mexican-restaurant/",
+   "lat": 29.663661,
+   "lng": -95.126866,
+   "approx": false
+  },
+  {
+   "id": "marais",
+   "name": "Marais",
+   "city": "Dickinson",
+   "address": "2015 FM 517 Rd E, Dickinson, TX 77539",
+   "cuisines": [
+    "American",
+    "Cajun"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "happy hour",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on one ticket, up to four guests. Regular priced menu items only. Not valid on alcohol, specials, happy hour or in combination with other discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 534-1986",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/marais/",
+   "lat": 29.459712,
+   "lng": -95.059988,
+   "approx": false
+  },
+  {
+   "id": "marios-pizza-pasta-seabrook",
+   "name": "Mario’s Pizza & Pasta Seabrook",
+   "city": "Seabrook",
+   "address": "2100 E NASA Pkwy #100, Seabrook, TX 77586",
+   "cuisines": [
+    "Italian",
+    "Pizza"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "to-go",
+    "delivery"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s entrée | Dine-In or Carry-Out Orders | Excludes Delivery",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 474-5103",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/marios-pizza-pasta-seabrook/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "mediterraneo-market-cafe-clear-lake",
+   "name": "Mediterraneo Market & Cafe (Clear Lake)",
+   "city": "Houston",
+   "address": "1400 NASA Road 1 suite d, Houston, TX 77058",
+   "cuisines": [
+    "Greek",
+    "Middle Eastern"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Order | Up to 4 Guests Not Valid on Alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 333-3180",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mediterraneo-market-cafe-clear-lake/",
+   "lat": 29.548399,
+   "lng": -95.098256,
+   "approx": false
+  },
+  {
+   "id": "mias-table",
+   "name": "Mia’s Table",
+   "city": "Webster",
+   "address": "19325 Gulf Fwy Ste 6, Webster, TX 77598",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on your total minus alcohol | Groups up to 4",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 626-0545",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mias-table/",
+   "lat": 29.545041,
+   "lng": -95.14548,
+   "approx": false
+  },
+  {
+   "id": "michiru-seafood",
+   "name": "MichiRu Seafood",
+   "city": "League City",
+   "address": "2490 Gulf Fwy S, League City, TX 77573",
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": null,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": null,
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-7888",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/michiru-seafood/",
+   "lat": 29.476888,
+   "lng": -95.09787,
+   "approx": false
+  },
+  {
+   "id": "millers-cafe",
+   "name": "Miller’s Cafe",
+   "city": "Houston",
+   "address": "2403 Bay Area Blvd, Houston, TX 77058",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 15,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF for up to four guests on one ticket | Alcohol excluded",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 461-8988",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/millers-cafe/",
+   "lat": 29.572633,
+   "lng": -95.10953,
+   "approx": false
+  },
+  {
+   "id": "mr-gattis-pizza",
+   "name": "Mr. Gatti’s Pizza",
+   "city": "Houston",
+   "address": "16607 El Camino Real, Houston, TX 77062",
+   "cuisines": [
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on total ticket, not valid in combination with other coupons or specials/discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 480-4800",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/mr-gattis-pizza/",
+   "lat": 29.556787,
+   "lng": -95.122018,
+   "approx": false
+  },
+  {
+   "id": "nawa-coffee-house",
+   "name": "Nawa Coffee House",
+   "city": "Friendswood",
+   "address": null,
+   "cuisines": [
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s total order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 844-6292",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/nawa-coffee-house/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "no-forks-food-truck",
+   "name": "No Forks",
+   "city": "Bacliff",
+   "address": "523 Grand Ave, Bacliff, TX 77518",
+   "cuisines": [
+    "Food Truck"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on total tickets up to four guests, not valid in combination with other discounts or specials.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 506-3260",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/no-forks-food-truck/",
+   "lat": 29.505981,
+   "lng": -94.984488,
+   "approx": false
+  },
+  {
+   "id": "noahs-ark-restaurant-bar",
+   "name": "Noah’s Ark Restaurant & Bar",
+   "city": "Bacliff",
+   "address": "4438 Boulevard St, Bacliff, TX 77518",
+   "cuisines": [
+    "Brunch",
+    "Cajun"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF your order | Up to 4 guests | Not valid on alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 339-2895",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/noahs-ark-restaurant-bar/",
+   "lat": 29.512012,
+   "lng": -94.979699,
+   "approx": false
+  },
+  {
+   "id": "nokturne",
+   "name": "NOKturne",
+   "city": "Houston",
+   "address": "17062 Saturn Ln, Houston, TX 77058",
+   "cuisines": [
+    "American",
+    "Mediterranean",
+    "Tex-Mex",
+    "Vietnamese"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order only. Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 224-5983",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/nokturne/",
+   "lat": 29.559681,
+   "lng": -95.112632,
+   "approx": false
+  },
+  {
+   "id": "noon-mirch",
+   "name": "Noon Mirch",
+   "city": "Webster",
+   "address": "505 E NASA Pkwy Suite A, Webster, TX 77598",
+   "cuisines": [
+    "Indian"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on your food | Valid on buffet but dine in only | Up to 4 guests, One Ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 333-4343",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/noon-mirch/",
+   "lat": 29.541277,
+   "lng": -95.113393,
+   "approx": false
+  },
+  {
+   "id": "number-13-prime-steak-and-seafood",
+   "name": "Number 13 Prime Steak and Seafood",
+   "city": "Galveston",
+   "address": "7809 Broadway St, Galveston, TX 77554",
+   "cuisines": [
+    "American",
+    "Brunch",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on total bill, up to two guests, not valid on alcohol or in combination with specials or discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 572-2650",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/number-13-prime-steak-and-seafood/",
+   "lat": 29.286151,
+   "lng": -94.857233,
+   "approx": false
+  },
+  {
+   "id": "olive-tree-mediterranean-grill",
+   "name": "Olive Tree Mediterranean Grill",
+   "city": "Pasadena",
+   "address": "4010 Fairmont Pkwy, Pasadena, TX 77504",
+   "cuisines": [
+    "Greek",
+    "Middle Eastern"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to four on one ticket AND get this Dinner for Two deal not only on Fridays, but ANYTIME.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 265-4460",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/olive-tree-mediterranean-grill/",
+   "lat": 29.650745,
+   "lng": -95.18376,
+   "approx": false
+  },
+  {
+   "id": "parrys-pizza",
+   "name": "Parry’s Pizza",
+   "city": "Webster",
+   "address": "144 El Dorado Blvd #240, Webster, TX 77598",
+   "cuisines": [
+    "Draft House",
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "to-go",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF [TAKEOUT] on dine-in and take-out orders | Not valid on alcohol or with other specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 324-2722",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/parrys-pizza/",
+   "lat": 29.555134,
+   "lng": -95.151476,
+   "approx": false
+  },
+  {
+   "id": "pecan-jacks-lago-mar",
+   "name": "Pecan Jacks Lago Mar",
+   "city": "San Leon",
+   "address": "3721 Gulf Fwy, San Leon, TX 77539",
+   "cuisines": [
+    "Sweets"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 833-5225",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/pecan-jacks-lago-mar/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "penas-donuts-and-diner-pearland-parkway",
+   "name": "Pena’s Donuts and Diner (Pearland Parkway)",
+   "city": "Houston",
+   "address": "10555 Pearland Pkwy Suite A1, Houston, TX 77089",
+   "cuisines": [
+    "American",
+    "Donuts"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 831-9630",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/penas-donuts-and-diner-pearland-parkway/",
+   "lat": 29.596989,
+   "lng": -95.266088,
+   "approx": false
+  },
+  {
+   "id": "pier-6-seafood-oyster-house-san-leon",
+   "name": "Pier 6 Seafood & Oyster House (San Leon)",
+   "city": "San Leon",
+   "address": "113 6th St, San Leon, TX 77539",
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests | No Split Checks",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 339-1515",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/pier-6-seafood-oyster-house-san-leon/",
+   "lat": 29.496369,
+   "lng": -94.915546,
+   "approx": false
+  },
+  {
+   "id": "poke-chef",
+   "name": "Poke Chef",
+   "city": "Webster",
+   "address": "19325 Gulf Fwy suite 7, Webster, TX 77598",
+   "cuisines": [
+    "Hawaiian"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF up to 4 guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 724-0679",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/poke-chef/",
+   "lat": 29.545041,
+   "lng": -95.14548,
+   "approx": false
+  },
+  {
+   "id": "pokeworks-bay-area-blvd",
+   "name": "Pokeworks (Bay Area Blvd)",
+   "city": "Webster",
+   "address": "1041 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Hawaiian"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 528-2509",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/pokeworks-bay-area-blvd/",
+   "lat": 29.54175,
+   "lng": -95.138551,
+   "approx": false
+  },
+  {
+   "id": "pomodoros-cucina-italiana-clear-lake",
+   "name": "Pomodoro’s Cucina Italiana (Clear Lake)",
+   "city": "Houston",
+   "address": "1001 Pineloch Dr #1100, Houston, TX 77062",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 954-6278",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/pomodoros-cucina-italiana-clear-lake/",
+   "lat": 29.576599,
+   "lng": -95.140547,
+   "approx": false
+  },
+  {
+   "id": "pomodoros-cucina-italia-league-city",
+   "name": "Pomodoro’s Cucina Italiana (League City)",
+   "city": "League City",
+   "address": "2700 Marina Bay Dr, League City, TX 77573",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 334-5950",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/pomodoros-cucina-italia-league-city/",
+   "lat": 29.53745,
+   "lng": -95.066386,
+   "approx": false
+  },
+  {
+   "id": "power-fit-eats",
+   "name": "Power Fit Eats",
+   "city": "Webster",
+   "address": "3126 FM 528 Rd, Webster, TX 77598",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF $75+ online (code BAHFL) or in-store. No stacked discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 569-2191",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/power-fit-eats/",
+   "lat": 29.522994,
+   "lng": -95.157355,
+   "approx": false
+  },
+  {
+   "id": "preamble-lounge-craft-house-webster",
+   "name": "Preamble Lounge & Craft House (Webster)",
+   "city": "Webster",
+   "address": "20801 Gulf Fwy #12, Webster, TX 77598",
+   "cuisines": [
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF of all alcohol and steak Tuesdays",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-2927",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/preamble-lounge-craft-house-webster/",
+   "lat": 29.527027,
+   "lng": -95.128415,
+   "approx": false
+  },
+  {
+   "id": "rays-italian-kitchen-houston-nasa-pkwy",
+   "name": "Ray’s Italian Kitchen (Houston/NASA Pkwy)",
+   "city": "Houston",
+   "address": "1303 E NASA Pkwy Suite 100, Houston, TX 77058",
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 480-0700",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/rays-italian-kitchen-houston-nasa-pkwy/",
+   "lat": 29.547724,
+   "lng": -95.101235,
+   "approx": false
+  },
+  {
+   "id": "red-oak-cafe-alvin",
+   "name": "Red Oak Cafe (Alvin)",
+   "city": "Alvin",
+   "address": "1200 N Bypass 35, Alvin, TX 77511",
+   "cuisines": [
+    "American",
+    "Cafe"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 968-7621",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/red-oak-cafe-alvin/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "red-oak-cafe-league-city",
+   "name": "Red Oak Cafe (League City)",
+   "city": "League City",
+   "address": "6011 W Main St Ste A-106, League City, TX 77573",
+   "cuisines": [
+    "American",
+    "Cafe"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-3150",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/red-oak-cafe-league-city/",
+   "lat": 29.489003,
+   "lng": -95.158144,
+   "approx": false
+  },
+  {
+   "id": "red-river-bbq-league-city",
+   "name": "Red River BBQ (League City)",
+   "city": "League City",
+   "address": "1911 E Main St Suite B, League City, TX 77573",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s entree only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 332-8086",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/red-river-bbq-league-city/",
+   "lat": 29.520289,
+   "lng": -95.078544,
+   "approx": false
+  },
+  {
+   "id": "red-river-cantina-league-city",
+   "name": "Red River Cantina (League City)",
+   "city": "League City",
+   "address": "1911 E Main St Suite A, League City, TX 77573",
+   "cuisines": [
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s entree only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 557-8156",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/red-river-cantina-league-city/",
+   "lat": 29.520289,
+   "lng": -95.078544,
+   "approx": false
+  },
+  {
+   "id": "remton-vietnamese-cuisine-pearland",
+   "name": "Remton Vietnamese Cuisine (Pearland)",
+   "city": "Pearland",
+   "address": "132 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Vietnamese"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF groups up to four on one ticket. Discount not applicable on Drinks and Dim Sum",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-5138",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/remton-vietnamese-cuisine-pearland/",
+   "lat": 29.548151,
+   "lng": -95.129707,
+   "approx": false
+  },
+  {
+   "id": "remton-vietnamese-cuisine-webster",
+   "name": "Remton Vietnamese Cuisine (Webster)",
+   "city": "Webster",
+   "address": "132 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Vietnamese"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests Discount not applicable on Drinks, Dim Sum, and To Go Orders",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-5138",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/remton-vietnamese-cuisine-webster/",
+   "lat": 29.548151,
+   "lng": -95.129707,
+   "approx": false
+  },
+  {
+   "id": "retreats-new-orleans-style-daiquiris-eats",
+   "name": "Retreats New Orleans Style Daiquiris & Eats",
+   "city": "League City",
+   "address": "1504 W League City Pkwy suite 200, League City, TX 77573",
+   "cuisines": [
+    "Cajun",
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF of groups up to four. Not valid on alcohol, not valid in combination with specials or other discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-4901",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/retreats-new-orleans-style-daiquiris-eats/",
+   "lat": 29.495506,
+   "lng": -95.062686,
+   "approx": false
+  },
+  {
+   "id": "robinette-company-caterers",
+   "name": "Robinette & Company Caterers",
+   "city": "Seabrook",
+   "address": "216 Kirby Rd, Seabrook, TX 77586",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Dish and Dash Ready-Made Meals Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 326-3663",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/robinette-company-caterers/",
+   "lat": 29.566997,
+   "lng": -95.058437,
+   "approx": false
+  },
+  {
+   "id": "roma-pizza-dickinson",
+   "name": "Roma Pizza (Dickinson)",
+   "city": "Dickinson",
+   "address": "3023 FM 517 Rd E, Dickinson, TX 77539",
+   "cuisines": [
+    "Pizza"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 632-1115",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/roma-pizza-dickinson/",
+   "lat": 29.461655,
+   "lng": -95.047595,
+   "approx": false
+  },
+  {
+   "id": "rotolos-craft-crust-west-league-city",
+   "name": "Rotolo’s Craft & Crust – West League City",
+   "city": "League City",
+   "address": "4550 W League City Pkwy Ste 110, League City, TX 77573",
+   "cuisines": [
+    "Italian",
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "drinks"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF of the total ticket, unlimited guests | Food Only",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "281-525-4178",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/rotolos-craft-crust-west-league-city/",
+   "lat": 29.47858,
+   "lng": -95.144941,
+   "approx": false
+  },
+  {
+   "id": "ryans-smokehouse",
+   "name": "Ryan’s Smokehouse",
+   "city": "Webster",
+   "address": "103 Henrietta St, Webster, TX 77598",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "catering"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on Cardholder’s individual meals (excludes meat by the pound items, family packs & catering items).",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 554-9331",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/ryans-smokehouse/",
+   "lat": 29.538258,
+   "lng": -95.118801,
+   "approx": false
+  },
+  {
+   "id": "saltgrass-steak-house-kemah",
+   "name": "Saltgrass Steak House- Kemah",
+   "city": "Kemah",
+   "address": "215 Kipp Ave, Kemah, TX 77565",
+   "cuisines": [
+    "American"
+   ],
+   "pct": null,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": null,
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 538-5441",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/saltgrass-steak-house-kemah/",
+   "lat": 29.547314,
+   "lng": -95.017922,
+   "approx": false
+  },
+  {
+   "id": "sams-sunset-kitchen",
+   "name": "Sam’s Sunset Kitchen",
+   "city": "Seabrook",
+   "address": null,
+   "cuisines": [
+    "Seafood",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [
+    "crawfish"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s entrees | Up to 2 guests | Not valid on crawfish",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 326-7267",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/sams-sunset-kitchen/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "sammy-gs-district-70",
+   "name": "Sammy G’s District 70",
+   "city": "El Lago",
+   "address": "4141 E NASA Pkwy, El Lago, TX 77586",
+   "cuisines": [
+    "American",
+    "Brunch"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on food, including specials | Not valid on alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4022",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/sammy-gs-district-70/",
+   "lat": 29.564647,
+   "lng": -95.053103,
+   "approx": false
+  },
+  {
+   "id": "scrumptious",
+   "name": "Scrumptious",
+   "city": "Houston",
+   "address": "1354 E NASA Pkwy Suite F, Houston, TX 77058",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "delivery"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF in store or online with code BAHFL. Excludes custom orders, delivery and rental fees.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-6824",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/scrumptious/",
+   "lat": 29.547963,
+   "lng": -95.09959,
+   "approx": false
+  },
+  {
+   "id": "seabrook-cheese-co",
+   "name": "Seabrook Cheese Co.",
+   "city": "Seabrook",
+   "address": "1406 Main St, Seabrook, TX 77586",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF on the main and brunch menus and the seasonal wine list. One card good for up to four guests on one ticket.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/seabrook-cheese-co/",
+   "lat": 29.561729,
+   "lng": -95.02258,
+   "approx": false
+  },
+  {
+   "id": "skallywag-suds-n-grub-kemah",
+   "name": "Skallywag Suds N Grub (Kemah)",
+   "city": "Kemah",
+   "address": "600 6th St, Kemah, TX 77565",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 538-8877",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/skallywag-suds-n-grub-kemah/",
+   "lat": 29.543599,
+   "lng": -95.018368,
+   "approx": false
+  },
+  {
+   "id": "skinny-ritas-cantina-and-grille",
+   "name": "Skinny Rita’s Cantina and Grille",
+   "city": "Bay Area",
+   "address": null,
+   "cuisines": [],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% off Cardholder’s order OR 10% off groups up to 4 on one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/skinny-ritas-cantina-and-grille/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "slate-table-bar",
+   "name": "SLATE Table + Bar",
+   "city": "League City",
+   "address": "1120 Grand Oak Blvd Suite 200, League City, TX 77573",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 Guests on One Ticket | Not valid on alcohol or in combination with specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 760-3033",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/slate-table-bar/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "smokin-js-homemade-burgers-bbq",
+   "name": "Smokin J’s Homemade Burgers & BBQ",
+   "city": "Texas City",
+   "address": null,
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 316-4160",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/smokin-js-homemade-burgers-bbq/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "soul-lit-kitchen",
+   "name": "Soul Lit Kitchen",
+   "city": "Dickinson",
+   "address": "750 Farm to Market 517 Rd W, Dickinson, TX 77539",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on groups up to 4, one ticket Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(713) 474-0455",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/soul-lit-kitchen/",
+   "lat": 29.444655,
+   "lng": -95.087071,
+   "approx": false
+  },
+  {
+   "id": "space-city-cow",
+   "name": "Space City Cow",
+   "city": "Seabrook",
+   "address": "4628 E NASA Pkwy, Seabrook, TX 77586",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on up to four guests on one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4136",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/space-city-cow/",
+   "lat": 29.566713,
+   "lng": -95.0597,
+   "approx": false
+  },
+  {
+   "id": "spaghetti-spice-bomb",
+   "name": "Spaghetti Spice Bomb",
+   "city": "Online",
+   "address": null,
+   "cuisines": [
+    "Italian"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on all products Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/spaghetti-spice-bomb/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "spicy-wing",
+   "name": "Spicy Wing",
+   "city": "Webster",
+   "address": "400 W Bay Area Blvd Suite F, Webster, TX 77598",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF on one ticket, not valid in combination with other discounts or specials.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 344-2044",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/spicy-wing/",
+   "lat": 29.546054,
+   "lng": -95.13256,
+   "approx": false
+  },
+  {
+   "id": "sra-churros",
+   "name": "Sra Churros",
+   "city": "Texas City",
+   "address": "5885 Gulf Fwy, Texas City, TX 77591",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Total Purchase | Up to 4 Guests on One Ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 742-5746",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/sra-churros/",
+   "lat": 29.395216,
+   "lng": -95.026267,
+   "approx": false
+  },
+  {
+   "id": "sudies",
+   "name": "Sudie’s",
+   "city": "Pasadena",
+   "address": "4910 Spencer Hwy, Pasadena, TX 77505",
+   "cuisines": [
+    "American",
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests | Can be used on takeout/pick-up orders",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 487-0920",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/sudies/",
+   "lat": 29.665325,
+   "lng": -95.169239,
+   "approx": false
+  },
+  {
+   "id": "sweet-paris-creperie-cafe",
+   "name": "Sweet Paris Creperie & Cafe",
+   "city": "Friendswood",
+   "address": "700 Baybrook Mall Suite H-105, Friendswood, TX 77546",
+   "cuisines": [
+    "Cafe",
+    "French"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Your Order | Up to 4 Guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 230-8090",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/sweet-paris-creperie-cafe/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "t-bone-toms",
+   "name": "T-Bone Tom’s",
+   "city": "Kemah",
+   "address": "707 TX-146, Kemah, TX 77565",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "drinks"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF food only | One card, up to four people on one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 334-2133",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/t-bone-toms/",
+   "lat": 29.525968,
+   "lng": -95.011094,
+   "approx": false
+  },
+  {
+   "id": "tacos-los-parientes",
+   "name": "Tacos Los Parientes",
+   "city": "Clear Lake",
+   "address": null,
+   "cuisines": [
+    "Food Truck",
+    "Tacos",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tacos-los-parientes/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "tadka-96",
+   "name": "TADKA 96",
+   "city": "League City",
+   "address": null,
+   "cuisines": [
+    "Indian"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF . Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 339-7449",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tadka-96/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "taztee-treatz-sweet-shop-deli",
+   "name": "Taztee Treatz Sweet Shop & Deli",
+   "city": "Hitchcock",
+   "address": null,
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order | Not valid with any other discounts/specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(267) 753-9179",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/taztee-treatz-sweet-shop-deli/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "texas-huddle-grille-and-sports-bar",
+   "name": "Texas Huddle Grille and Sports Bar",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "American",
+    "Sports Bar"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s entree Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 915-5748",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/texas-huddle-grille-and-sports-bar/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "the-angry-chickz",
+   "name": "The Angry Chickz",
+   "city": "Houston",
+   "address": "18207 Egret Bay Blvd, Houston, TX 77058",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF of total purchase Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-angry-chickz/",
+   "lat": 29.544535,
+   "lng": -95.104847,
+   "approx": false
   },
   {
    "id": "the-backyard-seabrook",
@@ -262,251 +3749,727 @@
     "drinks"
    ],
    "kind": "restaurant",
-   "offer": "10% off food, up to 4 guests on one ticket",
-   "website": null,
+   "offer": "10% OFF Order | Up to 4 Guests, One Ticket | Food Only",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 942-9620",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/the-backyard-seabrook/",
-   "lat": 29.5657,
-   "lng": -95.019,
-   "approx": true
-  },
-  {
-   "id": "bakehouse",
-   "name": "Bakehouse",
-   "city": "Friendswood",
-   "address": "622 S Friendswood Dr, Friendswood, TX 77546",
-   "cuisines": [
-    "Bakery",
-    "Cafe"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% off for groups up to 4 on one ticket",
-   "website": null,
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/bakehouse/",
-   "lat": 29.519,
-   "lng": -95.196,
-   "approx": true
-  },
-  {
-   "id": "barcenas-mexican-restaurant-friendswood",
-   "name": "Barcenas Mexican Restaurant",
-   "city": "Friendswood",
-   "address": "2200 W Bay Area Blvd, Friendswood, TX 77546",
-   "cuisines": [
-    "Mexican",
-    "Tex-Mex"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [
-    "alcohol",
-    "to-go"
-   ],
-   "kind": "restaurant",
-   "offer": "10% off dine-in, up to 4 guests",
-   "website": "https://barcenasmexicanrestaurant.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-friendswood/",
-   "lat": 29.519,
-   "lng": -95.178,
-   "approx": true
-  },
-  {
-   "id": "barcenas-mexican-restaurant-la-marque",
-   "name": "Barcenas Mexican Restaurant",
-   "city": "La Marque",
-   "address": "11013 Delany Rd, La Marque, TX 77568",
-   "cuisines": [
-    "Mexican",
-    "Tex-Mex"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [
-    "alcohol",
-    "to-go"
-   ],
-   "kind": "restaurant",
-   "offer": "10% off dine-in, up to 4 guests",
-   "website": "https://barcenasmexicanrestaurant.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-la-marque/",
-   "lat": 29.369,
-   "lng": -95.001,
-   "approx": true
-  },
-  {
-   "id": "barcenas-mexican-restaurant-league-city",
-   "name": "Barcenas Mexican Restaurant",
-   "city": "League City",
-   "address": "2660 Marina Bay Dr Suite 125, League City, TX 77573",
-   "cuisines": [
-    "Mexican",
-    "Tex-Mex"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [
-    "alcohol",
-    "to-go"
-   ],
-   "kind": "restaurant",
-   "offer": "10% off dine-in, up to 4 guests",
-   "website": "https://barcenasmexicanrestaurant.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-league-city/",
-   "lat": 29.539,
-   "lng": -95.036,
-   "approx": true
-  },
-  {
-   "id": "barcenas-mexican-restaurant-pearland",
-   "name": "Barcenas Mexican Restaurant",
-   "city": "Pearland",
-   "address": "1930 Pearland Pkwy Ste 106, Pearland, TX 77581",
-   "cuisines": [
-    "Mexican",
-    "Tex-Mex"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [
-    "alcohol",
-    "to-go"
-   ],
-   "kind": "restaurant",
-   "offer": "10% off dine-in, up to 4 guests",
-   "website": "https://barcenasmexicanrestaurant.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/barcenas-mexican-restaurant-pearland/",
-   "lat": 29.583,
-   "lng": -95.256,
-   "approx": true
-  },
-  {
-   "id": "barge-295-seabrook",
-   "name": "Barge 295",
-   "city": "Seabrook",
-   "address": "2613½ E NASA Pkwy, Seabrook, TX 77586",
-   "cuisines": [
-    "American",
-    "Seafood",
-    "Draft House"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [
-    "crawfish",
-    "crab cakes"
-   ],
-   "kind": "restaurant",
-   "offer": "10% off, up to 4 guests on one ticket",
-   "website": "https://thebarge295.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/barge-295-seabrook/",
-   "lat": 29.554,
-   "lng": -95.03,
-   "approx": true
-  },
-  {
-   "id": "bbs-tex-orleans-pearland",
-   "name": "BB's Tex-Orleans",
-   "city": "Pearland",
-   "address": "9719 Broadway St, Pearland, TX 77584",
-   "cuisines": [
-    "Cajun",
-    "Seafood"
-   ],
-   "pct": 15,
-   "guests": 1,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "15% off the cardholder's order",
-   "website": "https://bbstexorleans.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/bbs-tex-orleans-pearland/",
-   "lat": 29.556,
-   "lng": -95.388,
-   "approx": true
-  },
-  {
-   "id": "bbs-tex-orleans-webster",
-   "name": "BB's Tex-Orleans",
-   "city": "Webster",
-   "address": "1039 W Bay Area Blvd, Webster, TX 77598",
-   "cuisines": [
-    "Cajun",
-    "Seafood"
-   ],
-   "pct": 15,
-   "guests": 1,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "15% off the cardholder's order",
-   "website": "https://bbstexorleans.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/bbs-tex-orleans-webster/",
-   "lat": 29.534,
-   "lng": -95.137,
-   "approx": true
-  },
-  {
-   "id": "bennos-cajun-seafood-restaurant",
-   "name": "Benno's Cajun Seafood",
-   "city": "Galveston",
-   "address": "1212 Seawall Blvd, Galveston, TX 77550",
-   "cuisines": [
-    "Cajun",
-    "Seafood"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% off one ticket, up to 4 guests",
-   "website": "https://bennosofgalveston.com",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/bennos-cajun-seafood-restaurant/",
-   "lat": 29.296,
-   "lng": -94.783,
-   "approx": true
+   "lat": 29.559781,
+   "lng": -95.02308,
+   "approx": false
   },
   {
    "id": "the-bing-pizzeria-draft-house",
    "name": "The Bing Pizzeria & Draft House",
    "city": "Alvin",
-   "address": "1755 Highway 35 Bypass N, Alvin, TX 77511",
+   "address": "1755 HIGHWAY 35 BYP N, Alvin, TX 77511",
    "cuisines": [
-    "Pizza",
-    "Draft House"
+    "Draft House",
+    "Pizza"
    ],
    "pct": 10,
    "guests": 4,
    "excludes": [
     "alcohol",
+    "specials",
     "other offers"
    ],
    "kind": "restaurant",
-   "offer": "10% off food, up to 4 guests",
-   "website": "https://thebingpizzeriaanddrafthousetx.com",
+   "offer": "10% OFF on your food order, up to 4 guests on one ticket | Excludes alcohol | Can’t be used with specials or other discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 824-4458",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/the-bing-pizzeria-draft-house/",
-   "lat": 29.437,
-   "lng": -95.235,
-   "approx": true
+   "approx": true,
+   "lat": null,
+   "lng": null
   },
   {
-   "id": "bitewise",
-   "name": "Bitewise",
-   "city": "Delivery",
-   "address": null,
+   "id": "the-box-bakery-league-city",
+   "name": "The Box Bakery League City",
+   "city": "League City",
+   "address": "103 Davis Rd # 103E, League City, TX 77573",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on store purchases, and for a limited time, on custom orders.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 316-5544",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-box-bakery-league-city/",
+   "lat": 29.529465,
+   "lng": -95.072608,
+   "approx": false
+  },
+  {
+   "id": "the-burger-joint",
+   "name": "The Burger Joint",
+   "city": "Friendswood",
+   "address": "1350 W Bay Area Blvd, Friendswood, TX 77546",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 20,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "20% OFF [TAKEOUT] on Groups Up to Four | Dine-In and To-Go Orders",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 284-4197",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-burger-joint/",
+   "lat": 29.538877,
+   "lng": -95.146479,
+   "approx": false
+  },
+  {
+   "id": "the-chopping-block-webster",
+   "name": "The Chopping Block (Webster)",
+   "city": "Houston",
+   "address": "18333 Egret Bay Blvd, Houston, TX 77058",
    "cuisines": [
     "American",
-    "Meal Prep"
+    "Sandwiches"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Purchase | Excludes ALL sales items",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 284-4456",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-chopping-block-webster/",
+   "lat": 29.542948,
+   "lng": -95.103275,
+   "approx": false
+  },
+  {
+   "id": "the-davenport-clear-lake",
+   "name": "The Davenport Clear Lake",
+   "city": "Houston",
+   "address": "1235 Clear Lake City Blvd, Houston, TX 77062",
+   "cuisines": [
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on drinks only Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 990-0822",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-davenport-clear-lake/",
+   "lat": 29.582272,
+   "lng": -95.153911,
+   "approx": false
+  },
+  {
+   "id": "the-donkey-mexican-food",
+   "name": "The Don’Key Mexican Food",
+   "city": "Pasadena",
+   "address": null,
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order | Up to 4 guests",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 487-1253",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-donkey-mexican-food/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "the-empanada-bar",
+   "name": "The Empanada Bar",
+   "city": "League City",
+   "address": "601 E Main St, League City, TX 77573",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "specials",
+    "other offers",
+    "drinks"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on food only | Not valid on specials, pick 6 combos or in combination with other discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 905-4988",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-empanada-bar/",
+   "lat": 29.510761,
+   "lng": -95.090697,
+   "approx": false
+  },
+  {
+   "id": "the-empanada-bar-2",
+   "name": "The Empanada Bar",
+   "city": "Pearland",
+   "address": null,
+   "cuisines": [
+    "Latin American"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "specials",
+    "other offers",
+    "drinks"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s Food only | Not valid on specials, Pick 6, or in combination with other discounts",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(218) 612-2120",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-empanada-bar-2/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "the-gelato-spot",
+   "name": "The Gelato Spot",
+   "city": "Webster",
+   "address": "243 E NASA Pkwy, Webster, TX 77598",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Group Order | Up to 4 guests, one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-gelato-spot/",
+   "lat": 29.538572,
+   "lng": -95.117075,
+   "approx": false
+  },
+  {
+   "id": "the-messy-apron-girlies",
+   "name": "The Messy Apron – Girlies",
+   "city": "La Porte",
+   "address": null,
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s Order | No valid on subscription boxes and specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-messy-apron-girlies/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "monks-webster",
+   "name": "The Monk’s Indian Fusion",
+   "city": "Bay Area",
+   "address": null,
+   "cuisines": [],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "drinks"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off food only | Up to 4 guests Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 261-1234",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/monks-webster/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "the-perfect-rack-bbq-chicken-wings-and-more",
+   "name": "The Perfect Rack BBQ, Chicken Wings, and More!",
+   "city": "Bay Area",
+   "address": null,
+   "cuisines": [],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF food items | Up to 4 guests on one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-perfect-rack-bbq-chicken-wings-and-more/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "the-rusty-hook-bar-grill",
+   "name": "The Rusty Hook Bar & Grill",
+   "city": "Bacliff",
+   "address": "3435 TX-146, Bacliff, TX 77518",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 5,
+   "guests": null,
+   "excludes": [
+    "crawfish"
+   ],
+   "kind": "restaurant",
+   "offer": "5% OFF on one ticket, not valid on crawfish",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 864-2862",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-rusty-hook-bar-grill/",
+   "lat": 29.513295,
+   "lng": -95.003649,
+   "approx": false
+  },
+  {
+   "id": "the-taco-stand",
+   "name": "The Taco Stand",
+   "city": "Webster",
+   "address": "118 El Dorado Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 20,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "20% OFF Entire Order | Excludes Alcohol Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 954-6134",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-taco-stand/",
+   "lat": 29.554889,
+   "lng": -95.151898,
+   "approx": false
+  },
+  {
+   "id": "the-toasted-yolk-cafe-league-city",
+   "name": "The Toasted Yolk Cafe (League City)",
+   "city": "League City",
+   "address": "2535 Gulf Fwy S, League City, TX 77573",
+   "cuisines": [
+    "Brunch",
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% off on one ticket | Up to four guests | Not valid on alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 729-1053",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/the-toasted-yolk-cafe-league-city/",
+   "lat": 29.472721,
+   "lng": -95.096439,
+   "approx": false
+  },
+  {
+   "id": "tipsy-turtle-seaside-bar-grill",
+   "name": "Tipsy Turtle Seaside Bar & Grill",
+   "city": "Galveston",
+   "address": "11745 Termini-San Luis Pass Rd, Galveston, TX 77554",
+   "cuisines": [
+    "American",
+    "Draft House"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF on total ticket up to four guest, not valid on alcohol or in combination with other discounts or specials. Also save on beach chairs and umbrella rentals",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(409) 996-4765",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tipsy-turtle-seaside-bar-grill/",
+   "lat": 29.228889,
+   "lng": -94.896227,
+   "approx": false
+  },
+  {
+   "id": "tookies-burgers",
+   "name": "Tookie’s Burgers",
+   "city": "Kemah",
+   "address": "406 Texas Ave, Kemah, TX 77565",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on your order INCLUDING alcohol, up to four guests on one ticket.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 942-9334",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tookies-burgers/",
+   "lat": 29.545183,
+   "lng": -95.021067,
+   "approx": false
+  },
+  {
+   "id": "tookies-seafood",
+   "name": "Tookie’s Seafood",
+   "city": "Seabrook",
+   "address": null,
+   "cuisines": [
+    "Seafood"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Up to 4 guests | Excluding oysters, snow crab, alcohol and specials",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 942-9445",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tookies-seafood/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "tormenta-coffee-kitchen",
+   "name": "Tormenta Coffee & Kitchen",
+   "city": "Kemah",
+   "address": "625 TX-146, Kemah, TX 77565",
+   "cuisines": [
+    "Cafe",
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF [TAKEOUT] on all orders either dine-in or to-go. Discount not valid in combination with specials or other discounts.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 549-4735",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tormenta-coffee-kitchen/",
+   "lat": 29.545676,
+   "lng": -95.021027,
+   "approx": false
+  },
+  {
+   "id": "trents-pizzeria",
+   "name": "Trent’s Pizzeria",
+   "city": "Houston",
+   "address": "1602 Clear Lake City Blvd, Houston, TX 77062",
+   "cuisines": [
+    "Pizza"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on Their Entire Order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 915-5940",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/trents-pizzeria/",
+   "lat": 29.584709,
+   "lng": -95.147535,
+   "approx": false
+  },
+  {
+   "id": "tuscany-bistro-league-city",
+   "name": "Tuscany Bistro (League City)",
+   "city": "League City",
+   "address": "2951 Marina Bay Dr # 220, League City, TX 77573",
+   "cuisines": [
+    "Italian"
    ],
    "pct": 15,
    "guests": null,
    "excludes": [],
-   "kind": "delivery",
-   "offer": "15% off all delivery orders",
-   "website": null,
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/bitewise/",
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 538-8103",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/tuscany-bistro-league-city/",
+   "approx": true,
    "lat": null,
-   "lng": null,
-   "approx": true
+   "lng": null
+  },
+  {
+   "id": "urban-bird-hot-chicken",
+   "name": "Urban Bird Hot Chicken",
+   "city": "Webster",
+   "address": "19325 Gulf Fwy Ste 150, Webster, TX 77598",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF on order up to 4 guests, one ticket",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 932-9580",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/urban-bird-hot-chicken/",
+   "lat": 29.545041,
+   "lng": -95.14548,
+   "approx": false
+  },
+  {
+   "id": "velvet-taco",
+   "name": "Velvet Taco",
+   "city": "Webster",
+   "address": null,
+   "cuisines": [
+    "Tacos",
+    "Tex-Mex",
+    "Tex Mex"
+   ],
+   "pct": null,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": null,
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(346) 788-5345",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/velvet-taco/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "via-313-pizza-pearland",
+   "name": "Via 313 Pizza – (Pearland)",
+   "city": "Pearland",
+   "address": "9250 Broadway St #190, Pearland, TX 77584",
+   "cuisines": [
+    "Pizza"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF on groups up to four on one ticket! Not valid on alcohol or in combination with other offers or specials.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 400-1313",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/via-313-pizza-pearland/",
+   "lat": 29.558436,
+   "lng": -95.36437,
+   "approx": false
+  },
+  {
+   "id": "via-313-pizza-webster",
+   "name": "Via 313 Pizza – (Webster)",
+   "city": "Webster",
+   "address": "1065 W Bay Area Blvd STE 200, Webster, TX 77598",
+   "cuisines": [
+    "Pizza"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol",
+    "specials",
+    "other offers"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF on groups up to four on one ticket! Not valid on alcohol or in combination with other offers or specials.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 280-1313",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/via-313-pizza-webster/",
+   "lat": 29.541592,
+   "lng": -95.138845,
+   "approx": false
+  },
+  {
+   "id": "vintage-crown-micheladas-tacos",
+   "name": "Vintage Crown-Micheladas & Tacos",
+   "city": "Dickinson",
+   "address": "628 Farm to Market 517 Rd W, Dickinson, TX 77539",
+   "cuisines": [
+    "Draft House",
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF of orders up to 4 guests on one ticket. Excludes alcohol.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 729-1071",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/vintage-crown-micheladas-tacos/",
+   "lat": 29.444872,
+   "lng": -95.086608,
+   "approx": false
+  },
+  {
+   "id": "walk-ons-bistreaux-laporte",
+   "name": "Walk-On’s Sports Bistreaux – LaPorte",
+   "city": "La Porte",
+   "address": null,
+   "cuisines": [
+    "Cajun"
+   ],
+   "pct": 10,
+   "guests": 4,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s ticket | Up to 4 guests | Not valid on alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 809-6569",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/walk-ons-bistreaux-laporte/",
+   "approx": true,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "id": "walk-ons-sports-bistreaux",
+   "name": "Walk-On’s Sports Bistreaux – Webster",
+   "city": "Webster",
+   "address": "1250 Fairway Dr, Webster, TX 77598",
+   "cuisines": [
+    "Cajun",
+    "Sports Bar"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder’s order (not valid on alcohol) PLUS a FREE starter when signing up for their loyalty program on their app!",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 810-9255",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/walk-ons-sports-bistreaux/",
+   "lat": 29.518833,
+   "lng": -95.121347,
+   "approx": false
+  },
+  {
+   "id": "water-oak-cafe-bakery",
+   "name": "Water Oak Cafe & Bakery",
+   "city": "Webster",
+   "address": "19325 Gulf Fwy #110, Webster, TX 77598",
+   "cuisines": [
+    "American",
+    "Bakery",
+    "Cafe"
+   ],
+   "pct": 10,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF your order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 597-4874",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/water-oak-cafe-bakery/",
+   "lat": 29.545041,
+   "lng": -95.14548,
+   "approx": false
+  },
+  {
+   "id": "whisked-by-kc",
+   "name": "Whisked by KC",
+   "city": "League City",
+   "address": "2047 W Main St Suite A8, League City, TX 77573",
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF of orders of $50 or more PLUS a free dozen of dipped pretzels for orders of $150 or more.",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": null,
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/whisked-by-kc/",
+   "lat": 29.502025,
+   "lng": -95.117991,
+   "approx": false
+  },
+  {
+   "id": "whiskey-cake-baybrook",
+   "name": "Whiskey Cake (Baybrook)",
+   "city": "Friendswood",
+   "address": "18840 Gulf Fwy, Friendswood, TX 77546",
+   "cuisines": [
+    "American",
+    "Brunch"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [
+    "alcohol"
+   ],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order | excluding alcohol",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(832) 558-2253",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/whiskey-cake-baybrook/",
+   "lat": 29.547296,
+   "lng": -95.148792,
+   "approx": false
+  },
+  {
+   "id": "wonder-pho",
+   "name": "Wonder Pho",
+   "city": "Friendswood",
+   "address": "3354 FM 528 Rd, Friendswood, TX 77546",
+   "cuisines": [
+    "Vietnamese"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF on groups up to four. Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 993-4320",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/wonder-pho/",
+   "lat": 29.522004,
+   "lng": -95.165498,
+   "approx": false
+  },
+  {
+   "id": "yellow-apron-baking-co",
+   "name": "Yellow Apron Baking Co.",
+   "city": "Pearland",
+   "address": null,
+   "cuisines": [
+    "Bakery"
+   ],
+   "pct": 15,
+   "guests": null,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "15% OFF Cardholder’s order Go To Website",
+   "website": "https://gmpg.org/xfn/11",
+   "phone": "(281) 258-4736",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/yellow-apron-baking-co/",
+   "approx": true,
+   "lat": null,
+   "lng": null
   }
  ]
 }
