@@ -13,6 +13,14 @@ const isoLL = ([lat, lng]) => iso(...en(lat, lng));
 const enPoly = (pts) => pts.map(([a, b]) => en(a, b));
 const inPoly = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
 const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const r = Math.min(255, ((n >> 16) & 255) * f) | 0, g = Math.min(255, ((n >> 8) & 255) * f) | 0, b = Math.min(255, (n & 255) * f) | 0; return `rgb(${r},${g},${b})`; };
+const dec = (z) => { const out = []; let a = 0, b = 0; for (let i = 0; i < z.length; i += 2) { a = i ? a + z[i] : z[i]; b = i ? b + z[i + 1] : z[i + 1]; out.push([a / 1e5, b / 1e5]); } return out; };
+const decEN = (z) => dec(z).map(([a, b]) => en(a, b));
+const toLL = (e, n) => [n / M_LAT + LAT0, e / M_LNG + LNG0];
+const RW = { m: [30, 3.2], t: [24, 2.6], p: [17, 2], s: [13, 1.6], r: [10, 1.1], l: [8, 1], e: [7, 0.7], v: [4, 0.5], w: [3, 0.4] };
+const BCOL = { h: '#f2e6d0', c: '#ebe4d8', a: '#e6dac8', i: '#d7dadd', g: '#ddd6c9', p: '#eadfcc', o: '#e9e2d6' };
+const BROOF = { c: '#b9bec4', a: '#9a8f86', i: '#aeb5bb', g: '#a9a196', p: '#a8665a', o: '#b3aca2' };
+const HROOF = ['#b5523b', '#7d5a44', '#5d6d7e', '#8c6b4f', '#a24c3a', '#6b6f73'];
+const HWALL = ['#f2e6d0', '#e9d5b5', '#d7e3e8', '#f0d9d2', '#dfe8d0', '#e8e1f0', '#fff4dc'];
 const NAMES = ['Darnell', 'Rosa', 'Kim', 'Tran', 'Bubba', 'Lupe', 'Jasmine', 'Hank', 'Priya', 'Marcus', 'Becca', 'Luis', 'Nia', 'Cody', 'Mei', 'Tasha', 'Earl', 'Sofia', 'Andre', 'Kayla', 'Omar', 'June', 'Rey', 'Dot'];
 const SKIN = ['#f1c7a4', '#d9a27a', '#b07a52', '#8a5636', '#5e3a24', '#f5d6bc'];
 const SHIRT = ['#e85d3f', '#3f8fe8', '#f2c14e', '#57b26a', '#a560d8', '#f07fb0', '#3cc1c1', '#ffffff', '#33415c'];
@@ -24,12 +32,15 @@ export class BayMap {
     this.static = document.createElement('canvas'); this.sctx = this.static.getContext('2d');
     this.opts = opts; this.places = []; this.shown = new Set(); this.sel = null; this.night = 'auto';
     this.water = { bay: enPoly(GEO.bay), gulf: enPoly(GEO.gulf), lake: enPoly(GEO.clearLake) };
-    this.isWater = (e, n) => inPoly(e, n, this.water.bay) || inPoly(e, n, this.water.gulf) || inPoly(e, n, this.water.lake);
+    this.isWater = (e, n) => { if (this.mask) { const [X, Y] = this.maskXY(e, n); if (X < 0 || Y < 0 || X >= this.mask.w || Y >= this.mask.h) return true; return this.mask.d[(Y * this.mask.w + X) * 4 + 3] < 128; }
+      return inPoly(e, n, this.water.bay) || inPoly(e, n, this.water.gulf) || inPoly(e, n, this.water.lake); };
     this.towns = GEO.towns.map((t) => ({ ...t, en: en(...t.c), xy: isoLL(t.c) }));
     this.roads = GEO.roads.map((r) => ({ ...r, en: enPoly(r.pts), xy: r.pts.map(isoLL) }));
     this.marks = GEO.landmarks.map((m) => ({ ...m, en: en(...m.c), xy: isoLL(m.c) }));
+    this.osm = { chunks: new Map(), loading: new Set() };
     this.buildScenery();
     this.spawnTraffic();
+    this.loadOsm();
     this.cx = 0; this.cy = 0; this.s = 0.01; this.dirty = true; this.hits = []; this.t = 0;
     this.bindInput();
     this.resize();
@@ -62,14 +73,68 @@ export class BayMap {
   townFor(city) { const c = String(city || '').toLowerCase(); return this.towns.find((t) => t.n.toLowerCase() === c) || this.towns.find((t) => c.includes(t.n.toLowerCase())) || (c === 'houston' ? this.towns.find((t) => t.n === 'Clear Lake') : null); }
   nearestTown(e, n) { let best = null, bd = 1e18; for (const t of this.towns) { const d = (t.en[0] - e) ** 2 + (t.en[1] - n) ** 2; if (d < bd) { bd = d; best = t; } } return best; }
 
+  // ---------- real map data (OpenStreetMap, built by scripts/osm.mjs) ----------
+  async loadOsm() {
+    try { const r = await fetch('osm/roads.json'); if (r.ok) { const j = await r.json();
+      this.realRoads = j.roads.map(([c, n, z, br]) => ({ c, n, en: decEN(z), br })).sort((a, b) => RW[a.c][0] - RW[b.c][0]);
+      if (j.land?.length) { this.land = j.land.map(decEN); this.buildMask(); }
+      this.cars.forEach((c) => { const big = this.realRoads.filter((r) => 'mtp'.includes(r.c) && r.en.length > 4); if (big.length) c.r = big[(Math.random() * big.length) | 0]; });
+      this.attrib = j.attribution; } } catch {}
+    try { const r = await fetch('osm/index.json'); if (r.ok) { this.osmIndex = await r.json(); this.bTiles = new Set(this.osmIndex.buildingTiles || []); } } catch {}
+    this.buildScenery(); this.spawnLocals?.(); this.dirty = true;
+  }
+  buildMask() {   // land raster, 1 px = 120 m, for fast "is this water?" checks
+    const b = GEO.bounds, [e0, n0] = en(b.s, b.w), [e1, n1] = en(b.n, b.e), px = 120, w = Math.ceil((e1 - e0) / px), h = Math.ceil((n1 - n0) / px);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d');
+    g.fillStyle = '#000'; for (const ring of this.land) { g.beginPath(); ring.forEach(([e, n], i) => { const x = (e - e0) / px, y = (n1 - n) / px; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); }
+    this.mask = { w, h, d: g.getImageData(0, 0, w, h).data }; this.maskXY = (e, n) => [((e - e0) / px) | 0, ((n1 - n) / px) | 0];
+  }
+  tileKey(e, n) { const [la, ln] = toLL(e, n), T = this.osmIndex?.tile || 0.005; return Math.floor(la / T) + ',' + Math.floor(ln / T); }
+  chunksInView() {
+    if (!this.osmIndex) return []; const C = this.osmIndex.chunk, pts = [[0, 0], [this.W, 0], [0, this.H], [this.W, this.H]].map(([x, y]) => toLL(...this.unscr(x, y)));
+    const la0 = Math.min(...pts.map((p) => p[0])), la1 = Math.max(...pts.map((p) => p[0])), ln0 = Math.min(...pts.map((p) => p[1])), ln1 = Math.max(...pts.map((p) => p[1])), out = [];
+    for (let y = Math.floor(la0 / C); y <= Math.floor(la1 / C); y++) for (let x = Math.floor(ln0 / C); x <= Math.floor(ln1 / C); x++) { const k = y + '_' + x; if (k in this.osmIndex.chunks) out.push(k); }
+    return out.length > 60 ? [] : out;
+  }
+  async loadChunk(k) {
+    this.osm.loading.add(k);
+    try { const o = await (await fetch(`osm/c/${k}.json`)).json();
+      const ring = (z) => { const p = decEN(z); if (p.length > 2 && p[0][0] === p[p.length - 1][0] && p[0][1] === p[p.length - 1][1]) p.pop(); return p; };
+      const ch = { s: o.s.map(([c, n, z]) => ({ c, n, en: decEN(z) })), w: o.w.map((x) => (x[0] === 'line' ? { line: true, pts: decEN(x[1]) } : { pts: ring(x) })), g: o.g.map(ring), l: o.l.map(ring), k: o.k.map(ring), b: [], h: [] };
+      for (const [z, h, kd, name] of o.b) { const pts = ring(z); if (pts.length < 3) continue; let A = 0, ce = 0, cn = 0; for (let i = 0; i < pts.length; i++) { const [a, b] = pts[i], [c, d] = pts[(i + 1) % pts.length], f = a * d - c * b; A += f; ce += (a + c) * f; cn += (b + d) * f; }
+        A /= 2; if (!A) continue; ch.b.push({ pts, h, k: kd, name, e: ce / (6 * A), n: cn / (6 * A), ccw: A > 0, area: Math.abs(A), hs: hash(ce + ',' + cn) }); }
+      this.streetHouses(ch);
+      this.osm.chunks.set(k, ch); this.snapPlaces(ch); this.dirty = true;
+    } catch {} finally { this.osm.loading.delete(k); }
+  }
+  // little suburban houses along real residential streets (where we don't have real footprints)
+  streetHouses(ch) {
+    const R = rng(ch.s.length * 7919 + 13), grid = new Set(), cell = (e, n) => ((e / 26) | 0) + ':' + ((n / 26) | 0);
+    for (const b of ch.b) grid.add(cell(b.e, b.n));
+    for (const st of ch.s) { if (st.c !== 'e') continue;
+      for (let i = 0; i < st.en.length - 1; i++) { const [a, b] = st.en[i], [c, d] = st.en[i + 1], L = Math.hypot(c - a, d - b); if (L < 20) continue; const ux = (c - a) / L, uy = (d - b) / L;
+        for (let t = 14; t < L - 10; t += 30 + R() * 8) for (const side of [-1, 1]) {
+          const off = 21 + R() * 4, cx = a + ux * t - uy * off * side, cy = b + uy * t + ux * off * side;
+          if (this.isWater(cx, cy) || this.bTiles?.has(this.tileKey(cx, cy)) || grid.has(cell(cx, cy)) || R() < 0.12) continue; grid.add(cell(cx, cy));
+          const w = 7 + R() * 3, dd = 6 + R() * 2.5, pts = [[-w, -dd], [w, -dd], [w, dd], [-w, dd]].map(([p, q]) => [cx + p * ux - q * -uy * side * 0 - q * uy, cy + p * uy + q * ux]);
+          ch.h.push({ pts, h: 4.5 + R() * 2, k: 'h', e: cx, n: cy, ccw: true, hs: (R() * 1e9) | 0, small: true });
+          if (R() < 0.45) this.trees.push({ e: cx + ux * 14, n: cy + uy * 14, r: 6 + R() * 5, k: R(), osm: true }); } } }
+  }
+  snapPlaces(ch) {
+    for (const x of this.places) { if (x.bld) continue; let best = null, bd = 55 * 55;
+      for (const b of ch.b) { if (b.k === 'g' || b.area < 60) continue; const d = (b.e - x.e) ** 2 + (b.n - x.n) ** 2; const inside = inPoly(x.e, x.n, b.pts); if (inside) { best = b; break; } if (d < bd) { bd = d; best = b; } }
+      if (best && !best.place) { x.bld = best; best.place = x; } }
+  }
+
   // ---------- scenery (generated once, deterministic) ----------
   buildScenery() {
-    this.houses = []; this.trees = []; this.blocks = [];
+    this.houses = []; this.trees = (this.trees || []).filter((t) => t.osm); this.blocks = [];
     for (const t of this.towns) {
       const R = rng(hash(t.n)), step = 150, [ce, cn] = t.en, N = Math.ceil(t.r / step);
       for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
         const e = ce + i * step + 75 + (R() - 0.5) * 24, n = cn + j * step + 75 + (R() - 0.5) * 24, d = Math.hypot(e - ce, n - cn) / t.r;
         if (d > 1 || this.isWater(e, n)) continue;
+        if (this.osmIndex) { if (R() < 0.3) this.trees.push({ e, n, r: 10 + R() * 9, k: R() }); continue; }
         const core = d < 0.25;
         if (R() > t.d * (core ? 0.75 : 0.45) * (1 - d * 0.5)) { if (R() < 0.35) this.trees.push({ e, n, r: 10 + R() * 9, k: R() }); continue; }
         const big = core && R() < 0.3, tall = t.n === 'Galveston' && core && R() < 0.2;
@@ -209,33 +274,55 @@ export class BayMap {
     g.fillStyle = night ? '#4e6b45' : '#9cc982'; g.fillRect(0, 0, this.W, this.H);
     // farmland patches for texture when zoomed out
     if (s < 0.08) { const R = rng(3); g.globalAlpha = 0.18; for (let k = 0; k < 160; k++) { const lat = 29.1 + R() * 0.7, lng = -95.45 + R() * 0.9, [e, n] = en(lat, lng), w = 700 + R() * 1400; g.fillStyle = R() < 0.5 ? '#c7d98f' : '#7fb06b'; this.poly(g, [[e, n], [e + w, n], [e + w, n + w * 0.7], [e, n + w * 0.7]]); g.fill(); } g.globalAlpha = 1; }
-    // town ground + local streets
-    for (const t of this.towns) {
+    // town ground + local streets (procedural, until real data is in)
+    if (!this.land) for (const t of this.towns) {
       if (!this.visible(t.en[0], t.en[1], t.r * s * 1.2 + 50)) continue;
       const ring = []; for (let k = 0; k < 28; k++) { const a = (k / 28) * 6.283; ring.push([t.en[0] + Math.cos(a) * t.r, t.en[1] + Math.sin(a) * t.r]); }
       g.fillStyle = night ? '#5d7458' : '#c3d7ad'; this.poly(g, ring); g.fill();
-      if (s > 0.06) { g.strokeStyle = night ? '#6f7d75' : '#e9e4d6'; g.lineWidth = Math.max(1, 12 * s); g.beginPath();
+      if (s > 0.06 && !this.osmIndex) { g.strokeStyle = night ? '#6f7d75' : '#e9e4d6'; g.lineWidth = Math.max(1, 12 * s); g.beginPath();
         for (let k = -t.r; k <= t.r; k += 300) { const w = Math.sqrt(Math.max(0, t.r * t.r - k * k));
           let [x, y] = this.scr(t.en[0] - w, t.en[1] + k); g.moveTo(x, y); [x, y] = this.scr(t.en[0] + w, t.en[1] + k); g.lineTo(x, y);
           [x, y] = this.scr(t.en[0] + k, t.en[1] - w); g.moveTo(x, y); [x, y] = this.scr(t.en[0] + k, t.en[1] + w); g.lineTo(x, y); }
         g.stroke(); }
     }
-    // water
-    const sand = night ? '#a39a7c' : '#ecdcae', water = night ? '#24476b' : '#5fb2d9', deep = night ? '#1c3a5a' : '#4aa0cc';
-    for (const [k, col] of [['gulf', deep], ['bay', water], ['lake', water]]) { this.poly(g, this.water[k]); g.strokeStyle = sand; g.lineJoin = 'round'; g.lineWidth = Math.max(3, 90 * s); g.stroke(); }
-    for (const [k, col] of [['gulf', deep], ['bay', water], ['lake', water]]) { this.poly(g, this.water[k]); g.fillStyle = col; g.fill(); }
+    // water — real shoreline when the OpenStreetMap land shapes are loaded, hand-drawn otherwise
+    const sand = night ? '#a39a7c' : '#ecdcae', water = night ? '#24476b' : '#5fb2d9', deep = night ? '#1c3a5a' : '#4aa0cc', grass = night ? '#4e6b45' : '#9cc982';
+    if (this.land) {
+      g.fillStyle = water; g.fillRect(0, 0, this.W, this.H);
+      g.lineJoin = 'round'; g.strokeStyle = sand; g.lineWidth = Math.max(2.5, 40 * s); for (const r of this.land) { this.poly(g, r); g.stroke(); }
+      g.fillStyle = grass; for (const r of this.land) { this.poly(g, r); g.fill(); }
+      // town ground on top of the land
+      for (const t of this.towns) { if (!this.visible(t.en[0], t.en[1], t.r * s * 1.2 + 50)) continue; const ring = []; for (let k = 0; k < 28; k++) { const a = (k / 28) * 6.283; ring.push([t.en[0] + Math.cos(a) * t.r, t.en[1] + Math.sin(a) * t.r]); }
+        g.save(); g.beginPath(); for (const r of this.land) { r.forEach(([e, n], i) => { const [x, y] = this.scr(e, n); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } g.clip(); g.fillStyle = night ? '#5d7458' : '#c3d7ad'; this.poly(g, ring); g.fill(); g.restore(); }
+    } else {
+      for (const [k, col] of [['gulf', deep], ['bay', water], ['lake', water]]) { this.poly(g, this.water[k]); g.strokeStyle = sand; g.lineJoin = 'round'; g.lineWidth = Math.max(3, 90 * s); g.stroke(); }
+      for (const [k, col] of [['gulf', deep], ['bay', water], ['lake', water]]) { this.poly(g, this.water[k]); g.fillStyle = col; g.fill(); }
+    }
     g.strokeStyle = water; g.lineCap = 'round';
-    g.lineWidth = Math.max(2, 220 * s); this.line(g, enPoly(GEO.channel)); g.stroke();
-    g.lineWidth = Math.max(1.2, 60 * s); for (const cr of GEO.creeks) { this.line(g, enPoly(cr)); g.stroke(); }
+    if (!this.land) { g.lineWidth = Math.max(2, 220 * s); this.line(g, enPoly(GEO.channel)); g.stroke(); }
+    g.lineWidth = Math.max(1.2, 60 * s); if (!this.land) for (const cr of GEO.creeks) { this.line(g, enPoly(cr)); g.stroke(); }
+    // detail chunks: parks, ponds, parking, beaches, local streets
+    const vis = s > 0.045 ? this.chunksInView() : [];
+    for (const k of vis) if (!this.osm.chunks.has(k) && !this.osm.loading.has(k)) this.loadChunk(k);
+    const chs = vis.map((k) => this.osm.chunks.get(k)).filter(Boolean);
+    for (const ch of chs) {
+      g.fillStyle = night ? '#3f6640' : '#8cc272'; for (const r of ch.g) { this.poly(g, r); g.fill(); }
+      g.fillStyle = sand; for (const r of ch.k) { this.poly(g, r); g.fill(); }
+      for (const w of ch.w) { if (w.line) { g.strokeStyle = water; g.lineWidth = Math.max(1, 14 * s); this.line(g, w.pts); g.stroke(); } else { g.fillStyle = water; this.poly(g, w.pts); g.fill(); } }
+      g.fillStyle = night ? '#4a4f53' : '#c9c7c1'; if (s > 0.08) for (const r of ch.l) { this.poly(g, r); g.fill(); }
+    }
+    if (s > 0.045) for (const ch of chs) for (const st of ch.s) { const [w, m] = RW[st.c] || RW.e; g.strokeStyle = night ? '#3a3f42' : st.c === 'w' ? '#e8e1d0' : '#8d9196'; g.lineWidth = Math.max(m, w * s); this.line(g, st.en); g.stroke(); }
     // roads
-    for (const r of this.roads) { g.strokeStyle = night ? '#2f3437' : '#6d7277'; g.lineWidth = Math.max(r.w * 0.9, r.w * 26 * s); this.line(g, r.en); g.stroke(); }
-    if (s > 0.12) { g.setLineDash([10 * s * 4, 10 * s * 5]); g.strokeStyle = '#f2d25c'; g.lineWidth = Math.max(1, 2.2 * s); for (const r of this.roads) { this.line(g, r.en); g.stroke(); } g.setLineDash([]); }
+    const RD = this.realRoads || this.roads.map((r) => ({ ...r, c: r.w >= 3 ? 'm' : r.w >= 2 ? 't' : r.w >= 1.4 ? 'p' : 's' }));
+    for (const r of RD) { if (r.c === 'r' && s < 0.012 || r.c === 'l' && s < 0.03) continue; const [w, m] = RW[r.c]; g.strokeStyle = night ? '#2f3437' : 'mt'.includes(r.c) ? '#5f6469' : '#7a7f84'; g.lineWidth = Math.max(m, w * s); this.line(g, r.en); g.stroke(); }
+    if (s > 0.12) { g.setLineDash([10 * s * 4, 10 * s * 5]); g.strokeStyle = '#f2d25c'; g.lineWidth = Math.max(1, 2.2 * s); for (const r of RD) { if (!'mtps'.includes(r.c)) continue; this.line(g, r.en); g.stroke(); } g.setLineDash([]); }
     // trees + houses + places + landmarks, depth sorted as one list
     const items = [];
     if (s > 0.035) { for (const tr of this.trees) if (this.visible(tr.e, tr.n)) items.push(['tree', tr]); }
     if (s > 0.055) { for (const h of this.houses) if (this.visible(h.e, h.n)) items.push(['house', h]); }
+    if (s > 0.07) for (const ch of chs) { for (const b of ch.b) if (this.visible(b.e, b.n)) items.push(['bld', b]); if (s > 0.1) for (const b of ch.h) if (this.visible(b.e, b.n)) items.push(['bld', b]); }
     const bigView = s > 0.07;
-    if (bigView) for (const x of this.places) if (this.visible(x.e, x.n)) items.push(['place', x]);
+    if (bigView) for (const x of this.places) if (!x.bld && this.visible(x.e, x.n)) items.push(['place', x]);
     for (const m of this.marks) if (this.visible(m.en[0], m.en[1], 200)) items.push(['mark', m]);
     items.sort((a, b) => (a[1].e ?? a[1].en[0]) - (a[1].n ?? a[1].en[1]) - ((b[1].e ?? b[1].en[0]) - (b[1].n ?? b[1].en[1])));
     for (const [k, o] of items) {
@@ -251,6 +338,7 @@ export class BayMap {
         else this.box(g, o.e, o.n, o.a, o.b, o.h, o.c, o.roof);
         if (night && s > 0.15) { g.fillStyle = 'rgba(255,214,120,.85)'; const [wx, wy] = this.scr(o.e, o.n - o.b, o.h * 0.5); g.fillRect(wx - 2, wy - 2, 4, 3); } }
       else if (k === 'place') this.drawPlace(g, o, night);
+      else if (k === 'bld') this.drawBld(g, o, night);
       else if (k === 'mark') this.drawMark(g, o, night);
     }
     // labels
@@ -260,10 +348,23 @@ export class BayMap {
       g.font = `700 ${fs}px Inter,system-ui,sans-serif`; const w = g.measureText(t.n).width + 12; if (placed.some((r) => Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < 18)) continue; placed.push([x, y, w]); g.fillStyle = night ? 'rgba(20,24,30,.75)' : 'rgba(255,255,255,.85)'; this.round(g, x - w / 2, y - 9, w, 18, 9); g.fill(); g.fillStyle = night ? '#e8e4da' : '#3a3128'; g.fillText(t.n, x, y + 0.5); }
     if (s < 0.05) { g.font = 'italic 600 13px Fraunces,Georgia,serif'; g.fillStyle = night ? '#9cc3e6' : '#2f6f97';
       for (const [txt, ll] of [['Galveston Bay', [29.5, -94.84]], ['Gulf of Mexico', [29.12, -94.8]], ['West Bay', [29.22, -95.03]], ['Trinity Bay', [29.7, -94.75]], ['Clear Lake', [29.565, -95.06]]]) { if (txt === 'Clear Lake' && s < 0.03) continue; const [x, y] = this.scr(...en(...ll)); g.fillText(txt, x, y); } }
-    if (s >= 0.03 && s < 0.16) { g.font = '700 9px Inter,system-ui,sans-serif'; for (const r of this.roads) { if (r.w < 1.4) continue; const mid = r.en[(r.en.length / 2) | 0]; if (!this.visible(mid[0], mid[1])) continue; const [x, y] = this.scr(...mid); const w = g.measureText(r.n).width + 8; g.fillStyle = r.n.startsWith('I-') ? '#2a5bb8' : '#f4f1e8'; this.round(g, x - w / 2, y - 7, w, 14, 3); g.fill(); g.fillStyle = r.n.startsWith('I-') ? '#fff' : '#333'; g.fillText(r.n, x, y + 0.5); } }
+    if (s >= 0.03 && s < 0.16) { g.font = '700 9px Inter,system-ui,sans-serif'; for (const r of (this.realRoads ? [] : this.roads)) { if (r.w < 1.4) continue; const mid = r.en[(r.en.length / 2) | 0]; if (!this.visible(mid[0], mid[1])) continue; const [x, y] = this.scr(...mid); const w = g.measureText(r.n).width + 8; g.fillStyle = r.n.startsWith('I-') ? '#2a5bb8' : '#f4f1e8'; this.round(g, x - w / 2, y - 7, w, 14, 3); g.fill(); g.fillStyle = r.n.startsWith('I-') ? '#fff' : '#333'; g.fillText(r.n, x, y + 0.5); } }
   }
   round(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
+  drawBld(g, B, night) {
+    const P = B.pts, n = P.length, s = this.s, x = B.place, h = B.h * (B.small ? 1 : 1);
+    const wall = x ? '#f7efe2' : B.k === 'h' ? HWALL[B.hs % HWALL.length] : BCOL[B.k] || BCOL.o, roof = x ? x.m.color : B.k === 'h' ? HROOF[B.hs % HROOF.length] : BROOF[B.k] || BROOF.o;
+    const base = P.map(([e, q]) => this.scr(e, q, 0)), top = P.map(([e, q]) => this.scr(e, q, h));
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, de = P[j][0] - P[i][0], dn = P[j][1] - P[i][1], nx = B.ccw ? dn : -dn, ny = B.ccw ? -de : de;
+      if (nx - ny <= 0) continue; g.fillStyle = shade(wall, ny < 0 && -ny > nx ? 0.88 : 0.72); g.beginPath(); g.moveTo(...base[i]); g.lineTo(...base[j]); g.lineTo(...top[j]); g.lineTo(...top[i]); g.closePath(); g.fill(); }
+    g.fillStyle = roof; g.beginPath(); top.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill();
+    if (s > 0.35 && !B.small) { g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 1; g.stroke(); }
+    if (x) { // awning + sign on the card spot's real building
+      if (s > 0.15) { const [rx, ry] = this.scr(B.e, B.n, h); g.font = `${Math.max(11, Math.min(28, 34 * s))}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(x.m.emoji, rx, ry); }
+      if (night) { g.fillStyle = 'rgba(255,214,120,.5)'; g.beginPath(); base.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill(); } }
+    else if (night && s > 0.2 && !B.small && B.k !== 'g') { g.fillStyle = 'rgba(255,214,120,.8)'; const [wx, wy] = this.scr(B.e, B.n, h * 0.5); g.fillRect(wx - 2, wy - 1, 4, 3); }
+  }
   drawPlace(g, x, night) {
     const on = this.shown.has(x.p.id), col = on ? x.m.color : '#b9b2a8', s = this.s;
     g.globalAlpha = on ? 1 : 0.55;
@@ -326,9 +427,9 @@ export class BayMap {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     if (s > 0.07) {
       for (const x of this.places) { if (!this.shown.has(x.p.id) || !this.visible(x.e, x.n)) continue; const sel = this.sel === x;
-        const [px, py0] = this.scr(x.e, x.n, 16), py = py0 - (s > 0.18 ? 30 * Math.min(1, s * 1.5) : 4) - (sel ? 6 + Math.abs(Math.sin(this.t * 4)) * 6 : 0), r = sel ? 15 : 12;
+        const [px, py0] = x.bld ? this.scr(x.bld.e, x.bld.n, x.bld.h) : this.scr(x.e, x.n, 16), py = py0 - (s > 0.18 ? 30 * Math.min(1, s * 1.5) : 4) - (sel ? 6 + Math.abs(Math.sin(this.t * 4)) * 6 : 0), r = sel ? 15 : 12;
         g.fillStyle = sel ? '#1f6feb' : x.m.color; g.beginPath(); g.arc(px, py - r, r, Math.PI * 0.85, Math.PI * 0.15); g.lineTo(px, py + 2); g.closePath(); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
-        g.fillStyle = '#fff'; g.font = `800 ${sel ? 11 : 10}px Inter,system-ui,sans-serif`; g.fillText((x.p.pct || '%') + '%', px, py - r);
+        g.fillStyle = '#fff'; g.font = `800 ${sel ? 11 : 10}px Inter,system-ui,sans-serif`; g.fillText(x.p.pct ? x.p.pct + '%' : '★', px, py - r);
         if (s > 0.5 || sel) { g.font = '700 11px Inter,system-ui,sans-serif'; const w = g.measureText(x.p.name).width + 10; g.fillStyle = 'rgba(255,255,255,.92)'; this.round(g, px - w / 2, py + 6, w, 17, 8); g.fill(); g.fillStyle = '#2a211a'; g.fillText(x.p.name, px, py + 15); }
         this.hits.push({ type: 'place', pl: x, x: px, y: py - r, r: 22 }); }
     } else {

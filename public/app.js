@@ -10,29 +10,38 @@ const store = {
 };
 const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); };
 
-let ALL = [], PLACES = [], DATA = {};
+let ALL = [], PLACES = [], WELL = [], DATA = {};
 const S = {
   mood: store.get('mood', null), areas: new Set(store.get('areas', [])), party: store.get('party', 2), extras: new Set(store.get('extras', [])),
   favs: new Set(store.get('favs', [])), visits: store.get('visits', []), buy: store.get('buy', '2026-11'), week: store.get('week', {}), days: store.get('days', ['Fri', 'Sat', 'Sun']),
-  me: null, b: { q: '', town: null, cuisine: null, fav: false, sort: 'az' },
+  me: null, b: { kind: 'food', q: '', town: null, cuisine: null, fav: false, sort: 'az' },
 };
 const save = () => { store.set('mood', S.mood); store.set('areas', [...S.areas]); store.set('party', S.party); store.set('extras', [...S.extras]); store.set('favs', [...S.favs]); store.set('visits', S.visits); store.set('buy', S.buy); store.set('week', S.week); store.set('days', S.days); };
 
-const WATER = new Set(['Kemah', 'Seabrook', 'Galveston', 'Clear Lake', 'Nassau Bay', 'La Porte', 'League City']);
+const WATER = new Set(['Kemah', 'Seabrook', 'Galveston', 'Clear Lake Shores', 'Nassau Bay', 'La Porte', 'San Leon', 'Bacliff']);
+const feat = (p, re) => (p.features || []).some((f) => re.test(f));
 const MOODS = [
   { id: 'seafood', e: '🦞', t: 'Seafood & Cajun', f: (p) => has(p, 'Seafood', 'Cajun') },
-  { id: 'texmex', e: '🌮', t: 'Tex-Mex', f: (p) => has(p, 'Mexican', 'Tex-Mex', 'Latin') },
+  { id: 'texmex', e: '🌮', t: 'Tex-Mex & Latin', f: (p) => has(p, 'Mexican', 'Tex-Mex', 'Latin', 'Tacos', 'Latin American', 'Guatemalan') },
   { id: 'italian', e: '🍕', t: 'Italian & pizza', f: (p) => has(p, 'Italian', 'Pizza') },
-  { id: 'asian', e: '🍣', t: 'Sushi & Asian', f: (p) => has(p, 'Japanese', 'Sushi', 'Asian', 'Chinese', 'Thai', 'Vietnamese', 'Ramen', 'Indian') },
-  { id: 'comfort', e: '🍔', t: 'Burgers & comfort', f: (p) => has(p, 'American', 'Burgers', 'Chicken', 'Sandwiches', 'BBQ', 'Soul', 'Wings') },
-  { id: 'coffee', e: '☕', t: 'Coffee & sweets', f: (p) => has(p, 'Cafe', 'Coffee', 'Bakery', 'Desserts', 'Ice Cream', 'Breakfast') },
-  { id: 'drinks', e: '🍺', t: 'Drinks & draft', f: (p) => has(p, 'Draft House', 'Bar') },
-  { id: 'water', e: '⛵', t: 'By the water', f: (p) => WATER.has(p.city) },
+  { id: 'asian', e: '🍣', t: 'Asian & Indian', f: (p) => has(p, 'Japanese', 'Sushi', 'Asian', 'Chinese', 'Thai', 'Vietnamese', 'Ramen', 'Indian', 'Korean', 'Hawaiian') },
+  { id: 'med', e: '🥙', t: 'Mediterranean', f: (p) => has(p, 'Greek', 'Mediterranean', 'Lebanese', 'Middle Eastern', 'Halal') },
+  { id: 'comfort', e: '🍔', t: 'Burgers & comfort', f: (p) => has(p, 'American', 'Burgers', 'Chicken', 'Sandwiches', 'BBQ', 'Soul', 'Wings', 'Southern') },
+  { id: 'steak', e: '🥩', t: 'Steakhouse splurge', f: (p) => has(p, 'Steakhouse') || p.price === '$$$' || p.price === '$$$$' },
+  { id: 'coffee', e: '☕', t: 'Coffee, brunch & sweets', f: (p) => has(p, 'Cafe', 'Coffee', 'Bakery', 'Desserts', 'Ice Cream', 'Breakfast', 'Brunch', 'Donuts', 'Sweets', 'Smoothies') },
+  { id: 'drinks', e: '🍺', t: 'Drinks & draft', f: (p) => has(p, 'Draft House', 'Bar', 'Patio Bar', 'Sports Bar', 'Wine Bar') || feat(p, /full bar/i) },
+  { id: 'water', e: '⛵', t: 'By the water', f: (p) => feat(p, /waterfront/i) || (!p.features && WATER.has(p.city)) },
+  { id: 'date', e: '🕯️', t: 'Date night', f: (p) => feat(p, /romantic|quiet/i) },
+  { id: 'family', e: '👨‍👩‍👧', t: 'Family night', f: (p) => feat(p, /family/i) },
+  { id: 'party', e: '🎉', t: 'Lively & loud', f: (p) => feat(p, /loud/i) || has(p, 'Sports Bar', 'Patio Bar') },
   { id: 'deal', e: '💸', t: 'Biggest discount', f: (p) => (p.pct || 0) >= 15 },
   { id: 'crew', e: '👯', t: 'Bring the crew', f: (p) => p.guests == null || p.guests >= 4 },
   { id: 'new', e: '🧭', t: 'Somewhere new', f: (p) => !S.visits.some((v) => v.id === p.id) },
 ];
 const EXTRAS = [
+  { id: 'dog', t: '🐕 Dog friendly', f: (p) => feat(p, /dog/i) },
+  { id: 'bar', t: '🍸 Full bar', f: (p) => feat(p, /full bar/i) },
+  { id: 'cheap', t: '💲 $ only', f: (p) => p.price === '$' },
   { id: 'booze', t: '🍷 Discount covers drinks', f: (p) => !(p.excludes || []).some((x) => /alcohol|drink/i.test(x)) },
   { id: 'togo', t: '🥡 Works for to-go', f: (p) => !(p.excludes || []).some((x) => /to-?go/i.test(x)) },
   { id: 'fav', t: '❤️ Favorites', f: (p) => S.favs.has(p.id) },
@@ -50,19 +59,25 @@ const locate = () => new Promise((res, rej) => { if (!navigator.geolocation) ret
 // ---------- cards ----------
 const guestTxt = (p) => (p.guests == null ? null : p.guests === 1 ? 'cardholder only' : `up to ${p.guests} guests`);
 function spotCard(p, cls = 'spot') {
-  const m = meta(p), d = dist(p), visits = S.visits.filter((v) => v.id === p.id).length, partyWarn = p.guests && S.party > p.guests;
-  const where = p.kind === 'restaurant' ? `${esc(p.city)}${d != null ? ` · ${d.toFixed(1)} mi` : ''}` : p.kind === 'online' ? '🌐 Online' : p.kind === 'delivery' ? '🚚 Delivery' : '🎉 Catering';
+  const m = meta(p), d = dist(p), visits = S.visits.filter((v) => v.id === p.id).length, partyWarn = p.kind === 'restaurant' && p.guests && S.party > p.guests;
+  const kindTxt = { online: '🌐 Online', delivery: '🚚 Delivery', catering: '🎉 Catering' }[p.kind];
+  const where = kindTxt || `${esc(p.city)}${d != null && p.lat != null ? ` · ${d.toFixed(1)} mi` : ''}${p.kind === 'wellness' ? ' · 💆 Living & Wellness' : ''}`;
+  const tel = p.phone ? 'tel:' + p.phone.replace(/[^\d+]/g, '') : null;
   return `<article class="${cls}" data-id="${esc(p.id)}">
     <div class="top"><div class="em" style="background:${m.color}22">${m.emoji}</div>
-      <div><div class="nm">${esc(p.name)}</div><div class="ct">${where}${visits ? ` · ✓ ${visits}×` : ''}</div></div>
-      ${p.pct ? `<span class="pct">${p.pct}%</span>` : ''}</div>
-    <div class="offer">${esc(p.offer || 'Card discount')}</div>
+      <div><div class="nm">${esc(p.name)}${p.featured ? '<span class="badge">★ Featured</span>' : ''}</div><div class="ct">${where}${p.price ? ' · ' + esc(p.price) : ''}${visits ? ` · ✓ ${visits}×` : ''}</div></div>
+      ${p.pct ? `<span class="pct">${p.pct}%</span>` : '<span class="pct" style="background:var(--accent)">perk</span>'}</div>
+    <div class="offer">${esc(p.offer || 'Card discount — see listing')}</div>
     ${(p.excludes || []).length ? `<div class="ex">Excludes: ${esc(p.excludes.join(', '))}</div>` : ''}
     ${partyWarn ? `<div class="warnline">Heads up: the discount covers ${guestTxt(p)} — you're ${S.party}.</div>` : ''}
-    <div class="tags">${(p.cuisines || []).map((c) => `<span class="tag">${esc(c)}</span>`).join('')}${p.approx && p.kind === 'restaurant' ? '<span class="tag" title="Map spot is approximate">≈ map pin</span>' : ''}</div>
+    ${p.highlight ? `<div class="meta">✨ ${esc(p.highlight)}</div>` : ''}
+    <div class="tags">${(p.cuisines || []).map((c) => `<span class="tag">${esc(c)}</span>`).join('')}${(p.features || []).map((f) => `<span class="tag">${/dog/i.test(f) ? '🐕' : /bar/i.test(f) ? '🍸' : /patio|outdoor/i.test(f) ? '🌤️' : /kid/i.test(f) ? '🧒' : '•'} ${esc(f)}</span>`).join('')}${p.approx && p.kind === 'restaurant' ? '<span class="tag" title="Map spot is approximate">≈ map pin</span>' : ''}</div>
     <div class="acts">
-      ${p.kind === 'restaurant' ? `<button data-act="map">🗺️ Map</button>` : ''}
+      ${p.lat != null || p.kind === 'restaurant' ? `<button data-act="map">🗺️ Map</button>` : ''}
       ${mapsLink(p) ? `<a href="${mapsLink(p)}" target="_blank" rel="noopener">🧭 Go</a>` : ''}
+      ${tel ? `<a href="${tel}">📞 Call</a>` : ''}
+      ${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener">📋 Menu</a>` : ''}
+      ${p.reserve ? `<a href="${esc(p.reserve)}" target="_blank" rel="noopener">📅 Book</a>` : ''}
       ${p.website ? `<a href="${esc(p.website)}" target="_blank" rel="noopener">🌐 Site</a>` : ''}
       <a href="${esc(p.url)}" target="_blank" rel="noopener">📄 Listing</a>
       <button data-act="fav" class="fav ${S.favs.has(p.id) ? 'on' : ''}">${S.favs.has(p.id) ? '❤️' : '🤍'}</button>
@@ -123,7 +138,7 @@ $('#zOut').onclick = () => map.zoomAt(1 / 1.8, map.W / 2, map.H / 2);
 $('#zHome').onclick = () => map.home();
 $('#zMe').onclick = async () => { try { await locate(); map.focusLatLng(...S.me); } catch { toast('Location is off — allow it in your browser'); } };
 $('#zNight').onclick = () => { map.night = map.night === 'auto' ? (map.isNight() ? 'day' : 'night') : map.night === 'day' ? 'night' : 'day'; map.dirty = true; toast(map.night === 'night' ? '🌙 Night mode' : '☀️ Day mode'); };
-$('#mapCuisine').addEventListener('change', (e) => { const c = e.target.value; map.setShown(PLACES.filter((p) => !c || (p.cuisines || []).includes(c)).map((p) => p.id)); });
+$('#mapCuisine').addEventListener('change', (e) => { const c = e.target.value; map.setShown((c === '__well' ? WELL : c === '__all' ? ALL : PLACES.filter((p) => !c || (p.cuisines || []).includes(c))).map((p) => p.id)); });
 $('#mapTown').addEventListener('change', (e) => { if (e.target.value) map.focusTown(e.target.value); e.target.value = ''; });
 
 // ---------- week ----------
@@ -153,17 +168,20 @@ $('#weekOut').addEventListener('click', (e) => { const b = e.target.closest('[da
 
 // ---------- browse ----------
 function renderBrowse() {
-  const B = S.b, towns = [...new Set(ALL.map((p) => p.city))].sort(), cus = [...new Set(ALL.flatMap((p) => p.cuisines || []))].sort();
-  $('#bTown').innerHTML = towns.map((t) => `<button class="chip ${B.town === t ? 'on' : ''}" data-bt="${esc(t)}">${esc(t)} <small>${ALL.filter((p) => p.city === t).length}</small></button>`).join('');
+  const B = S.b, SRC = B.kind === 'food' ? PLACES : B.kind === 'wellness' ? WELL : ALL;
+  document.querySelectorAll('#bKind button').forEach((b) => b.classList.toggle('on', b.dataset.k === B.kind));
+  const towns = [...new Set(SRC.map((p) => p.city))].sort(), cus = [...new Set(SRC.flatMap((p) => p.cuisines || []))].sort();
+  $('#bTown').innerHTML = towns.map((t) => `<button class="chip ${B.town === t ? 'on' : ''}" data-bt="${esc(t)}">${esc(t)} <small>${SRC.filter((p) => p.city === t).length}</small></button>`).join('');
   $('#bCuisine').innerHTML = cus.map((c) => `<button class="chip ${B.cuisine === c ? 'on' : ''}" data-bc="${esc(c)}">${(meta({ cuisines: [c] }).emoji)} ${esc(c)}</button>`).join('');
   $('#bMisc').innerHTML = `<button class="chip ${B.fav ? 'on' : ''}" data-bf="1">❤️ Favorites</button>`;
   const q = B.q.trim().toLowerCase();
-  let L = ALL.filter((p) => (!B.town || p.city === B.town) && (!B.cuisine || (p.cuisines || []).includes(B.cuisine)) && (!B.fav || S.favs.has(p.id)) && (!q || [p.name, p.city, p.address, p.offer, ...(p.cuisines || [])].join(' ').toLowerCase().includes(q)));
+  let L = SRC.filter((p) => (!B.town || p.city === B.town) && (!B.cuisine || (p.cuisines || []).includes(B.cuisine)) && (!B.fav || S.favs.has(p.id)) && (!q || [p.name, p.city, p.address, p.offer, ...(p.cuisines || []), ...(p.features || [])].join(' ').toLowerCase().includes(q)));
   const sorts = { az: (a, b) => a.name.localeCompare(b.name), pct: (a, b) => (b.pct || 0) - (a.pct || 0) || a.name.localeCompare(b.name), near: (a, b) => (dist(a) ?? 999) - (dist(b) ?? 999), town: (a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name) };
   L.sort(sorts[B.sort]);
-  $('#bCount').textContent = `${L.length} of ${ALL.length}`;
+  $('#bCount').textContent = `${L.length} of ${SRC.length}`;
   $('#bList').innerHTML = L.map((p) => spotCard(p)).join('');
 }
+$('#bKind').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; S.b.kind = b.dataset.k; S.b.town = S.b.cuisine = null; renderBrowse(); });
 $('#q').addEventListener('input', (e) => { S.b.q = e.target.value; renderBrowse(); });
 $('#bSort').addEventListener('change', async (e) => { S.b.sort = e.target.value; if (S.b.sort === 'near' && !S.me) { try { await locate(); } catch { toast('Location is off'); } } renderBrowse(); });
 document.querySelector('#v-browse').addEventListener('click', (e) => { const t = e.target.closest('[data-bt]'), c = e.target.closest('[data-bc]'), f = e.target.closest('[data-bf]');
@@ -176,14 +194,18 @@ function renderCard() {
   const endTxt = end.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
   $('#cvValid').textContent = 'Valid through ' + endTxt; $('#cvLeft').textContent = days > 0 ? `${days} days left` : 'Expired';
   const start = new Date(+S.buy.slice(0, 4), +S.buy.slice(5, 7), 1);
+  $('#renewNote').innerHTML = days <= 45 && days > 0 ? `<div class="renew">⏰ ${days} days left — <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">renew your card</a> so there's no gap.</div>` : days <= 0 ? '<div class="renew">Your card has expired — <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">get a new one</a>.</div>' : '';
   $('#validTxt').textContent = `Good from ${start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })} through the end of ${endTxt}.`;
-  const saved = S.visits.reduce((a, v) => a + v.saved, 0); $('#cvSave').textContent = `$${saved.toFixed(2)} saved`;
+  const saved = S.visits.reduce((a, v) => a + v.saved, 0);
+  $('#memberStats').innerHTML = `<div><b>${PLACES.filter((p) => p.kind === 'restaurant').length}</b><span>restaurants</span></div><div><b>${WELL.length}</b><span>wellness</span></div><div><b>${new Set(S.visits.map((v) => v.id)).size}</b><span>tried</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`;
+  renderMemberExtras();
+  $('#cvSave').textContent = `$${saved.toFixed(2)} saved`;
   $('#meterBar').style.width = Math.min(100, (saved / 30) * 100) + '%';
   $('#meterTxt').textContent = saved >= 30 ? `🎉 Paid for itself — $${(saved - 30).toFixed(2)} ahead.` : `$${(30 - saved).toFixed(2)} more in savings and the $30 card has paid for itself.`;
-  const opts = [...ALL].sort((a, b) => a.name.localeCompare(b.name) || a.city.localeCompare(b.city)).map((p) => `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.city)} (${p.pct}%)</option>`);
+  const opts = [...ALL].sort((a, b) => a.name.localeCompare(b.name) || a.city.localeCompare(b.city)).map((p) => `<option value="${esc(p.id)}">${p.kind === 'wellness' ? '💆 ' : ''}${esc(p.name)} — ${esc(p.city)}${p.pct ? ` (${p.pct}%)` : ''}</option>`);
   const keep = $('#logPlace').value; $('#logPlace').innerHTML = opts.join(''); if (keep) $('#logPlace').value = keep;
   if (!$('#logDate').value) $('#logDate').value = new Date().toISOString().slice(0, 10);
-  const tried = new Set(S.visits.map((v) => v.id)), rest = ALL.filter((p) => p.kind === 'restaurant');
+  const tried = new Set(S.visits.map((v) => v.id)), rest = ALL.filter((p) => p.kind === 'restaurant' || p.kind === 'wellness');
   $('#stampCount').textContent = `— ${[...tried].length} of ${rest.length} tried`;
   const order = [...rest].sort((a, b) => (tried.has(b.id) - tried.has(a.id)) || a.name.localeCompare(b.name));
   $('#stamps').innerHTML = order.slice(0, Math.max(24, tried.size)).map((p) => `<div class="stamp ${tried.has(p.id) ? 'got' : ''}" title="${esc(p.name)}">${meta(p).emoji}<small>${esc(p.name)}</small></div>`).join('');
@@ -191,10 +213,28 @@ function renderCard() {
 }
 $('#buyMonth').addEventListener('change', (e) => { if (e.target.value) { S.buy = e.target.value; save(); renderCard(); } });
 $('#logBtn').onclick = () => { const p = ALL.find((q) => q.id === $('#logPlace').value), bill = parseFloat($('#logBill').value); if (!p || !(bill > 0)) return toast('Pick a place and enter the bill');
-  const saved = Math.round(bill * (p.pct || 10)) / 100; S.visits.push({ id: p.id, name: p.name, date: $('#logDate').value, bill, saved }); save(); $('#logBill').value = ''; renderCard(); toast(`Saved $${saved.toFixed(2)} at ${p.name} 🎉`); };
+  const saved = p.pct ? Math.round(bill * p.pct) / 100 : Math.round(bill * 100) / 100; S.visits.push({ id: p.id, name: p.name, date: $('#logDate').value, bill, saved }); save(); $('#logBill').value = ''; renderCard(); toast(`Saved $${saved.toFixed(2)} at ${p.name} 🎉`); };
 $('#visits').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; S.visits.splice(+b.dataset.del, 1); save(); renderCard(); });
 $('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bay-area-eats.json'; a.click(); };
 $('#importIn').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.favs) S.favs = new Set(j.favs); if (j.visits) S.visits = j.visits; if (j.buy) S.buy = j.buy; if (j.week) S.week = j.week; save(); renderAll(); toast('Imported'); } catch { toast('That file did not look right'); } };
+
+function renderMemberExtras() {
+  const R = PLACES.filter((p) => p.kind === 'restaurant'), n = R.length || 1, pct = (f) => Math.round((R.filter(f).length / n) * 100);
+  const rules = [
+    ['👥', 'Guest limits', `${pct((p) => p.guests && p.guests <= 4)}% cap the discount at a set party size — usually up to 4 on one ticket`],
+    ['🙋', 'Cardholder only', `${pct((p) => p.guests === 1)}% discount only the cardholder's own order`],
+    ['🍷', 'Alcohol', `${pct((p) => (p.excludes || []).some((x) => /alcohol|drink/.test(x)))}% leave drinks out; others say "includes alcohol"`],
+    ['🥡', 'To-go', `${pct((p) => (p.excludes || []).includes('to-go'))}% are dine-in only`],
+    ['🏷️', 'Specials & combos', `${pct((p) => (p.excludes || []).some((x) => /special|other offers/.test(x)))}% won't stack with specials or other deals`],
+    ['🔢', 'Codes', 'A few use a code at the kiosk, in their app or online — it\'s in the offer'],
+  ];
+  $('#ruleGrid').innerHTML = rules.map(([e, t, d]) => `<div><b>${e}</b><strong>${t}</strong><span>${d}</span></div>`).join('');
+  const F = (DATA.featured || []).map((f) => ({ ...f, p: ALL.find((q) => q.id === f.id) }));
+  $('#featuredBox').innerHTML = F.length ? `<h3>Featured partners</h3>` + F.map((f) => `<div class="feat" data-feat="${esc(f.id || '')}" data-url="${esc(f.url)}"><span style="font-size:28px">${f.p ? meta(f.p).emoji : '⭐'}</span><div><b>${esc(f.name)}</b><span class="meta">${esc(f.p?.offer || f.text || '')}${f.p ? ' · ' + esc(f.p.city) : ''}</span></div></div>`).join('') : '';
+  $('#newsBox').innerHTML = (DATA.news || []).length ? `<h3>The BAHFL Buzz</h3><div class="news">` + DATA.news.slice(0, 5).map((n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><span>${new Date(n.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${esc(n.text)}</span></a>`).join('') + '</div>' : '';
+}
+$('#featuredBox').addEventListener('click', (e) => { const f = e.target.closest('[data-feat]'); if (!f) return; if (f.dataset.feat) { show('map'); setTimeout(() => map.focus(f.dataset.feat), 60); } else window.open(f.dataset.url, '_blank'); });
+$('#logPlace').addEventListener('change', () => { const p = ALL.find((q) => q.id === $('#logPlace').value); $('#logBill').placeholder = p && !p.pct ? 'Amount you saved ($)' : 'Bill before discount ($)'; });
 
 // ---------- ask ----------
 fetch('/api/ask').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.ready) $('#askTab').hidden = false; }).catch(() => {});
@@ -225,15 +265,15 @@ function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard();
 (async () => {
   try { DATA = await (await fetch('places.json', { cache: 'no-cache' })).json(); } catch { DATA = { places: [] }; }
   ALL = (DATA.places || []).map((p) => ({ ...p, cuisines: p.cuisines?.length ? p.cuisines : ['Restaurant'] }));
-  PLACES = ALL;
+  PLACES = ALL.filter((p) => p.kind !== 'wellness'); WELL = ALL.filter((p) => p.kind === 'wellness');
   const rest = ALL.filter((p) => p.kind === 'restaurant'), towns = new Set(rest.map((p) => p.city));
-  $('#hdr').innerHTML = `<span><b>${ALL.length}</b> card spots</span><span><b>${towns.size}</b> towns</span><span>up to <b>${Math.max(0, ...ALL.map((p) => p.pct || 0))}%</b> off</span><span>💳 <b>$30</b>/yr</span>`;
+  $('#hdr').innerHTML = `<span><b>${rest.length}</b> restaurants</span><span><b>${WELL.length}</b> wellness</span><span><b>${towns.size}</b> towns</span><span>up to <b>${Math.max(0, ...rest.map((p) => p.pct || 0))}%</b> off food</span><span>💳 <b>$30</b>/yr</span>`;
   if (DATA.seed) { const n = $('#seedNote'); n.hidden = false; n.textContent = `Showing the first ${ALL.length} listings. The full card list (300+ spots) fills in after the first daily refresh.`; }
   $('#refreshed').textContent = DATA.refreshed ? 'updated ' + new Date(DATA.refreshed).toLocaleDateString() : 'starter list';
   const cus = [...new Set(rest.flatMap((p) => p.cuisines))].sort();
   $('#mapCuisine').innerHTML += cus.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#mapTown').innerHTML += [...towns].filter((t) => GEO.towns.some((q) => q.n === t)).sort().map((t) => `<option>${esc(t)}</option>`).join('');
-  map.setPlaces(ALL);
+  map.setPlaces(ALL); map.setShown(PLACES.map((p) => p.id));
   renderAll();
   const h = location.hash.slice(1); if (['pick', 'map', 'week', 'browse', 'card', 'ask'].includes(h)) show(h);
   if (h === 'surprise') $('#pickBtn').click();

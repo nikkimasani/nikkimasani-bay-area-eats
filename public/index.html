@@ -23,7 +23,7 @@
     <img class="brand-logo" src="icon.svg" alt="" width="52" height="52">
     <div class="brand-txt">
       <h1>Bay Area Eats</h1>
-      <span class="brand-tag">Food Lovers card · Clear Lake to Galveston</span>
+      <span class="brand-tag">Your BAHFL member hub · eat, save, explore</span>
     </div>
     <div class="brand-btns">
       <button class="hbtn" id="themeBtn" aria-label="Theme">🌓</button>
@@ -57,7 +57,7 @@
   <div class="mapwrap" id="mapWrap">
     <canvas id="map"></canvas>
     <div class="mapbar">
-      <select id="mapCuisine" aria-label="Filter by cuisine"><option value="">All cuisines</option></select>
+      <select id="mapCuisine" aria-label="Filter by cuisine"><option value="">All food spots</option><option value="__well">💆 Living &amp; Wellness</option><option value="__all">Everything</option></select>
       <select id="mapTown" aria-label="Jump to a town"><option value="">Jump to…</option></select>
     </div>
     <div class="zoombox">
@@ -80,6 +80,7 @@
 <section class="view" id="v-browse">
   <h2>Every card spot</h2>
   <input class="search" id="q" type="search" placeholder="Search name, town, cuisine…" autocomplete="off">
+  <div class="seg" id="bKind"><button data-k="food" class="on">🍽️ Food &amp; drink</button><button data-k="wellness">💆 Living &amp; Wellness</button><button data-k="all">All</button></div>
   <div class="chips scroll" id="bTown" style="margin-top:10px"></div>
   <div class="chips scroll" id="bCuisine" style="margin-top:8px"></div>
   <div class="row" style="margin-top:8px">
@@ -91,16 +92,38 @@
 </section>
 
 <section class="view" id="v-card">
-  <h2>My card</h2>
+  <h2>Member hub</h2>
   <div class="cardvis">
-    <div class="cv-top"><span>BAY AREA HOUSTON</span><b>FOOD LOVERS</b></div>
+    <div class="cv-top"><span>BAY AREA HOUSTON</span><b>FOOD LOVERS</b><em>VIP Rewards Card · Member</em></div>
     <div class="cv-mid" id="cvSave">$0 saved</div>
     <div class="cv-bot"><span id="cvValid">Valid through —</span><span id="cvLeft"></span></div>
   </div>
   <div class="panel">
     <label class="meta">Month I bought it <input type="month" id="buyMonth"></label>
     <p class="meta" id="validTxt"></p>
+    <div id="renewNote"></div>
   </div>
+  <div class="statrow" id="memberStats"></div>
+
+  <div id="featuredBox"></div>
+
+  <h3>How the card works</h3>
+  <ul class="facts">
+    <li><b>$30 a year</b> for discounts at 300+ locally owned businesses around Galveston Bay — restaurants and Living &amp; Wellness partners.</li>
+    <li><b>Typical savings:</b> 10–15% off your total ticket at participating restaurants. Wellness partners each set their own perk (a % off, a free add-on, a first-visit deal).</li>
+    <li><b>Rolling expiration:</b> 12 full months starting the month after you buy (bought March 2026 → good through April 2027).</li>
+    <li><b>Every spot sets its own rules.</b> The most common ones are below — and each listing in this app shows that spot's exact offer and exclusions.</li>
+  </ul>
+  <h3>The fine print you'll see most</h3>
+  <div class="rulegrid" id="ruleGrid"></div>
+  <h3>Tips for using it <small class="meta">— good habits, not official BAHFL rules</small></h3>
+  <ul class="facts">
+    <li>Have the card ready and mention it before you order or before the bill is run.</li>
+    <li>Check the listing first: guest limits (often "up to 4 on one ticket"), alcohol, to-go and specials exclusions vary.</li>
+    <li>Some spots use a code instead (e.g. at a kiosk or in their app) — it's written in the offer.</li>
+    <li>Tip on the pre-discount total — the staff did the full meal's work.</li>
+  </ul>
+
   <h3>Paying for itself</h3>
   <div class="meter"><i id="meterBar"></i></div>
   <p class="meta" id="meterTxt"></p>
@@ -115,13 +138,20 @@
   <div class="stamps" id="stamps"></div>
   <h3>Visits</h3>
   <div id="visits"></div>
-  <h3>Card basics</h3>
-  <ul class="facts">
-    <li>$30 card; most spots take 10–15% off your ticket.</li>
-    <li>Valid 12 months starting the month after you buy it (bought March 2026 → good through April 2027).</li>
-    <li>Each spot sets its own rules — guest limits, alcohol, to-go and combo exclusions are on every listing here.</li>
-    <li>Questions: <a href="mailto:info@bahfl.com">info@bahfl.com</a> · <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">the card page</a></li>
-  </ul>
+
+  <div id="newsBox"></div>
+
+  <h3>Community &amp; links</h3>
+  <div class="linkgrid">
+    <a href="https://www.facebook.com/groups/BayAreaFoodLovers/" target="_blank" rel="noopener"><b>👥 Facebook group</b><span>Posts, specials and "you have to try it" spots</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener"><b>💳 Buy or renew</b><span>Gift one too — $30</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/new-restaurant-suggestion/" target="_blank" rel="noopener"><b>🍽️ Suggest a restaurant</b><span>Tell BAHFL who to add</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/the-bahfl-buzz/" target="_blank" rel="noopener"><b>📰 The BAHFL Buzz</b><span>Weekly food column</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/start-a-fundraiser/" target="_blank" rel="noopener"><b>🎗️ Start a fundraiser</b><span>Sell cards for your school or group</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/become-a-partner/" target="_blank" rel="noopener"><b>🤝 Know a business?</b><span>Partner info to pass along</span></a>
+    <a href="mailto:info@bahfl.com"><b>✉️ info@bahfl.com</b><span>Questions about your card</span></a>
+    <a href="https://bayareahoustonfoodlovers.com/contact/" target="_blank" rel="noopener"><b>📮 Contact page</b><span>Form on the BAHFL site</span></a>
+  </div>
   <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="exportBtn">⬇️ Export my data</button><label class="btn ghost sm">⬆️ Import<input type="file" id="importIn" accept="application/json" hidden></label></div>
 </section>
 
@@ -140,7 +170,7 @@
   <button data-v="map"><span>🗺️</span>Map</button>
   <button data-v="week"><span>📅</span>Week</button>
   <button data-v="browse"><span>🔎</span>Browse</button>
-  <button data-v="card"><span>💳</span>Card</button>
+  <button data-v="card"><span>🪪</span>Member</button>
   <button data-v="ask" id="askTab" hidden><span>✨</span>Ask</button>
 </nav>
 <div class="toast" id="toast"></div>
