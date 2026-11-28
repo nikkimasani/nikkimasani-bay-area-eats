@@ -17,10 +17,10 @@ const dec = (z) => { const out = []; let a = 0, b = 0; for (let i = 0; i < z.len
 const decEN = (z) => dec(z).map(([a, b]) => en(a, b));
 const toLL = (e, n) => [n / M_LAT + LAT0, e / M_LNG + LNG0];
 const RW = { m: [30, 3.2], t: [24, 2.6], p: [17, 2], s: [13, 1.6], r: [10, 1.1], l: [8, 1], e: [7, 0.7], v: [4, 0.5], w: [3, 0.4] };
-const BCOL = { h: '#f2e6d0', c: '#ebe4d8', a: '#e6dac8', i: '#d7dadd', g: '#ddd6c9', p: '#eadfcc', o: '#e9e2d6' };
-const BROOF = { c: '#b9bec4', a: '#9a8f86', i: '#aeb5bb', g: '#a9a196', p: '#a8665a', o: '#b3aca2' };
-const HROOF = ['#b5523b', '#7d5a44', '#5d6d7e', '#8c6b4f', '#a24c3a', '#6b6f73'];
-const HWALL = ['#f2e6d0', '#e9d5b5', '#d7e3e8', '#f0d9d2', '#dfe8d0', '#e8e1f0', '#fff4dc'];
+const BCOL = { h: '#ece3d3', c: '#e3ddd2', a: '#ddd2c2', i: '#cfd3d6', g: '#d8d2c6', p: '#e2d6c2', o: '#e1dbd0' };
+const BROOF = { c: '#d9dcde', a: '#8f8780', i: '#c3c8cc', g: '#9c958c', p: '#9b6a5c', o: '#c9cbcc' };
+const HROOF = ['#6f6a66', '#5c5854', '#7a6a5a', '#8b857f', '#4f5459', '#94785e', '#6b5547', '#7f8488'];
+const HWALL = ['#efe7da', '#e6d9c3', '#dfe3e2', '#eadbcf', '#e3e5d8', '#f3eee4', '#d9cbb5'];
 const NAMES = ['Darnell', 'Rosa', 'Kim', 'Tran', 'Bubba', 'Lupe', 'Jasmine', 'Hank', 'Priya', 'Marcus', 'Becca', 'Luis', 'Nia', 'Cody', 'Mei', 'Tasha', 'Earl', 'Sofia', 'Andre', 'Kayla', 'Omar', 'June', 'Rey', 'Dot'];
 const SKIN = ['#f1c7a4', '#d9a27a', '#b07a52', '#8a5636', '#5e3a24', '#f5d6bc'];
 const SHIRT = ['#e85d3f', '#3f8fe8', '#f2c14e', '#57b26a', '#a560d8', '#f07fb0', '#3cc1c1', '#ffffff', '#33415c'];
@@ -110,12 +110,12 @@ export class BayMap {
   // little suburban houses along real residential streets (where we don't have real footprints)
   streetHouses(ch) {
     const R = rng(ch.s.length * 7919 + 13), grid = new Set(), cell = (e, n) => ((e / 26) | 0) + ':' + ((n / 26) | 0);
-    for (const b of ch.b) grid.add(cell(b.e, b.n));
+    for (const b of ch.b) { const r = Math.min(4, Math.ceil(Math.sqrt(b.area) / 26)); for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) grid.add(cell(b.e + i * 26, b.n + j * 26)); }
     for (const st of ch.s) { if (st.c !== 'e') continue;
       for (let i = 0; i < st.en.length - 1; i++) { const [a, b] = st.en[i], [c, d] = st.en[i + 1], L = Math.hypot(c - a, d - b); if (L < 20) continue; const ux = (c - a) / L, uy = (d - b) / L;
         for (let t = 14; t < L - 10; t += 30 + R() * 8) for (const side of [-1, 1]) {
           const off = 21 + R() * 4, cx = a + ux * t - uy * off * side, cy = b + uy * t + ux * off * side;
-          if (this.isWater(cx, cy) || this.bTiles?.has(this.tileKey(cx, cy)) || grid.has(cell(cx, cy)) || R() < 0.12) continue; grid.add(cell(cx, cy));
+          if (this.isWater(cx, cy) || grid.has(cell(cx, cy)) || R() < 0.12) continue; grid.add(cell(cx, cy));
           const w = 7 + R() * 3, dd = 6 + R() * 2.5, pts = [[-w, -dd], [w, -dd], [w, dd], [-w, dd]].map(([p, q]) => [cx + p * ux - q * -uy * side * 0 - q * uy, cy + p * uy + q * ux]);
           ch.h.push({ pts, h: 4.5 + R() * 2, k: 'h', e: cx, n: cy, ccw: true, hs: (R() * 1e9) | 0, small: true });
           if (R() < 0.45) this.trees.push({ e: cx + ux * 14, n: cy + uy * 14, r: 6 + R() * 5, k: R(), osm: true }); } } }
@@ -202,6 +202,8 @@ export class BayMap {
   }
   focus(id) { const x = this.places.find((q) => q.p.id === id); if (!x) return; this.sel = x; this.flyTo(x.e, x.n, Math.max(this.s, 0.9)); this.opts.onSelect?.(x.p); }
   focusTown(name) { const t = this.towns.find((q) => q.n === name); if (t) this.flyTo(t.en[0], t.en[1], Math.max(0.18, Math.min(0.45, 900 / t.r * 0.25))); }
+  inView(pad = 0) { return this.places.filter((x) => this.shown.has(x.p.id)).filter((x) => { const [sx, sy] = this.scr(x.e, x.n); return sx > -pad && sy > -pad && sx < this.W + pad && sy < this.H + pad; }).map((x) => x.p); }
+  centerLL() { const [e, n] = this.unscr(this.W / 2, this.H / 2); return toLL(e, n); }
   focusLatLng(lat, lng) { const [e, n] = en(lat, lng); this.me = { e, n }; this.flyTo(e, n, 0.35); }
   scr(e, n, h = 0) { const [X, Y] = iso(e, n); return [(X - this.cx) * this.s + this.W / 2, (Y - this.cy) * this.s + this.H / 2 - h * this.s * HK]; }
   unscr(sx, sy) { const X = (sx - this.W / 2) / this.s + this.cx, Y = (sy - this.H / 2) / this.s + this.cy; const a = X / R2, b = Y / (R2 * 0.5); return [(a + b) / 2, (a - b) / 2]; }
@@ -288,7 +290,7 @@ export class BayMap {
         g.stroke(); }
     }
     // water — real shoreline when the OpenStreetMap land shapes are loaded, hand-drawn otherwise
-    const sand = night ? '#a39a7c' : '#ecdcae', water = night ? '#24476b' : '#5fb2d9', deep = night ? '#1c3a5a' : '#4aa0cc', grass = night ? '#4e6b45' : '#9cc982';
+    const sand = night ? '#9c9478' : '#e4d6ab', water = night ? '#1f4262' : '#5a9fc4', deep = night ? '#183654' : '#4a8db5', grass = night ? '#46613f' : '#a7c08a';
     if (this.land) {
       // outside the data box it's land to the north and west; inside it, water until the land shapes cover it
       g.fillStyle = grass; g.fillRect(0, 0, this.W, this.H);
@@ -298,7 +300,7 @@ export class BayMap {
       g.fillStyle = grass; for (const r of this.land) { this.poly(g, r); g.fill(); }
       // town ground on top of the land
       for (const t of this.towns) { if (!this.visible(t.en[0], t.en[1], t.r * s * 1.2 + 50)) continue; const ring = []; for (let k = 0; k < 28; k++) { const a = (k / 28) * 6.283; ring.push([t.en[0] + Math.cos(a) * t.r, t.en[1] + Math.sin(a) * t.r]); }
-        g.save(); g.beginPath(); for (const r of this.land) { r.forEach(([e, n], i) => { const [x, y] = this.scr(e, n); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } g.clip(); g.fillStyle = night ? '#5d7458' : '#c3d7ad'; this.poly(g, ring); g.fill(); g.restore(); }
+        g.save(); g.beginPath(); for (const r of this.land) { r.forEach(([e, n], i) => { const [x, y] = this.scr(e, n); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } g.clip(); g.fillStyle = night ? '#56664f' : '#c4ccb2'; this.poly(g, ring); g.fill(); g.restore(); }
     } else {
       for (const [k, col] of [['gulf', deep], ['bay', water], ['lake', water]]) { this.poly(g, this.water[k]); g.strokeStyle = sand; g.lineJoin = 'round'; g.lineWidth = Math.max(3, 90 * s); g.stroke(); }
       for (const [k, col] of [['gulf', deep], ['bay', water], ['lake', water]]) { this.poly(g, this.water[k]); g.fillStyle = col; g.fill(); }
@@ -311,28 +313,36 @@ export class BayMap {
     for (const k of vis) if (!this.osm.chunks.has(k) && !this.osm.loading.has(k)) this.loadChunk(k);
     const chs = vis.map((k) => this.osm.chunks.get(k)).filter(Boolean);
     for (const ch of chs) {
-      g.fillStyle = night ? '#3f6640' : '#8cc272'; for (const r of ch.g) { this.poly(g, r); g.fill(); }
+      g.fillStyle = night ? '#3c5f3b' : '#93b877'; for (const r of ch.g) { this.poly(g, r); g.fill(); }
       g.fillStyle = sand; for (const r of ch.k) { this.poly(g, r); g.fill(); }
       for (const w of ch.w) { if (w.line) { g.strokeStyle = water; g.lineWidth = Math.max(1, 14 * s); this.line(g, w.pts); g.stroke(); } else { g.fillStyle = water; this.poly(g, w.pts); g.fill(); } }
-      g.fillStyle = night ? '#4a4f53' : '#c9c7c1'; if (s > 0.08) for (const r of ch.l) { this.poly(g, r); g.fill(); }
+      g.fillStyle = night ? '#43474a' : '#b9b8b3'; if (s > 0.08) for (const r of ch.l) { this.poly(g, r); g.fill(); }
     }
-    if (s > 0.045) for (const ch of chs) for (const st of ch.s) { const [w, m] = RW[st.c] || RW.e; g.strokeStyle = night ? '#3a3f42' : st.c === 'w' ? '#e8e1d0' : '#8d9196'; g.lineWidth = Math.max(m, w * s); this.line(g, st.en); g.stroke(); }
+    if (s > 0.2) { g.strokeStyle = night ? '#5b5f5c' : '#e3ded2'; for (const ch of chs) for (const st of ch.s) { if (st.c === 'w' || st.c === 'v') continue; const [w] = RW[st.c] || RW.e; g.lineWidth = (w + 7) * s; this.line(g, st.en); g.stroke(); } }
+    if (s > 0.045) for (const ch of chs) for (const st of ch.s) { const [w, m] = RW[st.c] || RW.e; g.strokeStyle = night ? '#34383b' : st.c === 'w' ? '#e3dccb' : st.c === 'v' ? '#9a9c9c' : '#6f7376'; g.lineWidth = Math.max(m, w * s); this.line(g, st.en); g.stroke(); }
     // roads
     const RD = this.realRoads || this.roads.map((r) => ({ ...r, c: r.w >= 3 ? 'm' : r.w >= 2 ? 't' : r.w >= 1.4 ? 'p' : 's' }));
-    for (const r of RD) { if (r.c === 'r' && s < 0.012 || r.c === 'l' && s < 0.03) continue; const [w, m] = RW[r.c]; g.strokeStyle = night ? '#2f3437' : 'mt'.includes(r.c) ? '#5f6469' : '#7a7f84'; g.lineWidth = Math.max(m, w * s); this.line(g, r.en); g.stroke(); }
+    for (const r of RD) { if (r.c === 'r' && s < 0.012 || r.c === 'l' && s < 0.03) continue; const [w, m] = RW[r.c]; if (s > 0.15) { g.strokeStyle = night ? '#585c5a' : '#d9d4c8'; g.lineWidth = (w + 8) * s; this.line(g, r.en); g.stroke(); } g.strokeStyle = night ? '#2c3033' : 'mt'.includes(r.c) ? '#4d5154' : '#5d6164'; g.lineWidth = Math.max(m, w * s); this.line(g, r.en); g.stroke(); }
+    if (s > 0.3) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(0.8, 0.6 * s); for (const r of RD) { if (!'mtps'.includes(r.c)) continue; const half = RW[r.c][0] / 2 - 1.2; for (const side of [-1, 1]) { const off = r.en.map(([e, n], i, A) => { const [a, b] = A[Math.max(0, i - 1)], [c, d] = A[Math.min(A.length - 1, i + 1)], L = Math.hypot(c - a, d - b) || 1; return [e - ((d - b) / L) * half * side, n + ((c - a) / L) * half * side]; }); this.line(g, off); g.stroke(); } } }
     if (s > 0.12) { g.setLineDash([10 * s * 4, 10 * s * 5]); g.strokeStyle = '#f2d25c'; g.lineWidth = Math.max(1, 2.2 * s); for (const r of RD) { if (!'mtps'.includes(r.c)) continue; this.line(g, r.en); g.stroke(); } g.setLineDash([]); }
     // trees + houses + places + landmarks, depth sorted as one list
     const items = [];
     if (s > 0.035) { for (const tr of this.trees) if (this.visible(tr.e, tr.n)) items.push(['tree', tr]); }
     if (s > 0.055) { for (const h of this.houses) if (this.visible(h.e, h.n)) items.push(['house', h]); }
-    if (s > 0.07) for (const ch of chs) { for (const b of ch.b) if (this.visible(b.e, b.n)) items.push(['bld', b]); if (s > 0.1) for (const b of ch.h) if (this.visible(b.e, b.n)) items.push(['bld', b]); }
+    if (s > 0.07) for (const ch of chs) { for (const b of ch.b) if (this.visible(b.e, b.n)) items.push(['bld', b]); if (s > 0.08) for (const b of ch.h) if (this.visible(b.e, b.n)) items.push(['bld', b]); }
     const bigView = s > 0.07;
     if (bigView) for (const x of this.places) if (!x.bld && this.visible(x.e, x.n)) items.push(['place', x]);
     for (const m of this.marks) if (this.visible(m.en[0], m.en[1], 200)) items.push(['mark', m]);
+    // soft shadows from each building's real height (sun from the south-east, shadows fall north-west)
+    if (s > 0.1) { g.fillStyle = night ? 'rgba(0,0,0,.10)' : 'rgba(40,50,60,.20)';
+      for (const [k, o] of items) { if (k !== 'bld' && k !== 'house') continue; const h = o.h, de = -h * 0.75, dn = h * 0.55;
+        const P = o.pts || [[o.e - o.a, o.n - o.b], [o.e + o.a, o.n - o.b], [o.e + o.a, o.n + o.b], [o.e - o.a, o.n + o.b]];
+        g.beginPath(); P.forEach(([e, n], i) => { const [x, y] = this.scr(e + de, n + dn); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill();
+        for (let i = 0; i < P.length; i++) { const [a, b] = P[i], [c, d] = P[(i + 1) % P.length]; const p1 = this.scr(a, b), p2 = this.scr(c, d), p3 = this.scr(c + de, d + dn), p4 = this.scr(a + de, b + dn); g.beginPath(); g.moveTo(...p1); g.lineTo(...p2); g.lineTo(...p3); g.lineTo(...p4); g.closePath(); g.fill(); } } }
     items.sort((a, b) => (a[1].e ?? a[1].en[0]) - (a[1].n ?? a[1].en[1]) - ((b[1].e ?? b[1].en[0]) - (b[1].n ?? b[1].en[1])));
     for (const [k, o] of items) {
       if (k === 'tree') { const [x, y] = this.scr(o.e, o.n), r = Math.max(1.5, o.r * s); g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x + r * 0.3, y, r, r * 0.5, 0, 0, 6.29); g.fill();
-        g.fillStyle = night ? '#2f5a33' : o.k < 0.3 ? '#4f9a48' : o.k < 0.7 ? '#5fae52' : '#3f8a44'; g.beginPath(); g.arc(x, y - r * 1.1, r, 0, 6.29); g.fill(); }
+        g.fillStyle = night ? '#2b4f30' : o.k < 0.3 ? '#4d7f3c' : o.k < 0.7 ? '#5b8f45' : '#3f6f36'; g.beginPath(); g.arc(x, y - r * 1.1, r, 0, 6.29); g.fill(); if (r > 3) { g.fillStyle = night ? 'rgba(255,255,255,.05)' : 'rgba(255,255,230,.18)'; g.beginPath(); g.arc(x + r * 0.3, y - r * 1.4, r * 0.5, 0, 6.29); g.fill(); } }
       else if (k === 'house') {
         if (o.pitched && s > 0.2) { this.box(g, o.e, o.n, o.a, o.b, o.h, o.c, o.c); const rh = o.b * 0.8, P = (de, dn, z) => this.scr(o.e + de, o.n + dn, z);
           const n1 = P(-o.a, o.b, o.h), n2 = P(o.a, o.b, o.h), s1 = P(-o.a, -o.b, o.h), s2 = P(o.a, -o.b, o.h), r1 = P(-o.a, 0, o.h + rh), r2 = P(o.a, 0, o.h + rh);
@@ -359,7 +369,7 @@ export class BayMap {
 
   drawBld(g, B, night) {
     const P = B.pts, n = P.length, s = this.s, x = B.place, h = B.h * (B.small ? 1 : 1);
-    const wall = x ? '#f7efe2' : B.k === 'h' ? HWALL[B.hs % HWALL.length] : BCOL[B.k] || BCOL.o, roof = x ? x.m.color : B.k === 'h' ? HROOF[B.hs % HROOF.length] : BROOF[B.k] || BROOF.o;
+    const wall = x ? '#f4ece0' : B.k === 'h' ? HWALL[B.hs % HWALL.length] : BCOL[B.k] || BCOL.o, roof = x ? x.m.color : B.k === 'h' ? HROOF[B.hs % HROOF.length] : BROOF[B.k] || BROOF.o;
     const base = P.map(([e, q]) => this.scr(e, q, 0)), top = P.map(([e, q]) => this.scr(e, q, h));
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, de = P[j][0] - P[i][0], dn = P[j][1] - P[i][1], nx = B.ccw ? dn : -dn, ny = B.ccw ? -de : de;
       if (nx - ny <= 0) continue; g.fillStyle = shade(wall, ny < 0 && -ny > nx ? 0.88 : 0.72); g.beginPath(); g.moveTo(...base[i]); g.lineTo(...base[j]); g.lineTo(...top[j]); g.lineTo(...top[i]); g.closePath(); g.fill(); }

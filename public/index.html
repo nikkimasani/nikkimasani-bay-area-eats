@@ -77,10 +77,12 @@
     <div class="mapbar">
       <select id="mapCuisine" aria-label="Show"><option value="">All food spots</option><option value="__well">💆 Wellness</option><option value="__all">Everything</option></select>
       <select id="mapTown" aria-label="Jump to a town"><option value="">Jump to…</option></select>
+      <button id="listBtn" class="listbtn">☰ List</button>
     </div>
+    <div class="maplist" id="mapList" hidden><div class="maplist-head"><div><b id="mlTitle">In this area</b><span class="meta" id="mlSub"></span></div><button class="btn sm" id="mapBack">🗺️ Map</button></div><div class="grid" id="mlGrid"></div></div>
     <div class="zoombox">
       <button id="zIn" aria-label="Zoom in">＋</button><button id="zOut" aria-label="Zoom out">－</button>
-      <button id="zHome" aria-label="Whole bay">🏝️</button><button id="zMe" aria-label="Where am I">📍</button><button id="zNight" aria-label="Day or night">🌗</button>
+      <button id="zReal" aria-label="Real 3D view" title="Real 3D view">🛰️</button><button id="zHome" aria-label="Whole bay">🏝️</button><button id="zMe" aria-label="Where am I">📍</button><button id="zNight" aria-label="Day or night">🌗</button>
     </div>
     <div class="maphint" id="mapHint">Tap a town to zoom in · tap a storefront for the deal</div>
   </div>

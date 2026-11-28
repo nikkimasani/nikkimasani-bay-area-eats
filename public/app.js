@@ -2,6 +2,7 @@
 import { BayMap } from './map.js';
 import { GEO } from './geo.js';
 import { meta, esc, hash, mapsLink } from './meta.js';
+import { openReal } from './real.js';
 
 const $ = (s) => document.querySelector(s);
 const store = {
@@ -85,6 +86,7 @@ function actions(p, cls = 'acts', withMap = true) {
     ${go ? `<a href="${go}" target="_blank" rel="noopener"><span>🧭</span>Go</a>` : ''}
     ${tel ? `<a href="${tel}"><span>📞</span>Call</a>` : ''}
     ${withMap && p.lat != null ? '<button data-act="map"><span>🗺️</span>Map</button>' : ''}
+    ${p.lat != null ? '<button data-act="real"><span>🛰️</span>3D</button>' : ''}
     <button data-act="log"><span>✅</span>I went</button>
     <button data-act="fav" class="fav2"><span>${S.favs.has(p.id) ? '❤️' : '🤍'}</span>Save</button>
     ${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>` : ''}
@@ -115,10 +117,11 @@ document.addEventListener('click', (ev) => {
   if (ev.target.closest('#sheet .x, #sheet .backdrop')) return closeSheet();
   const b = ev.target.closest('[data-act]'), host = ev.target.closest('[data-id]');
   if (b && host) { ev.stopPropagation(); const p = ALL.find((q) => q.id === host.dataset.id); if (!p) return;
-    if (b.dataset.act === 'map') { closeSheet(); show('map'); setTimeout(() => map.focus(p.id), 60); }
+    if (b.dataset.act === 'map') { closeSheet(); if (!$('#mapList').hidden) closeMapList(); show('map'); setTimeout(() => map.focus(p.id), 60); }
     else if (b.dataset.act === 'fav') { S.favs.has(p.id) ? S.favs.delete(p.id) : S.favs.add(p.id); save(); document.querySelectorAll(`[data-id="${CSS.escape(p.id)}"] .fav`).forEach((f) => (f.textContent = S.favs.has(p.id) ? '❤️' : '🤍')); document.querySelectorAll(`[data-id="${CSS.escape(p.id)}"] .fav2 span`).forEach((f) => (f.textContent = S.favs.has(p.id) ? '❤️' : '🤍')); }
     else if (b.dataset.act === 'log') { closeSheet(); show('card'); $('#logBox').hidden = false; $('#logPlace').value = p.id; $('#logPlace').dispatchEvent(new Event('change')); $('#logBill').focus(); }
     else if (b.dataset.act === 'spin') $('#pickBtn').click();
+    else if (b.dataset.act === 'real') { closeSheet(); real3D(p); }
     return; }
   const c = ev.target.closest('article.card[data-id]'); if (c && !c.classList.contains('hero')) { const p = ALL.find((q) => q.id === c.dataset.id); if (p) openDetail(p); }
 });
@@ -160,9 +163,13 @@ $('#pickBtn').addEventListener('click', () => {
   const m = meta(p);
   $('#pickOut').innerHTML = `<article class="card hero" data-id="${esc(p.id)}"><div class="top"><div class="em">${m.emoji}</div><div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${[p.price, (p.cuisines || [])[0], p.city].filter(Boolean).map(esc).join(' · ')}</div></div><button class="fav" data-act="fav">${S.favs.has(p.id) ? '❤️' : '🤍'}</button></div>
     <div class="offer">${esc(p.offer || '')}</div><div class="pills">${rulePills(p).map((r) => `<span class="pill">${r}</span>`).join('')}</div></article>
-    <div class="heroacts" data-id="${esc(p.id)}"><button data-act="spin"><span>🎲</span>Again</button>${mapsLink(p) ? `<a href="${mapsLink(p)}" target="_blank" rel="noopener"><span>🧭</span>Go</a>` : ''}<button data-act="map"><span>🗺️</span>Map</button><button data-act="log"><span>✅</span>I went</button>${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>` : p.phone ? `<a href="tel:${p.phone.replace(/[^\d+]/g, '')}"><span>📞</span>Call</a>` : `<a href="${esc(p.url)}" target="_blank" rel="noopener"><span>📄</span>Listing</a>`}</div>`;
+    <div class="heroacts" data-id="${esc(p.id)}"><button data-act="spin"><span>🎲</span>Again</button>${mapsLink(p) ? `<a href="${mapsLink(p)}" target="_blank" rel="noopener"><span>🧭</span>Go</a>` : ''}<button data-act="real"><span>🛰️</span>3D</button><button data-act="log"><span>✅</span>I went</button>${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>` : p.phone ? `<a href="tel:${p.phone.replace(/[^\d+]/g, '')}"><span>📞</span>Call</a>` : `<a href="${esc(p.url)}" target="_blank" rel="noopener"><span>📄</span>Listing</a>`}</div>`;
 });
 $('#nearBtn').addEventListener('click', async () => { try { toast('Finding you…'); await locate(); renderPick(); renderBrowse(); toast('Sorted by distance'); } catch { toast('Location is off — allow it in your browser'); } });
+
+// ---------- real 3D view ----------
+const spotsFor3D = () => ALL.filter((q) => q.lat != null).map((q) => ({ id: q.id, lat: q.lat, lng: q.lng, name: q.name, emoji: meta(q).emoji }));
+function real3D(p) { openReal({ lat: p.lat, lng: p.lng, title: p.name, emoji: meta(p).emoji, sub: p.offer || '', spots: spotsFor3D(), onPick: (s) => { const q = ALL.find((x) => x.id === s.id); if (q) openDetail(q); } }); }
 
 // ---------- map ----------
 const map = window.__map = new BayMap($('#map'), { onSelect: (p) => openDetail(p, true), onKiosk: () => openKiosk() });
@@ -178,6 +185,21 @@ $('#panel').addEventListener('click', (e) => { const kf = e.target.closest('[dat
 $('#zIn').onclick = () => map.zoomAt(1.8, map.W / 2, map.H / 2);
 $('#zOut').onclick = () => map.zoomAt(1 / 1.8, map.W / 2, map.H / 2);
 $('#zHome').onclick = () => map.home();
+function openMapList() {
+  const [clat, clng] = map.centerLL(); let L = map.inView(), title = 'In this area';
+  if (L.length < 3) { L = PLACES.filter((p) => p.lat != null).filter((p) => map.shown.has(p.id)); title = 'Nearest to the map center'; }
+  const d = (p) => km([clat, clng], [p.lat, p.lng]) * 0.621;
+  L = [...L].sort((a, b) => d(a) - d(b)).slice(0, 80);
+  const town = map.nearestTown(...(() => { const [e, n] = map.unscr(map.W / 2, map.H / 2); return [e, n]; })());
+  $('#mlTitle').textContent = title + (town && map.s > 0.07 ? ` · ${town.n}` : '');
+  $('#mlSub').textContent = ` ${L.length} spot${L.length === 1 ? '' : 's'} · closest to the center first`;
+  $('#mlGrid').innerHTML = L.map((p) => card(p).replace('<div class="offer">', `<div class="sub" style="margin-top:4px">📍 ${d(p).toFixed(1)} mi from map center</div><div class="offer">`)).join('');
+  $('#mapList').hidden = false; $('#mapList').scrollTop = 0; $('#listBtn').classList.add('on'); map.stop();
+}
+function closeMapList() { $('#mapList').hidden = true; $('#listBtn').classList.remove('on'); map.start(); }
+$('#listBtn').onclick = () => ($('#mapList').hidden ? openMapList() : closeMapList());
+$('#mapBack').onclick = closeMapList;
+$('#zReal').onclick = () => { const [lat, lng] = map.centerLL(); openReal({ lat, lng, title: 'Real 3D view', emoji: '🛰️', sub: 'Drag to spin · pinch to zoom', spots: spotsFor3D(), onPick: (s) => { const q = ALL.find((x) => x.id === s.id); if (q) openDetail(q, true); } }); };
 $('#zMe').onclick = async () => { try { await locate(); map.focusLatLng(...S.me); } catch { toast('Location is off — allow it in your browser'); } };
 $('#zNight').onclick = () => { map.night = map.night === 'auto' ? (map.isNight() ? 'day' : 'night') : map.night === 'day' ? 'night' : 'day'; map.dirty = true; toast(map.night === 'night' ? '🌙 Night mode' : '☀️ Day mode'); };
 $('#mapCuisine').addEventListener('change', (e) => { const c = e.target.value; map.setShown((c === '__well' ? WELL : c === '__all' ? ALL : PLACES.filter((p) => !c || (p.cuisines || []).includes(c))).map((p) => p.id)); });
@@ -300,7 +322,7 @@ function show(v) {
   document.querySelectorAll('section.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
   document.body.classList.toggle('mapmode', v === 'map');
-  if (v === 'map') { map.resize(); map.start(); } else map.stop();
+  if (v === 'map') { map.resize(); if ($('#mapList').hidden) map.start(); } else map.stop();
   if (v === 'card') renderCard();
   history.replaceState(null, '', '#' + v); window.scrollTo({ top: 0 });
 }
