@@ -4,6 +4,8 @@
 //    parks, ponds/canals and the shoreline. The map loads a chunk only when you zoom in on it.
 // Run: node scripts/osm.mjs (Node 20+, no dependencies). Map data © OpenStreetMap contributors, ODbL.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import readline from 'node:readline';
 import { GEO } from '../public/geo.js';
 
 const BBOX = [29.05, -95.45, 29.80, -94.55];            // s, w, n, e
@@ -42,7 +44,7 @@ function simplify(pts, tol) {
 // [lat,lng][] → flat ints (1e5), first absolute then deltas
 const enc = (pts) => { const out = []; let pa = 0, pb = 0; pts.forEach(([la, ln], i) => { const a = Math.round(la * 1e5), b = Math.round(ln * 1e5); out.push(i ? a - pa : a, i ? b - pb : b); pa = a; pb = b; }); return out; };
 const dec = (z) => { const out = []; let a = 0, b = 0; for (let i = 0; i < z.length; i += 2) { a = i ? a + z[i] : z[i]; b = i ? b + z[i + 1] : z[i + 1]; out.push([a / 1e5, b / 1e5]); } return out; };
-const geom = (el) => (el.z ? dec(el.z) : (el.geometry || []).map((g) => [g.lat, g.lon]));
+const geom = (el) => el.g || (el.z ? dec(el.z) : (el.geometry || []).map((g) => [g.lat, g.lon]));
 const KEEP = ['building', 'building:part', 'building:levels', 'height', 'highway', 'name', 'ref', 'bridge', 'amenity', 'shop', 'tourism', 'leisure', 'natural', 'waterway', 'landuse'];
 const compact = (els) => els.map((e) => { const t = {}; for (const k of KEEP) if (e.tags?.[k] != null) t[k] = e.tags[k]; return { id: e.id, tags: t, z: enc((e.geometry || []).map((g) => [g.lat, g.lon])) }; });
 
@@ -121,13 +123,39 @@ function heightOf(t, k) {
     const ty = Math.floor(Math.min(la, p.lat + dLat) / TILE), tx = Math.floor(Math.min(ln, p.lng + dLng) / TILE); tiles.add(ty + ',' + tx); }
   console.log(`${tiles.size} detail tiles`);
 
+  const byChunk = new Map(), chunkOf = (la, ln) => Math.floor(la / CHUNK) + '_' + Math.floor(ln / CHUNK);
+  for (const k of tiles) { const [ty, tx] = k.split(',').map(Number); const ck = chunkOf((ty + 0.5) * TILE, (tx + 0.5) * TILE); if (!byChunk.has(ck)) byChunk.set(ck, []); byChunk.get(ck).push([ty, tx]); }
+  const LOCAL = process.env.OSM_GEOJSONSEQ;
+  let big = [], coast = [];
+  const els = new Map();
+  if (LOCAL) {
+    // a local OpenStreetMap extract (osmium export → GeoJSON lines), see .github/workflows/osm.yml — no rate limits
+    const townBoxes = GEO.towns.map((t) => { const r = t.r + 900; return [t.c[0] - r / M_LAT, t.c[1] - r / M_LNG, t.c[0] + r / M_LAT, t.c[1] + r / M_LNG]; });
+    const inTown = (la, ln) => townBoxes.some((q) => la > q[0] && la < q[2] && ln > q[1] && ln < q[3]);
+    let id = 0, lines = 0;
+    for await (const line of readline.createInterface({ input: createReadStream(LOCAL) })) {
+      const L = line.replace(/^\x1e/, ''); if (!L) continue; lines++; let f; try { f = JSON.parse(L); } catch { continue; }
+      const t = f.properties || {}, G = f.geometry; if (!G) continue;
+      const parts = G.type === 'LineString' ? [G.coordinates] : G.type === 'Polygon' ? [G.coordinates[0]] : G.type === 'MultiPolygon' ? G.coordinates.map((p) => p[0]) : G.type === 'MultiLineString' ? G.coordinates : [];
+      for (const cs of parts) {
+        const g = cs.map(([x, y]) => [y, x]); if (g.length < 2) continue; const el = { id: ++id, tags: t, g };
+        if (t.natural === 'coastline') { coast.push(el); continue; }
+        if (t.highway && /^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link)$/.test(t.highway)) big.push(el);
+        const mid = g[(g.length / 2) | 0];
+        if (t.building) { if (tiles.has(Math.floor(mid[0] / TILE) + ',' + Math.floor(mid[1] / TILE))) els.set(el.id, el); continue; }
+        if (inTown(mid[0], mid[1]) || byChunk.has(chunkOf(mid[0], mid[1]))) els.set(el.id, el);
+      }
+    }
+    console.log(`read ${lines} features: ${big.length} main roads, ${coast.length} coastline, ${els.size} local features`);
+  } else {
   // 1. regional roads
-  const big = await overpass(`[out:json][timeout:180];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link)$"](${BBOX});out tags geom;`);
+  big = await overpass(`[out:json][timeout:180];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link)$"](${BBOX});out tags geom;`);
   if (!big) { console.error('Overpass unavailable; keeping existing map data'); process.exit(0); }
+  await sleep(4000);
+  coast = (await overpass(`[out:json][timeout:180];(way["natural"="coastline"](${BBOX}););out geom;`)) || [];
+  }
   const roads = big.map((el) => { const c = ROAD[el.tags.highway]; const g = simplify(geom(el), c === 'r' ? 12 : 8); return g.length > 1 ? [c, el.tags.ref || el.tags.name || '', enc(g), el.tags.bridge ? 1 : 0] : null; }).filter(Boolean);
   // real shoreline → land shapes (falls back to the hand-drawn bay if the coastline can't be joined)
-  await sleep(4000);
-  const coast = (await overpass(`[out:json][timeout:180];(way["natural"="coastline"](${BBOX}););out geom;`)) || [];
   let land = [];
   try { land = buildLand(coast.map(geom), BBOX).map((r) => simplify(r, 10)).filter((r) => r.length > 3); } catch (e) { console.error('land assembly failed', e.message); }
   const area = (r) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][1] + r[i][1]) * (r[j][0] - r[i][0]); return a / 2; };
@@ -139,18 +167,15 @@ function heightOf(t, k) {
   console.log(`roads: ${roads.length}`);
 
   // 2. every street, park and pond in each town (so the whole map has real street grids)
-  const els = new Map();
-  for (const t of GEO.towns) {
+  if (!LOCAL) for (const t of GEO.towns) {
     const r = t.r + 900, dla = r / M_LAT, dln = r / M_LNG, b = [t.c[0] - dla, t.c[1] - dln, t.c[0] + dla, t.c[1] + dln].map((v) => +v.toFixed(5)).join(',');
     const got = await cached('town-' + t.n.replace(/\W+/g, '-'), `[out:json][timeout:180];(way["highway"~"^(residential|unclassified|living_street|service|tertiary|tertiary_link|secondary_link|primary_link)$"](${b});way["leisure"~"^(park|golf_course|marina)$"](${b});way["natural"="water"](${b});way["waterway"~"^(canal|river)$"](${b}););out tags geom;`);
     if (got) for (const e of got) els.set(e.id, e); console.log(`town ${t.n}: ${got ? got.length : 'skipped'}`);
   }
   // 3. buildings (with heights), parking and beaches around each card spot
-  const byChunk = new Map(), chunkOf = (la, ln) => Math.floor(la / CHUNK) + '_' + Math.floor(ln / CHUNK);
-  for (const k of tiles) { const [ty, tx] = k.split(',').map(Number); const ck = chunkOf((ty + 0.5) * TILE, (tx + 0.5) * TILE); if (!byChunk.has(ck)) byChunk.set(ck, []); byChunk.get(ck).push([ty, tx]); }
   console.log(`${byChunk.size} detail blocks`);
   let n = 0;
-  for (const [ck] of byChunk) {
+  if (!LOCAL) for (const [ck] of byChunk) {
     const [cy, cx] = ck.split('_').map(Number), b = [cy * CHUNK, cx * CHUNK, (cy + 1) * CHUNK, (cx + 1) * CHUNK].map((v) => +v.toFixed(5)).join(',');
     const got = await cached('detail-' + ck, `[out:json][timeout:90][bbox:${b}];(way["building"];way["amenity"="parking"];way["leisure"~"^(park|golf_course|pitch|marina)$"];way["natural"~"^(water|beach|wood)$"];way["waterway"~"^(canal|river|riverbank|dock)$"];way["highway"~"^(service|pedestrian|footway)$"];);out tags geom;`);
     console.log(`detail ${++n}/${byChunk.size} ${ck}: ${got ? got.length : 'failed'}`); if (got) for (const e of got) els.set(e.id, e);
