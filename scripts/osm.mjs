@@ -11,11 +11,19 @@ const TILE = 0.005, CHUNK = 0.02, RADIUS_M = 650;       // tile ≈ 500 m; chunk
 const EPS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const M_LAT = 110850, M_LNG = 96890;
+// every finished query is saved to data/osm-cache/, so a run that stops early is picked up by the next one
+const CACHE_DIR = 'data/osm-cache', MAX_AGE = 25 * 864e5, T_START = Date.now(), BUDGET = 190 * 60e3;
+async function cached(key, q) {
+  const f = `${CACHE_DIR}/${key}.json`;
+  try { const j = JSON.parse(await readFile(f, 'utf8')); if (Date.now() - j.t < MAX_AGE) return j.els; } catch {}
+  if (Date.now() - T_START > BUDGET) return null;   // out of time this run — the next run continues
+  const raw = await overpass(q); if (!raw) return null; const els = compact(raw); await writeFile(f, JSON.stringify({ t: Date.now(), els })); return els;
+}
 
 async function overpass(q) {
-  for (let round = 0; round < 3; round++) for (const ep of EPS) {
-    if (round) await sleep(20000);
-    try { const r = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'bay-area-eats (personal dining map)' }, signal: AbortSignal.timeout(180000) });
+  for (let round = 0; round < 2; round++) for (const ep of EPS) {
+    if (round) await sleep(10000);
+    try { const r = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'bay-area-eats (personal dining map)' }, signal: AbortSignal.timeout(100000) });
       if (r.ok) return (await r.json()).elements || []; console.error(ep, r.status); } catch (e) { console.error(ep, e.message); }
   }
   return null;
@@ -33,7 +41,10 @@ function simplify(pts, tol) {
 }
 // [lat,lng][] → flat ints (1e5), first absolute then deltas
 const enc = (pts) => { const out = []; let pa = 0, pb = 0; pts.forEach(([la, ln], i) => { const a = Math.round(la * 1e5), b = Math.round(ln * 1e5); out.push(i ? a - pa : a, i ? b - pb : b); pa = a; pb = b; }); return out; };
-const geom = (el) => (el.geometry || []).map((g) => [g.lat, g.lon]);
+const dec = (z) => { const out = []; let a = 0, b = 0; for (let i = 0; i < z.length; i += 2) { a = i ? a + z[i] : z[i]; b = i ? b + z[i + 1] : z[i + 1]; out.push([a / 1e5, b / 1e5]); } return out; };
+const geom = (el) => (el.z ? dec(el.z) : (el.geometry || []).map((g) => [g.lat, g.lon]));
+const KEEP = ['building', 'building:part', 'building:levels', 'height', 'highway', 'name', 'ref', 'bridge', 'amenity', 'shop', 'tourism', 'leisure', 'natural', 'waterway', 'landuse'];
+const compact = (els) => els.map((e) => { const t = {}; for (const k of KEEP) if (e.tags?.[k] != null) t[k] = e.tags[k]; return { id: e.id, tags: t, z: enc((e.geometry || []).map((g) => [g.lat, g.lon])) }; });
 
 // Coastline ways have land on their left. Join them into chains, clip to the box, and close each open chain by walking
 // the box edge counter-clockwise to the next chain that enters; closed rings (islands) are land as they are.
@@ -103,7 +114,7 @@ function heightOf(t, k) {
 
 (async () => {
   const places = JSON.parse(await readFile('public/places.json', 'utf8')).places.filter((p) => p.lat != null && p.kind === 'restaurant');
-  console.log(`${places.length} spots with coordinates`);
+  console.log(`${places.length} spots with coordinates`); await mkdir(CACHE_DIR, { recursive: true });
   // tiles that need detail
   const tiles = new Set(), dLat = RADIUS_M / M_LAT, dLng = RADIUS_M / M_LNG;
   for (const p of places) for (let la = p.lat - dLat; la <= p.lat + dLat + TILE; la += TILE) for (let ln = p.lng - dLng; ln <= p.lng + dLng + TILE; ln += TILE) {
@@ -131,9 +142,8 @@ function heightOf(t, k) {
   const els = new Map();
   for (const t of GEO.towns) {
     const r = t.r + 900, dla = r / M_LAT, dln = r / M_LNG, b = [t.c[0] - dla, t.c[1] - dln, t.c[0] + dla, t.c[1] + dln].map((v) => +v.toFixed(5)).join(',');
-    await sleep(1500);
-    const got = await overpass(`[out:json][timeout:180];(way["highway"~"^(residential|unclassified|living_street|service|tertiary|tertiary_link|secondary_link|primary_link)$"](${b});way["leisure"~"^(park|golf_course|marina)$"](${b});way["natural"="water"](${b});way["waterway"~"^(canal|river)$"](${b}););out tags geom;`);
-    if (got) for (const e of got) els.set(e.id, e); console.log(`town ${t.n}: ${got ? got.length : 'failed'}`);
+    const got = await cached('town-' + t.n.replace(/\W+/g, '-'), `[out:json][timeout:180];(way["highway"~"^(residential|unclassified|living_street|service|tertiary|tertiary_link|secondary_link|primary_link)$"](${b});way["leisure"~"^(park|golf_course|marina)$"](${b});way["natural"="water"](${b});way["waterway"~"^(canal|river)$"](${b}););out tags geom;`);
+    if (got) for (const e of got) els.set(e.id, e); console.log(`town ${t.n}: ${got ? got.length : 'skipped'}`);
   }
   // 3. buildings (with heights), parking and beaches around each card spot
   const byChunk = new Map(), chunkOf = (la, ln) => Math.floor(la / CHUNK) + '_' + Math.floor(ln / CHUNK);
@@ -142,8 +152,7 @@ function heightOf(t, k) {
   let n = 0;
   for (const [ck] of byChunk) {
     const [cy, cx] = ck.split('_').map(Number), b = [cy * CHUNK, cx * CHUNK, (cy + 1) * CHUNK, (cx + 1) * CHUNK].map((v) => +v.toFixed(5)).join(',');
-    await sleep(1200);
-    const got = await overpass(`[out:json][timeout:120][bbox:${b}];(way["building"];way["amenity"="parking"];way["leisure"~"^(park|golf_course|pitch|marina)$"];way["natural"~"^(water|beach|wood)$"];way["waterway"~"^(canal|river|riverbank|dock)$"];way["highway"~"^(service|pedestrian|footway)$"];);out tags geom;`);
+    const got = await cached('detail-' + ck, `[out:json][timeout:90][bbox:${b}];(way["building"];way["amenity"="parking"];way["leisure"~"^(park|golf_course|pitch|marina)$"];way["natural"~"^(water|beach|wood)$"];way["waterway"~"^(canal|river|riverbank|dock)$"];way["highway"~"^(service|pedestrian|footway)$"];);out tags geom;`);
     console.log(`detail ${++n}/${byChunk.size} ${ck}: ${got ? got.length : 'failed'}`); if (got) for (const e of got) els.set(e.id, e);
   }
   const bTiles = new Set(tiles), out = new Map(), O = (ck) => { if (!out.has(ck)) out.set(ck, { b: [], s: [], w: [], g: [], l: [], k: [] }); return out.get(ck); };
