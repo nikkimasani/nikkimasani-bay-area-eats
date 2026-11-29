@@ -1,1 +1,7 @@
-{}
+{
+ "la-costa-seafood-grill-alvin": {
+  "lat": 29.43421,
+  "lng": -95.227638,
+  "_note": "site's pin is ~30 km off; location from Google Places"
+ }
+}
