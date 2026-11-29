@@ -356,6 +356,8 @@ export class BayMap {
       else if (k === 'bld') this.drawBld(g, o, night);
       else if (k === 'mark') this.drawMark(g, o, night);
     }
+    // street names along the roads (like a real map): main roads from a little way out, every street once you're close
+    this.drawStreetNames(g, chs, RD, night);
     // labels
     g.textAlign = 'center'; g.textBaseline = 'middle';
     const placed = [];
@@ -363,7 +365,33 @@ export class BayMap {
       g.font = `700 ${fs}px Inter,system-ui,sans-serif`; const w = g.measureText(t.n).width + 12; if (placed.some((r) => Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < 18)) continue; placed.push([x, y, w]); g.fillStyle = night ? 'rgba(20,24,30,.75)' : 'rgba(255,255,255,.85)'; this.round(g, x - w / 2, y - 9, w, 18, 9); g.fill(); g.fillStyle = night ? '#e8e4da' : '#3a3128'; g.fillText(t.n, x, y + 0.5); }
     if (s < 0.05) { g.font = 'italic 600 13px Fraunces,Georgia,serif'; g.fillStyle = night ? '#9cc3e6' : '#2f6f97';
       for (const [txt, ll] of [['Galveston Bay', [29.5, -94.84]], ['Gulf of Mexico', [29.12, -94.8]], ['West Bay', [29.22, -95.03]], ['Trinity Bay', [29.7, -94.75]], ['Clear Lake', [29.565, -95.06]]]) { if (txt === 'Clear Lake' && s < 0.03) continue; const [x, y] = this.scr(...en(...ll)); g.fillText(txt, x, y); } }
-    if (s >= 0.03 && s < 0.16) { g.font = '700 9px Inter,system-ui,sans-serif'; for (const r of (this.realRoads ? [] : this.roads)) { if (r.w < 1.4) continue; const mid = r.en[(r.en.length / 2) | 0]; if (!this.visible(mid[0], mid[1])) continue; const [x, y] = this.scr(...mid); const w = g.measureText(r.n).width + 8; g.fillStyle = r.n.startsWith('I-') ? '#2a5bb8' : '#f4f1e8'; this.round(g, x - w / 2, y - 7, w, 14, 3); g.fill(); g.fillStyle = r.n.startsWith('I-') ? '#fff' : '#333'; g.fillText(r.n, x, y + 0.5); } }
+    if (!this.realRoads && s >= 0.03 && s < 0.16) { g.font = '700 9px Inter,system-ui,sans-serif'; for (const r of this.roads) { if (r.w < 1.4) continue; const mid = r.en[(r.en.length / 2) | 0]; if (!this.visible(mid[0], mid[1])) continue; const [x, y] = this.scr(...mid); const w = g.measureText(r.n).width + 8; g.fillStyle = r.n.startsWith('I-') ? '#2a5bb8' : '#f4f1e8'; this.round(g, x - w / 2, y - 7, w, 14, 3); g.fill(); g.fillStyle = r.n.startsWith('I-') ? '#fff' : '#333'; g.fillText(r.n, x, y + 0.5); } }
+  }
+  drawStreetNames(g, chs, RD, night) {
+    const s = this.s; if (s < 0.06) return;
+    const boxes = [], seen = new Map(), fmt = (n) => n.replace(/^I (\d+)/, 'I-$1').replace(/^TX (\d+)/, 'SH $1').replace(/^FM (\d+)/, 'FM $1').replace(/;.*/, '');
+    const list = [];
+    for (const r of RD) if (r.n && (s > 0.09 || 'mt'.includes(r.c))) list.push({ n: fmt(r.n), en: r.en, big: true, c: r.c });
+    if (s > 0.16) for (const ch of chs) for (const st of ch.s) if (st.n && st.c !== 'v' && st.c !== 'w') list.push({ n: st.n, en: st.en, big: false, c: st.c });
+    const font = (big) => `${big ? 700 : 600} ${big ? 11.5 : 10.5}px Inter,system-ui,sans-serif`;
+    for (const it of list) {
+      // the longest on-screen stretch of this road
+      let best = null;
+      for (let i = 0; i < it.en.length - 1; i++) { const [x1, y1] = this.scr(...it.en[i]), [x2, y2] = this.scr(...it.en[i + 1]); const L = Math.hypot(x2 - x1, y2 - y1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        if (mx < 20 || my < 60 || mx > this.W - 20 || my > this.H - 40) continue; if (!best || L > best.L) best = { L, x1, y1, x2, y2, mx, my }; }
+      if (!best) continue;
+      g.font = font(it.big); const tw = g.measureText(it.n).width; if (best.L < tw + 16) continue;
+      // one label per street name per ~280 px
+      const prev = seen.get(it.n); if (prev && prev.some(([px, py]) => Math.hypot(px - best.mx, py - best.my) < 280)) continue;
+      let ang = Math.atan2(best.y2 - best.y1, best.x2 - best.x1); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;   // never upside-down
+      const hw = Math.abs(Math.cos(ang)) * tw / 2 + 8, hh = Math.abs(Math.sin(ang)) * tw / 2 + 8;
+      if (boxes.some((b) => Math.abs(b[0] - best.mx) < b[2] + hw && Math.abs(b[1] - best.my) < b[3] + hh)) continue;
+      boxes.push([best.mx, best.my, hw, hh]); if (!seen.has(it.n)) seen.set(it.n, []); seen.get(it.n).push([best.mx, best.my]);
+      g.save(); g.translate(best.mx, best.my); g.rotate(ang); g.textAlign = 'center'; g.textBaseline = 'middle';
+      if (it.big && /^(I-|SH |FM |US |Beltway|BW)/.test(it.n)) { const w = tw + 10; g.fillStyle = it.n.startsWith('I-') ? '#2a5bb8' : '#f4f1e8'; this.round(g, -w / 2, -8, w, 16, 4); g.fill(); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 1; g.stroke(); g.fillStyle = it.n.startsWith('I-') ? '#fff' : '#2a2a2a'; g.fillText(it.n, 0, 0.5); }
+      else { g.lineJoin = 'round'; g.strokeStyle = night ? 'rgba(20,24,28,.85)' : 'rgba(255,255,255,.92)'; g.lineWidth = 3.5; g.strokeText(it.n, 0, 0.5); g.fillStyle = night ? '#e6e2d8' : it.big ? '#2b2f33' : '#4a4f55'; g.fillText(it.n, 0, 0.5); }
+      g.restore();
+    }
   }
   round(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
