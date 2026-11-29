@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-11-29T01:04:53.381Z",
+ "refreshed": "2026-11-29T13:50:46.574Z",
  "seed": false,
  "featured": [
   {
@@ -851,7 +851,7 @@
    "city": "Webster",
    "address": "3118 FM 528 Rd, Webster, TX 77598",
    "cuisines": [
-    "Shopping"
+    "Business services"
    ],
    "pct": 10,
    "guests": null,
@@ -959,7 +959,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Shopping"
+    "Real estate & finance"
    ],
    "pct": null,
    "guests": null,
@@ -1578,7 +1578,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Home services"
+    "Beauty & spa"
    ],
    "pct": 10,
    "guests": null,
@@ -1661,7 +1661,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Home services"
+    "Shopping"
    ],
    "pct": 10,
    "guests": null,
@@ -1876,7 +1876,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Travel, parties & events"
    ],
    "pct": null,
    "guests": null,
@@ -2478,7 +2478,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Home services"
+    "Beauty & spa"
    ],
    "pct": 10,
    "guests": null,
@@ -2498,7 +2498,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Health & wellness"
    ],
    "pct": null,
    "guests": null,
@@ -2518,7 +2518,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Health & wellness"
    ],
    "pct": 10,
    "guests": null,
@@ -2934,7 +2934,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Beauty & spa"
    ],
    "pct": 15,
    "guests": null,
@@ -3157,7 +3157,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Beauty & spa"
+    "Health & wellness"
    ],
    "pct": 10,
    "guests": null,
@@ -3179,7 +3179,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Beauty & spa"
+    "Health & wellness"
    ],
    "pct": null,
    "guests": null,
@@ -3199,7 +3199,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Beauty & spa"
    ],
    "pct": null,
    "guests": null,
@@ -3440,7 +3440,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Home services"
    ],
    "pct": 30,
    "guests": null,
@@ -3978,7 +3978,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Beauty & spa"
    ],
    "pct": 20,
    "guests": null,
@@ -4913,7 +4913,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Beauty & spa"
    ],
    "pct": 10,
    "guests": null,
@@ -5143,7 +5143,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Travel, parties & events"
    ],
    "pct": 20,
    "guests": null,
@@ -5196,7 +5196,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Home services"
    ],
    "pct": null,
    "guests": null,
@@ -5856,7 +5856,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Health & wellness"
    ],
    "pct": 10,
    "guests": null,
@@ -6178,7 +6178,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Health & wellness"
    ],
    "pct": 10,
    "guests": null,
@@ -6323,7 +6323,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Beauty & spa"
    ],
    "pct": 10,
    "guests": null,
@@ -6496,7 +6496,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Other"
+    "Travel, parties & events"
    ],
    "pct": 30,
    "guests": null,
@@ -7457,7 +7457,7 @@
    "city": "Friendswood",
    "address": "105 S Friendswood Dr, Friendswood, TX 77546",
    "cuisines": [
-    "Fitness"
+    "Health & wellness"
    ],
    "pct": 10,
    "guests": null,
@@ -7684,35 +7684,6 @@
     "Dog Friendly"
    ],
    "menu": "https://tormentacoffee.com",
-   "reserve": null,
-   "highlight": null,
-   "approx": false
-  },
-  {
-   "id": "trents-pizzeria",
-   "name": "Trent’s Pizzeria",
-   "city": "Houston",
-   "address": "1602 Clear Lake City Blvd, Houston, TX 77062",
-   "cuisines": [
-    "Pizza"
-   ],
-   "pct": 10,
-   "guests": null,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% OFF on Their Entire Order",
-   "lat": 29.584291,
-   "lng": -95.147106,
-   "website": "https://trentspizzeria.com",
-   "phone": "(832) 915-5940",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/trents-pizzeria/",
-   "price": "$$",
-   "minimum": null,
-   "features": [
-    "Family",
-    "Dine In"
-   ],
-   "menu": "https://trentspizzeria.com",
    "reserve": null,
    "highlight": null,
    "approx": false
@@ -8020,7 +7991,7 @@
    "city": "Service area",
    "address": null,
    "cuisines": [
-    "Beauty & spa"
+    "Health & wellness"
    ],
    "pct": 10,
    "guests": null,
