@@ -267,7 +267,7 @@ function renderCard() {
   $('#renewNote').innerHTML = days <= 45 && days > 0 ? `<div class="renew">⏰ ${days} days left — <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">renew your card</a> so there's no gap.</div>` : days <= 0 ? '<div class="renew">Your card has expired — <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">get a new one</a>.</div>' : '';
   $('#validTxt').textContent = `Good from ${start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })} through the end of ${endTxt}.`;
   const saved = S.visits.reduce((a, v) => a + v.saved, 0);
-  $('#memberStats').innerHTML = `<div><b>${PLACES.filter((p) => p.kind === 'restaurant').length}</b><span>restaurants</span></div><div><b>${WELL.length}</b><span>wellness</span></div><div><b>${new Set(S.visits.map((v) => v.id)).size}</b><span>tried</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`;
+  $('#memberStats').innerHTML = `<div><b>${PLACES.filter((p) => p.kind === 'restaurant').length}</b><span>restaurants</span></div><div class="tap" data-perks="1"><b>${WELL.length}</b><span>wellness</span></div><div><b>${new Set(S.visits.map((v) => v.id)).size}</b><span>tried</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`;
   renderMemberExtras();
   $('#cvSave').textContent = `$${saved.toFixed(2)} saved`;
   $('#meterBar').style.width = Math.min(100, (saved / 30) * 100) + '%';
@@ -288,7 +288,31 @@ $('#visits').addEventListener('click', (e) => { const b = e.target.closest('[dat
 $('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bay-area-eats.json'; a.click(); };
 $('#importIn').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.favs) S.favs = new Set(j.favs); if (j.visits) S.visits = j.visits; if (j.buy) S.buy = j.buy; if (j.week) S.week = j.week; save(); renderAll(); toast('Imported'); } catch { toast('That file did not look right'); } };
 
+// ---------- Living & Wellness perks (non-food partners) ----------
+const PERK_CATS = ['Beauty & spa', 'Health & wellness', 'Fitness', 'Home services', 'Shopping', 'Travel, parties & events', 'Kids & family fun', 'Pets', 'Auto', 'Real estate & finance', 'Business services', 'Other'];
+function renderPerks() {
+  const by = {}; for (const p of WELL) (by[p.cuisines[0]] = by[p.cuisines[0]] || []).push(p);
+  const best = Math.max(0, ...WELL.map((p) => p.pct || 0)), comes = WELL.filter((p) => !p.address).length;
+  $('#perkSub').textContent = `${WELL.length} non-food partners · spas, fitness, home services, shops and more · ${comes} come to you`;
+  $('#perkGrid').innerHTML = PERK_CATS.filter((c) => by[c]?.length).map((c) => { const m = meta({ cuisines: [c] }); return `<button class="perk" data-perk="${esc(c)}" style="--c:${m.color}"><span>${c === 'Other' ? '✨' : m.emoji}</span><b>${esc(c === 'Other' ? 'More perks' : c)}</b><em>${by[c].length}</em></button>`; }).join('');
+}
+function openPerks(cat = '', q = '') {
+  const cats = PERK_CATS.filter((c) => WELL.some((p) => p.cuisines[0] === c)), ql = q.trim().toLowerCase();
+  const L = WELL.filter((p) => (!cat || p.cuisines[0] === cat) && (!ql || [p.name, p.offer, p.city, p.cuisines[0]].join(' ').toLowerCase().includes(ql))).sort((a, b) => a.name.localeCompare(b.name));
+  openSheet(`<h2>💆 ${esc(cat ? (cat === 'Other' ? 'More perks' : cat) : 'Living & Wellness perks')}</h2><p class="meta" style="margin:2px 0 8px">Non-food partners — each sets its own perk. Show your card or use the code in the offer.</p>
+    <input class="search" id="perkQ" type="search" placeholder="Search perks…" value="${esc(q)}">
+    <div class="chips scroll" style="margin:10px -16px 0"><button class="chip ${!cat ? 'on' : ''}" data-pc="">All ${WELL.length}</button>${cats.map((c) => `<button class="chip ${cat === c ? 'on' : ''}" data-pc="${esc(c)}">${esc(c === 'Other' ? 'More perks' : c)}</button>`).join('')}</div>
+    <p class="meta" style="margin:10px 0 0">${L.length} partner${L.length === 1 ? '' : 's'}</p>
+    <div class="kiosklist">${L.map(card).join('')}</div>`);
+  const qi = $('#perkQ'); qi.addEventListener('input', () => { clearTimeout(qi._t); qi._t = setTimeout(() => { const pos = qi.selectionStart; openPerks(cat, qi.value); const n = $('#perkQ'); n.focus(); n.setSelectionRange(pos, pos); }, 250); });
+  $('#panel').querySelectorAll('[data-pc]').forEach((b) => b.addEventListener('click', () => openPerks(b.dataset.pc, $('#perkQ').value)));
+}
+$('#perkGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-perk]'); if (b) openPerks(b.dataset.perk); });
+$('#perksAll').onclick = () => openPerks();
+$('#hdr').addEventListener('click', (e) => { if (e.target.closest('[data-perks]')) openPerks(); });
+
 function renderMemberExtras() {
+  renderPerks();
   const R = PLACES.filter((p) => p.kind === 'restaurant'), n = R.length || 1, pct = (f) => Math.round((R.filter(f).length / n) * 100);
   const rules = [
     ['👥', 'Guest limits', `${pct((p) => p.guests && p.guests <= 4)}% cap the discount at a set party size — usually up to 4 on one ticket`],
@@ -338,7 +362,7 @@ function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard();
   ALL = (DATA.places || []).map((p) => ({ ...p, cuisines: p.cuisines?.length ? p.cuisines : ['Restaurant'] }));
   PLACES = ALL.filter((p) => p.kind !== 'wellness'); WELL = ALL.filter((p) => p.kind === 'wellness');
   const rest = ALL.filter((p) => p.kind === 'restaurant'), towns = new Set(rest.map((p) => p.city));
-  renderHdr = () => { const saved = S.visits.reduce((x, v) => x + v.saved, 0); $('#hdr').innerHTML = `<div><b>${rest.length}</b><span>restaurants</span></div><div><b>${WELL.length}</b><span>wellness</span></div><div><b>${towns.size}</b><span>towns</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`; }; renderHdr();
+  renderHdr = () => { const saved = S.visits.reduce((x, v) => x + v.saved, 0); $('#hdr').innerHTML = `<div><b>${rest.length}</b><span>restaurants</span></div><div class="tap" data-perks="1"><b>${WELL.length}</b><span>wellness</span></div><div><b>${towns.size}</b><span>towns</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`; }; renderHdr();
   $('#refreshed').textContent = DATA.refreshed ? 'updated ' + new Date(DATA.refreshed).toLocaleDateString() : 'starter list';
   const cus = [...new Set(rest.flatMap((p) => p.cuisines))].sort();
   $('#mapCuisine').innerHTML += cus.map((c) => `<option>${esc(c)}</option>`).join('');

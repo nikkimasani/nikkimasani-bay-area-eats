@@ -11,7 +11,7 @@ export const CUISINE = {
   Tacos: ['🌮', '#2f9d8f'], Korean: ['🍲', '#c0392b'], Hawaiian: ['🌺', '#e05d8c'], Lebanese: ['🧆', '#6c8a3a'], 'Middle Eastern': ['🧆', '#6c8a3a'], Halal: ['🥙', '#6c8a3a'], 'Food Truck': ['🚚', '#e07a3f'],
   Southern: ['🍗', '#a0522d'], Smoothies: ['🥤', '#4caf50'], 'Small Bites': ['🍢', '#c98b4b'], Guatemalan: ['🫔', '#2f9d8f'], 'Latin American': ['🫓', '#e67e22'], Australian: ['🦘', '#c98b4b'],
   'Home services': ['🛠️', '#5b7083'], 'Beauty & spa': ['💅', '#d16ba5'], Fitness: ['🏋️', '#2f8a55'], 'Health & wellness': ['🩺', '#1f8fae'], Shopping: ['🛍️', '#b5651d'], 'Real estate & finance': ['🏡', '#6a5acd'],
-  'Kids & family fun': ['🎡', '#e8a33d'], Pets: ['🐾', '#8a5a3c'], Auto: ['🚗', '#555f6b'], 'Business services': ['💼', '#4a5d73'], Other: ['✨', '#8a7a6d'], Wings: ['🍗', '#e8a33d'], Soul: ['🍛', '#a0522d'], Caribbean: ['🥥', '#16a085'], Latin: ['🫓', '#e67e22'],
+  'Kids & family fun': ['🎡', '#e8a33d'], 'Travel, parties & events': ['🎈', '#e05d8c'], Pets: ['🐾', '#8a5a3c'], Auto: ['🚗', '#555f6b'], 'Business services': ['💼', '#4a5d73'], Other: ['✨', '#8a7a6d'], Wings: ['🍗', '#e8a33d'], Soul: ['🍛', '#a0522d'], Caribbean: ['🥥', '#16a085'], Latin: ['🫓', '#e67e22'],
 };
 export const meta = (p) => {
   for (const c of p.cuisines || []) if (CUISINE[c]) return { emoji: CUISINE[c][0], color: CUISINE[c][1] };

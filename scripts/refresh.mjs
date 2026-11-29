@@ -74,15 +74,18 @@ function fromAcf(a) {
   return { address: address || null, lat: ok ? +(+b.lat).toFixed(6) : null, lng: ok ? +(+b.lng).toFixed(6) : null, city: b?.city || null, phone: a.business_number || null, website: url(a.business_website),
     offer: clean(a.discount_description) || clean(a.discount), price: a.price_range || null, features: Array.isArray(a.features) && a.features.length ? a.features : null, menu: url(a.menu_url), reserve: url(a.reservations_link), highlight: clean(a.monthly_highlight_excerpt) };
 }
-const WELL_CATS = [['Home services', /a\/c|air|heat|plumb|roof|pest|electric|clean(?!se)|pool|lawn|landscap|handyman|construct|remodel|garage|window|floor|paint|moving|storage|hvac|solar|fence/i],
-  ['Beauty & spa', /spa\b|salon|hair|nail|brow|lash|esthetic|facial|skin|laser|med ?spa|inject|botox|beauty|wax|tan\b|barber|massage/i],
-  ['Fitness', /fitness|pilates|yoga|gym|crossfit|sweat|training|muscle|boxing|martial|dance|cycle|barre/i],
-  ['Health & wellness', /health|wellness|chiro|dental|dentist|clinic|therapy|iv\b|nutrition|medical|vision|optom|restorative|longevity|counsel|pharmacy|doctor|md\b/i],
+const WELL_CATS = [
+  ['Beauty & spa', /spa\b|salon|hair|nail|brow|lash|esthetic|facial|skin|laser|med ?spa|inject|botox|beauty|wax|tans?\b|tanning|spray tan|barber|massage|cosmetic|tattoo|\bink\b|makeup|glam/i],
+  ['Health & wellness', /health|wellness|chiro|dental|dentist|whiten|clinic|therapy|\bpt\b|physical therap|iv\b|nutrition|medical|vision|optom|restorative|longevity|counsel|pharmacy|doctor|md\b|ultrasound|sauna|cryo|float|acupunct/i],
+  ['Fitness', /fitness|pilates|yoga|gym|crossfit|sweat|training|muscle|boxing|martial|dance|cycle|barre|swim/i],
+  ['Home services', /a\/c|\bair\b|heat|plumb|roof|pest|electric|clean(?!se)|pool|lawn|landscap|handyman|construct|remodel|garage|window|floor|paint|moving|storage|hvac|solar|fence|laundry|palapa|patio|outdoor living|watch|repair/i],
+  ['Travel, parties & events', /travel|cruise|vacation|condo|beach house|stay|selfie|photo ?booth|balloon|party|event|\bdj\b|limo|rental|venue|bounce|catering/i],
   ['Shopping', /boutique|jewel|bead|bauble|shop|store|gift|market|bubbly|wine|florist|apparel|clothing|furniture/i],
   ['Real estate & finance', /realt|real estate|realty|mortgage|insurance|loan|financ|tax|bank|broker|title/i],
-  ['Kids & family fun', /zoo|sports|camp|kids|party|play|museum|tour|escape|bowling|golf|fishing|charter|boat/i],
-  ['Pets', /pet|vet|groom|dog|cat\b|animal/i], ['Auto', /auto|car\b|tire|detail|collision|mechanic|oil/i], ['Business services', /strateg|marketing|print|postal|ship|consult|design|photo|women in business|legal|law/i]];
-const wellCat = (t) => (WELL_CATS.find(([, re]) => re.test(t)) || ['Other'])[0];
+  ['Kids & family fun', /zoo|sports|camp|kids|play|museum|tour|escape|bowling|golf|fishing|charter|boat/i],
+  ['Pets', /\bpets?\b|vet|groom|dog|cat\b|animal/i], ['Auto', /auto|car\b|tire|detail|collision|mechanic|oil/i],
+  ['Business services', /strateg|marketing|print|postal|ship|consult|design|photo|women in business|legal|law/i]];
+const wellCat = (name, offer = '') => (WELL_CATS.find(([, re]) => re.test(name)) || WELL_CATS.find(([, re]) => re.test(offer)) || ['Other'])[0];
 async function fetchType(type) {
   const out = [];
   for (let page = 1; page < 20; page++) { const r = await get(`${SITE}/wp-json/wp/v2/${type}?per_page=100&page=${page}`, 'json'); if (!r || !Array.isArray(r.body) || !r.body.length) break; out.push(...r.body); if (page >= +(r.headers.get('x-wp-totalpages') || 1)) break; }
@@ -206,7 +209,7 @@ async function geocodeOne(addr) {
   for (const it of await fetchType('wellness-participant')) {
     const A = fromAcf(it.acf), name = decode(it.title?.rendered || '').trim(), offer = A.offer || null;
     const pct = +(((offer || '').match(/(\d{1,2})\s?%/) || [])[1] || 0) || null;
-    out.push({ id: 'w-' + it.slug, name, city: A.city || (A.address ? 'Bay Area' : 'Service area'), address: A.address, cuisines: [wellCat(name + ' ' + (offer || ''))], pct, guests: null, excludes: /exclud/i.test(offer || '') ? [(offer.match(/exclud\w*:?\s*([^|.]+)/i) || [])[1]?.trim()].filter(Boolean) : [],
+    out.push({ id: 'w-' + it.slug, name, city: A.city || (A.address ? 'Bay Area' : 'Service area'), address: A.address, cuisines: [wellCat(name, offer || '')], pct, guests: null, excludes: /exclud/i.test(offer || '') ? [(offer.match(/exclud\w*:?\s*([^|.]+)/i) || [])[1]?.trim()].filter(Boolean) : [],
       kind: 'wellness', offer, website: A.website, phone: A.phone, url: it.link, lat: A.lat, lng: A.lng, approx: A.lat == null });
   }
   // featured partners and the weekly BAHFL Buzz column
