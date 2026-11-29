@@ -6,6 +6,7 @@
 // 3. Geocodes new addresses with the free US Census geocoder (falls back to OpenStreetMap Nominatim) and caches them.
 // 4. Applies hand fixes from data/overrides.json, then writes public/places.json and data/refresh-report.json.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { GEO } from '../public/geo.js';
 
 const SITE = 'https://bayareahoustonfoodlovers.com';
 const UA = 'BayAreaEats/1.0 (personal card companion; github.com/nikkimasani)';
@@ -184,6 +185,10 @@ async function geocode(addr, cache) {
     if (!html && !rest.get(slug)) continue; const p = parseListing(slug, html, rest.get(slug)); out.push(p); await sleep(250); } }
   await Promise.all([worker(), worker(), worker(), worker()]);
   console.log('Geocoding…');
+  // a pin that's far from the town in the listing's own address is a bad pin on the site — look the address up instead
+  const townAt = (addr) => { const m = (addr || '').match(/,\s*([A-Za-z .']+),\s*(?:TX|Texas)/); const t = m && GEO.towns.find((q) => q.n.toLowerCase() === m[1].trim().toLowerCase()); return t; };
+  let repinned = 0;
+  for (const p of out) { const t = townAt(p.address); if (t && p.lat != null && Math.hypot((p.lat - t.c[0]) * 110850, (p.lng - t.c[1]) * 96890) > Math.max(16000, t.r * 4)) { console.log(`  pin far from ${t.n}: ${p.name} — re-geocoding`); p.lat = p.lng = null; repinned++; } }
   for (const p of out) {
     Object.assign(p, overrides[p.id] || {});
     if (p.lat == null && p.address && /\d/.test(p.address)) { const g = await geocode(p.address, cache); if (g) [p.lat, p.lng] = g; }

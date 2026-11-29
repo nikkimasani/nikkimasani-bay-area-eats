@@ -61,11 +61,8 @@ export class BayMap {
       }
       return { p, e, n, approx, m: meta(p), town: this.nearestTown(e, n) };
     }).filter(Boolean);
-    // nudge spots that sit on top of each other (same plaza)
-    for (let i = 0; i < this.places.length; i++) for (let j = 0; j < i; j++) {
-      const a = this.places[i], b = this.places[j], dx = a.e - b.e, dn = a.n - b.n;
-      if (dx * dx + dn * dn < 70 * 70) { a.e += 55 + (i % 3) * 20; a.n -= 40; }
-    }
+    // only spots at the very same coordinates get pulled a few metres apart, so both pins can be tapped
+    for (let i = 0; i < this.places.length; i++) { let k = 0; for (let j = 0; j < i; j++) { const a = this.places[i], b = this.places[j]; if ((a.e - b.e) ** 2 + (a.n - b.n) ** 2 < 9) { k++; a.e += Math.cos(k * 2.4) * 9; a.n += Math.sin(k * 2.4) * 9; } } }
     this.setShown(shownIds);
     this.spawnLocals();
   }
@@ -121,9 +118,10 @@ export class BayMap {
           if (R() < 0.45) this.trees.push({ e: cx + ux * 14, n: cy + uy * 14, r: 6 + R() * 5, k: R(), osm: true }); } } }
   }
   snapPlaces(ch) {
-    for (const x of this.places) { if (x.bld) continue; let best = null, bd = 55 * 55;
-      for (const b of ch.b) { if (b.k === 'g' || b.area < 60) continue; const d = (b.e - x.e) ** 2 + (b.n - x.n) ** 2; const inside = inPoly(x.e, x.n, b.pts); if (inside) { best = b; break; } if (d < bd) { bd = d; best = b; } }
-      if (best && !best.place) { x.bld = best; best.place = x; } }
+    for (const x of this.places) { if (x.bld || x.inBig) continue;
+      for (const b of ch.b) { if (b.k === 'g' || Math.abs(b.e - x.e) > 400 || Math.abs(b.n - x.n) > 400 || !inPoly(x.e, x.n, b.pts)) continue;
+        if (b.area < 2500 && !b.place) { x.bld = b; b.place = x; } else x.inBig = b;   // its own building lights up; in a mall or strip center only the pin shows
+        break; } }
   }
 
   // ---------- scenery (generated once, deterministic) ----------
@@ -331,7 +329,7 @@ export class BayMap {
     if (s > 0.055) { for (const h of this.houses) if (this.visible(h.e, h.n)) items.push(['house', h]); }
     if (s > 0.07) for (const ch of chs) { for (const b of ch.b) if (this.visible(b.e, b.n)) items.push(['bld', b]); if (s > 0.08) for (const b of ch.h) if (this.visible(b.e, b.n)) items.push(['bld', b]); }
     const bigView = s > 0.07;
-    if (bigView) for (const x of this.places) if (!x.bld && this.visible(x.e, x.n)) items.push(['place', x]);
+    if (bigView) for (const x of this.places) if (!x.bld && !x.inBig && this.visible(x.e, x.n)) items.push(['place', x]);
     for (const m of this.marks) if (this.visible(m.en[0], m.en[1], 200)) items.push(['mark', m]);
     // soft shadows from each building's real height (sun from the south-east, shadows fall north-west)
     if (s > 0.1) { g.fillStyle = night ? 'rgba(0,0,0,.10)' : 'rgba(40,50,60,.20)';
@@ -404,7 +402,7 @@ export class BayMap {
     g.fillStyle = roof; g.beginPath(); top.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill();
     if (s > 0.35 && !B.small) { g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 1; g.stroke(); }
     if (x) { // awning + sign on the card spot's real building
-      if (s > 0.15) { const [rx, ry] = this.scr(B.e, B.n, h); g.font = `${Math.max(11, Math.min(28, 34 * s))}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(x.m.emoji, rx, ry); }
+      if (s > 0.15) { const [rx, ry] = this.scr(x.e, x.n, h); g.font = `${Math.max(11, Math.min(28, 34 * s))}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(x.m.emoji, rx, ry); }
       if (night) { g.fillStyle = 'rgba(255,214,120,.5)'; g.beginPath(); base.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill(); } }
     else if (night && s > 0.2 && !B.small && B.k !== 'g') { g.fillStyle = 'rgba(255,214,120,.8)'; const [wx, wy] = this.scr(B.e, B.n, h * 0.5); g.fillRect(wx - 2, wy - 1, 4, 3); }
   }
@@ -471,11 +469,12 @@ export class BayMap {
     // pins (zoomed in) or town badges (zoomed out)
     g.textAlign = 'center'; g.textBaseline = 'middle';
     if (s > 0.07) {
-      for (const x of this.places) { if (!this.shown.has(x.p.id) || !this.visible(x.e, x.n)) continue; const sel = this.sel === x;
-        const [px, py0] = x.bld ? this.scr(x.bld.e, x.bld.n, x.bld.h) : this.scr(x.e, x.n, 16), py = py0 - (s > 0.18 ? 30 * Math.min(1, s * 1.5) : 4) - (sel ? 6 + Math.abs(Math.sin(this.t * 4)) * 6 : 0), r = sel ? 15 : 12;
+      const labelBoxes = [], order = [...this.places].sort((a, b) => (this.sel === a ? -1 : this.sel === b ? 1 : 0));
+      for (const x of order) { if (!this.shown.has(x.p.id) || !this.visible(x.e, x.n)) continue; const sel = this.sel === x;
+        const roofH = x.bld ? x.bld.h : x.inBig ? x.inBig.h : 16, [px, py0] = this.scr(x.e, x.n, roofH), py = py0 - (s > 0.18 ? 30 * Math.min(1, s * 1.5) : 4) - (sel ? 6 + Math.abs(Math.sin(this.t * 4)) * 6 : 0), r = sel ? 15 : 12;
         g.fillStyle = sel ? '#1f6feb' : x.m.color; g.beginPath(); g.arc(px, py - r, r, Math.PI * 0.85, Math.PI * 0.15); g.lineTo(px, py + 2); g.closePath(); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
         g.fillStyle = '#fff'; g.font = `800 ${sel ? 11 : 10}px Inter,system-ui,sans-serif`; g.fillText(x.p.pct ? x.p.pct + '%' : '★', px, py - r);
-        if (s > 0.5 || sel) { g.font = '700 11px Inter,system-ui,sans-serif'; const w = g.measureText(x.p.name).width + 10; g.fillStyle = 'rgba(255,255,255,.92)'; this.round(g, px - w / 2, py + 6, w, 17, 8); g.fill(); g.fillStyle = '#2a211a'; g.fillText(x.p.name, px, py + 15); }
+        if (s > 0.5 || sel) { g.font = '700 11px Inter,system-ui,sans-serif'; const w = g.measureText(x.p.name).width + 10; if (!sel && labelBoxes.some((b) => Math.abs(b[0] - px) < (b[2] + w) / 2 && Math.abs(b[1] - (py + 15)) < 18)) { this.hits.push({ type: 'place', pl: x, x: px, y: py - r, r: 22 }); continue; } labelBoxes.push([px, py + 15, w]); g.fillStyle = 'rgba(255,255,255,.92)'; this.round(g, px - w / 2, py + 6, w, 17, 8); g.fill(); g.fillStyle = '#2a211a'; g.fillText(x.p.name, px, py + 15); }
         this.hits.push({ type: 'place', pl: x, x: px, y: py - r, r: 22 }); }
     } else {
       const groups = [];
