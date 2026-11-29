@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-11-29T01:03:51.123Z",
+ "refreshed": "2026-11-29T01:04:53.381Z",
  "seed": false,
  "featured": [
   {
@@ -4087,8 +4087,8 @@
    ],
    "kind": "restaurant",
    "offer": "10% OFF groups up to four, not valid on alcohol, seafood boils or dessert",
-   "lat": null,
-   "lng": null,
+   "lat": 29.43421,
+   "lng": -95.227638,
    "website": "https://www.lacostaseafoodgrill.com",
    "phone": "(281) 824-4384",
    "url": "https://bayareahoustonfoodlovers.com/restaurant/la-costa-seafood-grill-alvin/",
@@ -4103,7 +4103,8 @@
    "menu": "https://www.lacostaseafoodgrill.com",
    "reserve": null,
    "highlight": null,
-   "approx": true
+   "_note": "site's pin is ~30 km off; location from Google Places",
+   "approx": false
   },
   {
    "id": "las-anitas-mexican-restaurant",
