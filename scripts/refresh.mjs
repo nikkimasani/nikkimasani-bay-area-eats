@@ -152,14 +152,20 @@ function parseListing(slug, html, rest) {
 
 // ---------- 3. geocode ----------
 async function geocode(addr, cache) {
-  if (cache[addr] !== undefined) return cache[addr];
+  if (cache[addr]) return cache[addr];
+  // try as written, then without suite/unit bits ("Ste 106", "#310", ", A,") and with Byp/Hwy spelled out
+  const clean = addr.replace(/,\s*(?:suite|ste\.?|unit|bldg|#)\s*[\w-]+/gi, '').replace(/\s+(?:suite|ste\.?|#)\s*[\w-]+/gi, '').replace(/,\s*[A-Z],/g, ',').replace(/\bByp\b/gi, 'Bypass').replace(/\s+,/g, ',');
+  for (const a of [...new Set([addr, clean])]) { const g = await geocodeOne(a); if (g) return (cache[addr] = g); }
+  cache[addr] = null; return null;
+}
+async function geocodeOne(addr) {
   let hit = null;
   const c = await get(`https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=${encodeURIComponent(addr)}&benchmark=Public_AR_Current&format=json`, 'json');
   const m = c?.body?.result?.addressMatches?.[0]; if (m) hit = [+m.coordinates.y.toFixed(6), +m.coordinates.x.toFixed(6)];
   if (!hit) { await sleep(1100); const n = await get(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(addr)}`, 'json'); const f = n?.body?.[0]; if (f) hit = [+(+f.lat).toFixed(6), +(+f.lon).toFixed(6)]; }
   // keep only hits inside the greater Bay Area box
   if (hit && !(hit[0] > 28.9 && hit[0] < 30.1 && hit[1] > -95.8 && hit[1] < -94.3)) hit = null;
-  cache[addr] = hit; return hit;
+  return hit;
 }
 
 // ---------- run ----------
