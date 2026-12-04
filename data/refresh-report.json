@@ -1,5 +1,5 @@
 {
- "ran": "2026-12-03T13:34:41.215Z",
+ "ran": "2026-12-04T19:47:28.693Z",
  "found": {
   "rest": 207,
   "sitemap": 207,
@@ -31,10 +31,10 @@
    "count": 6,
    "ids": [
     "eculent-liquid-lab",
-    "ishtia",
-    "clear-creek-winery-distillery",
     "the-perfect-rack-bbq-chicken-wings-and-more",
+    "clear-creek-winery-distillery",
     "skinny-ritas-cantina-and-grille",
+    "ishtia",
     "monks-webster"
    ]
   }
