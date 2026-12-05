@@ -1,4 +1,4 @@
-// Bay Area Eats — an isometric diorama of Bay Area Houston with Sims-style locals.
+// BAFL — an isometric diorama of Bay Area Houston with Sims-style locals.
 // Zoomed out you see the whole bay with one badge per town. Zoom into a town and it fills in with
 // streets, houses, trees and the card restaurants as little storefronts. Locals (with green plumbobs)
 // stroll between the spots, cars run the highways and boats drift around the bay.

@@ -1,6 +1,6 @@
 {
- "name": "Bay Area Eats — Food Lovers Card",
- "short_name": "Bay Area Eats",
+ "name": "BAFL — Bay Area Food Lovers",
+ "short_name": "BAFL",
  "start_url": "./",
  "display": "standalone",
  "background_color": "#f6f4ee",

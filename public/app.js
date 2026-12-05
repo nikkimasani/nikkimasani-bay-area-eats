@@ -1,4 +1,4 @@
-// Bay Area Eats — where to use the Bay Area Houston Food Lovers card.
+// BAFL — where to use the Bay Area Houston Food Lovers card.
 import { BayMap } from './map.js';
 import { GEO } from './geo.js';
 import { meta, esc, hash, mapsLink } from './meta.js';
@@ -287,7 +287,7 @@ $('#buyMonth').addEventListener('change', (e) => { if (e.target.value) { S.buy =
 $('#logBtn').onclick = () => { const p = ALL.find((q) => q.id === $('#logPlace').value), bill = parseFloat($('#logBill').value); if (!p || !(bill > 0)) return toast('Pick a place and enter the bill');
   const saved = p.pct ? Math.round(bill * p.pct) / 100 : Math.round(bill * 100) / 100; S.visits.push({ id: p.id, name: p.name, date: $('#logDate').value, bill, saved }); save(); $('#logBill').value = ''; $('#logBox').hidden = true; renderCard(); toast(`Saved $${saved.toFixed(2)} at ${p.name} 🎉`); };
 $('#visits').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; S.visits.splice(+b.dataset.del, 1); save(); renderCard(); });
-$('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bay-area-eats.json'; a.click(); };
+$('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bafl.json'; a.click(); };
 $('#importIn').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.favs) S.favs = new Set(j.favs); if (j.visits) S.visits = j.visits; if (j.buy) S.buy = j.buy; if (j.week) S.week = j.week; save(); renderAll(); toast('Imported'); } catch { toast('That file did not look right'); } };
 
 // ---------- Living & Wellness perks (non-food partners) ----------

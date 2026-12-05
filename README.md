@@ -1,4 +1,4 @@
-# Bay Area Eats — BAHFL member hub 💳🦐
+# BAFL — Bay Area Food Lovers member hub 💳🦐
 
 Where to use the [Bay Area Houston Food Lovers card](https://bayareahoustonfoodlovers.com/the-card/), from Pearland and Clear Lake down to Galveston. A sister app to Inner Loop Eats.
 
