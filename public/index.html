@@ -89,11 +89,18 @@
 </section>
 
 <section class="view" id="v-card">
-  <div class="cardvis">
+  <div class="cardvis" id="cardVis">
     <div class="cv-top"><span>BAY AREA HOUSTON</span><b>FOOD LOVERS</b><em>VIP Rewards Card</em></div>
     <div class="cv-mid" id="cvSave">$0 saved</div>
     <div class="cv-bot"><span id="cvValid">Valid through —</span><span id="cvLeft"></span></div>
   </div>
+  <div class="cardbtns">
+    <button class="btn" id="showCard" hidden>💳 Show card</button>
+    <label class="btn ghost" id="addFront">📸 <span>Add my card</span><input type="file" accept="image/*" capture="environment" id="frontIn" hidden></label>
+    <label class="btn ghost" id="addBack" hidden>↩️ <span>Add back</span><input type="file" accept="image/*" capture="environment" id="backIn" hidden></label>
+    <button class="btn ghost" id="rmCard" hidden aria-label="Remove card photos">🗑️</button>
+  </div>
+  <p class="meta cardnote" id="cardNote">Snap the front of your physical card once it arrives — it stays on this phone only.</p>
   <div id="renewNote"></div>
   <div class="meterwrap"><div class="meter"><i id="meterBar"></i></div><p class="meta" id="meterTxt"></p></div>
   <button class="btn big" id="logOpen">＋ Log a visit</button>
@@ -163,6 +170,10 @@
   <button data-v="card"><span>🪪</span>Member</button>
 </nav>
 <div class="sheet" id="sheet" hidden><div class="backdrop"></div><div class="panel" id="panel"></div></div>
+<div class="showcard" id="showcard" hidden>
+  <div class="sc-img"><img id="scImg" alt="My Food Lovers card"></div>
+  <div class="sc-bar"><button id="scFlip" hidden>↩️ Back</button><button id="scTurn" aria-label="Turn right-side up">🔃</button><span id="scValid"></span><button id="scClose">✕ Done</button></div>
+</div>
 <div class="toast" id="toast"></div>
 <script type="module" src="app.js"></script>
 </body>

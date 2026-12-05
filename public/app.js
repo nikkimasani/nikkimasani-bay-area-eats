@@ -87,6 +87,7 @@ function actions(p, cls = 'acts', withMap = true) {
     ${tel ? `<a href="${tel}"><span>📞</span>Call</a>` : ''}
     ${withMap && p.lat != null ? '<button data-act="map"><span>🗺️</span>Map</button>' : ''}
     ${p.lat != null ? '<button data-act="real"><span>🛰️</span>3D</button>' : ''}
+    <button data-act="card"><span>💳</span>Card</button>
     <button data-act="log"><span>✅</span>I went</button>
     <button data-act="fav" class="fav2"><span>${S.favs.has(p.id) ? '❤️' : '🤍'}</span>Save</button>
     ${p.menu ? `<a href="${esc(p.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>` : ''}
@@ -122,6 +123,7 @@ document.addEventListener('click', (ev) => {
     else if (b.dataset.act === 'log') { closeSheet(); show('card'); $('#logBox').hidden = false; $('#logPlace').value = p.id; $('#logPlace').dispatchEvent(new Event('change')); $('#logBill').focus(); }
     else if (b.dataset.act === 'spin') $('#pickBtn').click();
     else if (b.dataset.act === 'real') { closeSheet(); real3D(p); }
+    else if (b.dataset.act === 'card') { showCard(); }
     return; }
   const c = ev.target.closest('article.card[data-id]'); if (c && !c.classList.contains('hero')) { const p = ALL.find((q) => q.id === c.dataset.id); if (p) openDetail(p); }
 });
@@ -331,6 +333,51 @@ $('#featuredBox').addEventListener('click', (e) => { const f = e.target.closest(
 $('#logOpen').onclick = () => { $('#logBox').hidden = !$('#logBox').hidden; };
 $('#logPlace').addEventListener('change', () => { const p = ALL.find((q) => q.id === $('#logPlace').value); $('#logBill').placeholder = p && !p.pct ? 'Amount you saved ($)' : 'Bill before discount ($)'; });
 
+// ---------- my card photo (kept on this device only, in IndexedDB) ----------
+const idb = (() => { let dbp; const db = () => (dbp = dbp || new Promise((res, rej) => { const r = indexedDB.open('bae', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('kv', mode), s = t.objectStore('kv'), q = fn(s); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); }); };
+  return { get: (k) => tx('readonly', (s) => s.get(k)), set: (k, v) => tx('readwrite', (s) => s.put(v, k)), del: (k) => tx('readwrite', (s) => s.delete(k)) }; })();
+const CARD = { front: null, back: null, urls: {} };
+async function shrink(file) {   // make it a sharp but small JPEG, landscape
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null) || await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  let w = img.width, h = img.height; const rot = h > w * 1.15, max = 1600, k = Math.min(1, max / Math.max(w, h));
+  const cv = document.createElement('canvas'); cv.width = Math.round((rot ? h : w) * k); cv.height = Math.round((rot ? w : h) * k); const g = cv.getContext('2d');
+  if (rot) { g.translate(cv.width, 0); g.rotate(Math.PI / 2); } g.drawImage(img, 0, 0, w * k, h * k);
+  return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.86));
+}
+async function loadCard() { try { CARD.front = await idb.get('cardFront'); CARD.back = await idb.get('cardBack'); } catch {} renderCardPhoto(); }
+function urlFor(side) { const b = CARD[side]; if (!b) return null; if (!CARD.urls[side]) CARD.urls[side] = URL.createObjectURL(b); return CARD.urls[side]; }
+function renderCardPhoto() {
+  const has = !!CARD.front, vis = $('#cardVis');
+  vis.classList.toggle('photo', has); vis.style.backgroundImage = has ? `url(${urlFor('front')})` : '';
+  $('#showCard').hidden = !has; $('#addBack').hidden = !has; $('#rmCard').hidden = !has;
+  $('#addFront').querySelector('span').textContent = has ? 'Retake' : 'Add my card'; $('#addBack').querySelector('span').textContent = CARD.back ? 'Retake back' : 'Add back';
+  $('#cardNote').textContent = has ? 'Tap the card or 💳 Show card at the register. Saved on this phone only.' : 'Snap the front of your physical card once it arrives — it stays on this phone only.';
+}
+async function saveSide(side, file) {
+  if (!file) return; try { const blob = await shrink(file); await idb.set(side === 'front' ? 'cardFront' : 'cardBack', blob); if (CARD.urls[side]) URL.revokeObjectURL(CARD.urls[side]); CARD.urls[side] = null; CARD[side] = blob; renderCardPhoto(); toast(side === 'front' ? 'Card saved 💳' : 'Back saved'); }
+  catch { toast("Couldn't save that photo — try again"); }
+}
+$('#frontIn').onchange = (e) => { saveSide('front', e.target.files[0]); e.target.value = ''; };
+$('#backIn').onchange = (e) => { saveSide('back', e.target.files[0]); e.target.value = ''; };
+$('#rmCard').onclick = async () => { if (!confirm('Remove your card photos from this phone?')) return; await idb.del('cardFront'); await idb.del('cardBack'); Object.values(CARD.urls).forEach((u) => u && URL.revokeObjectURL(u)); Object.assign(CARD, { front: null, back: null, urls: {} }); renderCardPhoto(); toast('Removed'); };
+let wake = null, scSide = 'front';
+async function showCard() {
+  if (!CARD.front) { show('card'); toast('Add a photo of your card first'); return; }
+  scSide = 'front'; $('#scImg').src = urlFor('front'); $('#scFlip').hidden = !CARD.back; $('#scValid').textContent = $('#cvValid').textContent;
+  $('#showcard').hidden = false; try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+}
+function hideCard() { $('#showcard').hidden = true; try { wake?.release(); } catch {} wake = null; }
+$('#showCard').onclick = showCard; $('#cardVis').addEventListener('click', () => CARD.front && showCard());
+$('#scClose').onclick = hideCard;
+$('#scTurn').onclick = async () => {   // turn the photo 180° and keep it that way
+  const img = await createImageBitmap(CARD[scSide]); const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d');
+  g.translate(cv.width, cv.height); g.rotate(Math.PI); g.drawImage(img, 0, 0);
+  const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.9)); await idb.set(scSide === 'front' ? 'cardFront' : 'cardBack', blob);
+  if (CARD.urls[scSide]) URL.revokeObjectURL(CARD.urls[scSide]); CARD.urls[scSide] = null; CARD[scSide] = blob; $('#scImg').src = urlFor(scSide); renderCardPhoto();
+}; $('#scFlip').onclick = () => { scSide = scSide === 'front' ? 'back' : 'front'; $('#scImg').src = urlFor(scSide); $('#scFlip').textContent = scSide === 'front' ? '↩️ Back' : '↩️ Front'; };
+$('#showcard').addEventListener('click', (e) => { if (e.target.id === 'showcard') hideCard(); });
+
 // ---------- ask ----------
 fetch('/api/ask').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.ready) $('#askToggle').hidden = false; }).catch(() => {});
 $('#askBtn').onclick = async () => {
@@ -368,7 +415,7 @@ function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard();
   $('#mapCuisine').innerHTML += cus.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#mapTown').innerHTML += [...towns].filter((t) => GEO.towns.some((q) => q.n === t)).sort().map((t) => `<option>${esc(t)}</option>`).join('');
   map.setPlaces(ALL); map.setShown(PLACES.map((p) => p.id)); map.unlocated = unlocated().length;
-  renderAll();
+  renderAll(); loadCard();
   const h = location.hash.slice(1); if (['pick', 'map', 'browse', 'card'].includes(h)) show(h); if (h === 'week') $('#weekToggle').click();
   if (h === 'surprise') $('#pickBtn').click();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
