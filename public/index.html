@@ -94,13 +94,38 @@
     <div class="cv-mid" id="cvSave">$0 saved</div>
     <div class="cv-bot"><span id="cvValid">Valid through —</span><span id="cvLeft"></span></div>
   </div>
-  <div class="cardbtns">
-    <button class="btn" id="showCard" hidden>💳 Show card</button>
-    <label class="btn ghost" id="addFront">📸 <span>Add my card</span><input type="file" accept="image/*" capture="environment" id="frontIn" hidden></label>
-    <label class="btn ghost" id="addBack" hidden>↩️ <span>Add back</span><input type="file" accept="image/*" capture="environment" id="backIn" hidden></label>
-    <button class="btn ghost" id="rmCard" hidden aria-label="Remove card photos">🗑️</button>
-  </div>
-  <p class="meta cardnote" id="cardNote">Snap the front of your physical card once it arrives — it stays on this phone only.</p>
+  <section class="card-wallet" aria-labelledby="cardWalletTitle">
+    <div class="wallet-head">
+      <h2 id="cardWalletTitle">My physical card</h2>
+      <button class="btn sm" id="showCard" type="button" hidden>Show card</button>
+    </div>
+    <div class="wallet-sides">
+      <div class="wallet-side" data-card-side="front">
+        <h3>Front</h3>
+        <button class="wallet-preview" type="button" aria-label="Show front of card" hidden><img alt=""></button>
+        <div class="wallet-actions">
+          <button class="btn ghost sm choose-photo" type="button" disabled>Choose photo</button>
+          <button class="btn ghost sm take-photo" type="button" disabled>Take photo</button>
+          <button class="linkbtn remove-photo" type="button" hidden>Remove front</button>
+        </div>
+        <input class="photo-library" type="file" accept="image/*" hidden>
+        <input class="photo-camera" type="file" accept="image/*" capture="environment" hidden>
+      </div>
+      <div class="wallet-side" data-card-side="back">
+        <h3>Back</h3>
+        <button class="wallet-preview" type="button" aria-label="Show back of card" hidden><img alt=""></button>
+        <div class="wallet-actions">
+          <button class="btn ghost sm choose-photo" type="button" disabled>Choose photo</button>
+          <button class="btn ghost sm take-photo" type="button" disabled>Take photo</button>
+          <button class="linkbtn remove-photo" type="button" hidden>Remove back</button>
+        </div>
+        <input class="photo-library" type="file" accept="image/*" hidden>
+        <input class="photo-camera" type="file" accept="image/*" capture="environment" hidden>
+      </div>
+    </div>
+    <p class="meta wallet-note">Photos stay in this browser on this device.</p>
+    <p class="wallet-status" id="cardPhotoStatus" role="status"></p>
+  </section>
   <div id="renewNote"></div>
   <div class="meterwrap"><div class="meter"><i id="meterBar"></i></div><p class="meta" id="meterTxt"></p></div>
   <button class="btn big" id="logOpen">＋ Log a visit</button>
@@ -143,6 +168,7 @@
 
   <details class="sec"><summary>⚙️ My card</summary><div class="secbody">
     <label class="rowlabel">Month I bought it <input type="month" id="buyMonth"></label>
+    <label class="rowlabel">Expiration printed on card <input type="date" id="cardExpiry"></label>
     <p class="meta" id="validTxt"></p>
     <div class="statrow" id="memberStats"></div>
     <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="exportBtn">⬇️ Export my data</button><label class="btn ghost sm">⬆️ Import<input type="file" id="importIn" accept="application/json" hidden></label></div>
@@ -170,10 +196,38 @@
   <button data-v="card"><span>🪪</span>Member</button>
 </nav>
 <div class="sheet" id="sheet" hidden><div class="backdrop"></div><div class="panel" id="panel"></div></div>
-<div class="showcard" id="showcard" hidden>
-  <div class="sc-img"><img id="scImg" alt="My Food Lovers card"></div>
-  <div class="sc-bar"><button id="scFlip" hidden>↩️ Back</button><button id="scTurn" aria-label="Turn right-side up">🔃</button><span id="scValid"></span><button id="scClose">✕ Done</button></div>
-</div>
+<dialog class="showcard" id="showcard" aria-label="My Food Lovers card">
+  <div class="sc-head"><span id="scValid"></span><button id="scClose" type="button" autofocus>Done</button></div>
+  <div class="sc-img"><img id="scImg" alt=""></div>
+  <div class="sc-bar">
+    <div class="sc-sides" role="group" aria-label="Card side">
+      <button id="scFront" type="button" aria-pressed="true">Front</button>
+      <button id="scBack" type="button" aria-pressed="false">Back</button>
+    </div>
+    <button id="scRotate" type="button">Rotate 90°</button>
+  </div>
+  <p class="sc-status" id="scStatus" role="status"></p>
+</dialog>
+<dialog class="showcard card-editor" id="cardEditor" aria-labelledby="cardEditorTitle">
+  <div class="sc-head"><h2 id="cardEditorTitle"></h2><button id="cancelCardEdit" type="button" autofocus>Cancel</button></div>
+  <p id="cardEditorHelp" class="editor-help"></p>
+  <div class="editor-frame" id="cardFrame">
+    <video id="cardCamera" autoplay muted playsinline hidden></video>
+    <canvas id="cardCrop" hidden></canvas>
+  </div>
+  <div class="editor-adjust" id="cardAdjust" hidden>
+    <label>Zoom <input id="cardZoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+    <label>Left / right <input id="cardCropX" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+    <label>Up / down <input id="cardCropY" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+  <p id="cardEditorStatus" class="editor-help" role="status"></p>
+  <div class="sc-bar editor-actions">
+    <button id="useNativeCamera" type="button" hidden>Open phone camera</button>
+    <button id="rotateCardEdit" type="button" hidden>Rotate 90°</button>
+    <button id="captureCard" type="button" hidden>Take photo</button>
+    <button id="saveCardCrop" type="button" hidden>Save card photo</button>
+  </div>
+</dialog>
 <div class="toast" id="toast"></div>
 <script type="module" src="app.js"></script>
 </body>

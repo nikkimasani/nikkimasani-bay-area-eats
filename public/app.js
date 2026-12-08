@@ -3,6 +3,7 @@ import { BayMap } from './map.js';
 import { GEO } from './geo.js';
 import { meta, esc, hash, mapsLink } from './meta.js';
 import { openReal } from './real.js';
+import { initCardPhotos } from './card-photos.js';
 
 const $ = (s) => document.querySelector(s);
 const store = {
@@ -14,10 +15,10 @@ const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.
 let ALL = [], PLACES = [], WELL = [], DATA = {}, renderHdr = () => {};
 const S = {
   mood: store.get('mood', null), areas: new Set(store.get('areas', [])), party: store.get('party', 2), extras: new Set(store.get('extras', [])),
-  favs: new Set(store.get('favs', [])), visits: store.get('visits', []), buy: store.get('buy', '2026-11'), week: store.get('week', {}), days: store.get('days', ['Fri', 'Sat', 'Sun']),
+  favs: new Set(store.get('favs', [])), visits: store.get('visits', []), buy: store.get('buy', '2026-11'), expiry: store.get('expiry', ''), week: store.get('week', {}), days: store.get('days', ['Fri', 'Sat', 'Sun']),
   me: null, b: { kind: 'food', q: '', town: null, cuisine: null, fav: false, sort: 'az' },
 };
-const save = () => { store.set('mood', S.mood); store.set('areas', [...S.areas]); store.set('party', S.party); store.set('extras', [...S.extras]); store.set('favs', [...S.favs]); store.set('visits', S.visits); store.set('buy', S.buy); store.set('week', S.week); store.set('days', S.days); };
+const save = () => { store.set('mood', S.mood); store.set('areas', [...S.areas]); store.set('party', S.party); store.set('extras', [...S.extras]); store.set('favs', [...S.favs]); store.set('visits', S.visits); store.set('buy', S.buy); store.set('expiry', S.expiry); store.set('week', S.week); store.set('days', S.days); };
 
 const WATER = new Set(['Kemah', 'Seabrook', 'Galveston', 'Clear Lake Shores', 'Nassau Bay', 'La Porte', 'San Leon', 'Bacliff']);
 const feat = (p, re) => (p.features || []).some((f) => re.test(f));
@@ -262,12 +263,20 @@ $('#bSort').addEventListener('change', async (e) => { S.b.sort = e.target.value;
 const validThrough = (ym) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + 13, 1); return d; }; // bought March → good through April next year
 function renderCard() {
   renderHdr();
-  $('#buyMonth').value = S.buy; const end = validThrough(S.buy), last = new Date(end.getFullYear(), end.getMonth() + 1, 0), days = Math.ceil((last - new Date()) / 864e5);
+  $('#buyMonth').value = S.buy;
+  $('#cardExpiry').value = S.expiry;
+  const end = validThrough(S.buy);
+  const today = new Date();
+  const expiry = S.expiry ? new Date(S.expiry + 'T00:00:00Z') : new Date(Date.UTC(end.getFullYear(), end.getMonth() + 1, 1));
+  const days = (expiry - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 864e5;
   const endTxt = end.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  $('#cvValid').textContent = 'Valid through ' + endTxt; $('#cvLeft').textContent = days > 0 ? `${days} days left` : 'Expired';
+  const expiryText = S.expiry ? expiry.toLocaleDateString(undefined, { dateStyle: 'medium', timeZone: 'UTC' }) : '';
+  $('#cvValid').textContent = expiryText ? 'Expires ' + expiryText : 'Valid through ' + endTxt;
+  $('#scValid').textContent = $('#cvValid').textContent;
+  $('#cvLeft').textContent = days > 0 ? `${days} ${days === 1 ? 'day' : 'days'} left` : 'Expired';
   const start = new Date(+S.buy.slice(0, 4), +S.buy.slice(5, 7), 1);
   $('#renewNote').innerHTML = days <= 45 && days > 0 ? `<div class="renew">⏰ ${days} days left — <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">renew your card</a> so there's no gap.</div>` : days <= 0 ? '<div class="renew">Your card has expired — <a href="https://bayareahoustonfoodlovers.com/the-card/" target="_blank" rel="noopener">get a new one</a>.</div>' : '';
-  $('#validTxt').textContent = `Good from ${start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })} through the end of ${endTxt}.`;
+  $('#validTxt').textContent = expiryText ? `Printed expiration: ${expiryText}.` : `Good from ${start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })} through the end of ${endTxt}.`;
   const saved = S.visits.reduce((a, v) => a + v.saved, 0);
   $('#memberStats').innerHTML = `<div><b>${PLACES.filter((p) => p.kind === 'restaurant').length}</b><span>restaurants</span></div><div class="tap" data-perks="1"><b>${WELL.length}</b><span>wellness</span></div><div><b>${new Set(S.visits.map((v) => v.id)).size}</b><span>tried</span></div><div><b>$${saved.toFixed(0)}</b><span>saved</span></div>`;
   renderMemberExtras();
@@ -284,11 +293,12 @@ function renderCard() {
   $('#visits').innerHTML = S.visits.length ? [...S.visits].map((v, i) => [v, i]).reverse().map(([v, i]) => { const p = ALL.find((q) => q.id === v.id); return `<div class="visit"><span>${esc(v.date)} · <b>${esc(p ? p.name : v.name)}</b></span><span>$${v.bill.toFixed(2)} → saved <b>$${v.saved.toFixed(2)}</b> <button data-del="${i}" aria-label="Delete">✕</button></span></div>`; }).join('') : '<p class="meta">No visits yet. Log one after your next meal.</p>';
 }
 $('#buyMonth').addEventListener('change', (e) => { if (e.target.value) { S.buy = e.target.value; save(); renderCard(); } });
+$('#cardExpiry').addEventListener('change', (e) => { S.expiry = e.target.value; save(); renderCard(); });
 $('#logBtn').onclick = () => { const p = ALL.find((q) => q.id === $('#logPlace').value), bill = parseFloat($('#logBill').value); if (!p || !(bill > 0)) return toast('Pick a place and enter the bill');
   const saved = p.pct ? Math.round(bill * p.pct) / 100 : Math.round(bill * 100) / 100; S.visits.push({ id: p.id, name: p.name, date: $('#logDate').value, bill, saved }); save(); $('#logBill').value = ''; $('#logBox').hidden = true; renderCard(); toast(`Saved $${saved.toFixed(2)} at ${p.name} 🎉`); };
 $('#visits').addEventListener('click', (e) => { const b = e.target.closest('[data-del]'); if (!b) return; S.visits.splice(+b.dataset.del, 1); save(); renderCard(); });
-$('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bafl.json'; a.click(); };
-$('#importIn').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.favs) S.favs = new Set(j.favs); if (j.visits) S.visits = j.visits; if (j.buy) S.buy = j.buy; if (j.week) S.week = j.week; save(); renderAll(); toast('Imported'); } catch { toast('That file did not look right'); } };
+$('#exportBtn').onclick = () => { const blob = new Blob([JSON.stringify({ favs: [...S.favs], visits: S.visits, buy: S.buy, expiry: S.expiry, week: S.week }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bafl.json'; a.click(); };
+$('#importIn').onchange = async (e) => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.favs) S.favs = new Set(j.favs); if (j.visits) S.visits = j.visits; if (j.buy) S.buy = j.buy; if (j.expiry === '' || (/^\d{4}-\d{2}-\d{2}$/.test(j.expiry) && !Number.isNaN(Date.parse(j.expiry)))) S.expiry = j.expiry; if (j.week) S.week = j.week; save(); renderAll(); toast('Imported'); } catch { toast('That file did not look right'); } };
 
 // ---------- Living & Wellness perks (non-food partners) ----------
 const PERK_CATS = ['Beauty & spa', 'Health & wellness', 'Fitness', 'Home services', 'Shopping', 'Travel, parties & events', 'Kids & family fun', 'Pets', 'Auto', 'Real estate & finance', 'Business services', 'Other'];
@@ -333,51 +343,6 @@ $('#featuredBox').addEventListener('click', (e) => { const f = e.target.closest(
 $('#logOpen').onclick = () => { $('#logBox').hidden = !$('#logBox').hidden; };
 $('#logPlace').addEventListener('change', () => { const p = ALL.find((q) => q.id === $('#logPlace').value); $('#logBill').placeholder = p && !p.pct ? 'Amount you saved ($)' : 'Bill before discount ($)'; });
 
-// ---------- my card photo (kept on this device only, in IndexedDB) ----------
-const idb = (() => { let dbp; const db = () => (dbp = dbp || new Promise((res, rej) => { const r = indexedDB.open('bae', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
-  const tx = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('kv', mode), s = t.objectStore('kv'), q = fn(s); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); }); };
-  return { get: (k) => tx('readonly', (s) => s.get(k)), set: (k, v) => tx('readwrite', (s) => s.put(v, k)), del: (k) => tx('readwrite', (s) => s.delete(k)) }; })();
-const CARD = { front: null, back: null, urls: {} };
-async function shrink(file) {   // make it a sharp but small JPEG, landscape
-  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null) || await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
-  let w = img.width, h = img.height; const rot = h > w * 1.15, max = 1600, k = Math.min(1, max / Math.max(w, h));
-  const cv = document.createElement('canvas'); cv.width = Math.round((rot ? h : w) * k); cv.height = Math.round((rot ? w : h) * k); const g = cv.getContext('2d');
-  if (rot) { g.translate(cv.width, 0); g.rotate(Math.PI / 2); } g.drawImage(img, 0, 0, w * k, h * k);
-  return new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.86));
-}
-async function loadCard() { try { CARD.front = await idb.get('cardFront'); CARD.back = await idb.get('cardBack'); } catch {} renderCardPhoto(); }
-function urlFor(side) { const b = CARD[side]; if (!b) return null; if (!CARD.urls[side]) CARD.urls[side] = URL.createObjectURL(b); return CARD.urls[side]; }
-function renderCardPhoto() {
-  const has = !!CARD.front, vis = $('#cardVis');
-  vis.classList.toggle('photo', has); vis.style.backgroundImage = has ? `url(${urlFor('front')})` : '';
-  $('#showCard').hidden = !has; $('#addBack').hidden = !has; $('#rmCard').hidden = !has;
-  $('#addFront').querySelector('span').textContent = has ? 'Retake' : 'Add my card'; $('#addBack').querySelector('span').textContent = CARD.back ? 'Retake back' : 'Add back';
-  $('#cardNote').textContent = has ? 'Tap the card or 💳 Show card at the register. Saved on this phone only.' : 'Snap the front of your physical card once it arrives — it stays on this phone only.';
-}
-async function saveSide(side, file) {
-  if (!file) return; try { const blob = await shrink(file); await idb.set(side === 'front' ? 'cardFront' : 'cardBack', blob); if (CARD.urls[side]) URL.revokeObjectURL(CARD.urls[side]); CARD.urls[side] = null; CARD[side] = blob; renderCardPhoto(); toast(side === 'front' ? 'Card saved 💳' : 'Back saved'); }
-  catch { toast("Couldn't save that photo — try again"); }
-}
-$('#frontIn').onchange = (e) => { saveSide('front', e.target.files[0]); e.target.value = ''; };
-$('#backIn').onchange = (e) => { saveSide('back', e.target.files[0]); e.target.value = ''; };
-$('#rmCard').onclick = async () => { if (!confirm('Remove your card photos from this phone?')) return; await idb.del('cardFront'); await idb.del('cardBack'); Object.values(CARD.urls).forEach((u) => u && URL.revokeObjectURL(u)); Object.assign(CARD, { front: null, back: null, urls: {} }); renderCardPhoto(); toast('Removed'); };
-let wake = null, scSide = 'front';
-async function showCard() {
-  if (!CARD.front) { show('card'); toast('Add a photo of your card first'); return; }
-  scSide = 'front'; $('#scImg').src = urlFor('front'); $('#scFlip').hidden = !CARD.back; $('#scValid').textContent = $('#cvValid').textContent;
-  $('#showcard').hidden = false; try { wake = await navigator.wakeLock?.request('screen'); } catch {}
-}
-function hideCard() { $('#showcard').hidden = true; try { wake?.release(); } catch {} wake = null; }
-$('#showCard').onclick = showCard; $('#cardVis').addEventListener('click', () => CARD.front && showCard());
-$('#scClose').onclick = hideCard;
-$('#scTurn').onclick = async () => {   // turn the photo 180° and keep it that way
-  const img = await createImageBitmap(CARD[scSide]); const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d');
-  g.translate(cv.width, cv.height); g.rotate(Math.PI); g.drawImage(img, 0, 0);
-  const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.9)); await idb.set(scSide === 'front' ? 'cardFront' : 'cardBack', blob);
-  if (CARD.urls[scSide]) URL.revokeObjectURL(CARD.urls[scSide]); CARD.urls[scSide] = null; CARD[scSide] = blob; $('#scImg').src = urlFor(scSide); renderCardPhoto();
-}; $('#scFlip').onclick = () => { scSide = scSide === 'front' ? 'back' : 'front'; $('#scImg').src = urlFor(scSide); $('#scFlip').textContent = scSide === 'front' ? '↩️ Back' : '↩️ Front'; };
-$('#showcard').addEventListener('click', (e) => { if (e.target.id === 'showcard') hideCard(); });
-
 // ---------- ask ----------
 fetch('/api/ask').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.ready) $('#askToggle').hidden = false; }).catch(() => {});
 $('#askBtn').onclick = async () => {
@@ -415,7 +380,8 @@ function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard();
   $('#mapCuisine').innerHTML += cus.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#mapTown').innerHTML += [...towns].filter((t) => GEO.towns.some((q) => q.n === t)).sort().map((t) => `<option>${esc(t)}</option>`).join('');
   map.setPlaces(ALL); map.setShown(PLACES.map((p) => p.id)); map.unlocated = unlocated().length;
-  renderAll(); loadCard();
+  renderAll();
+  initCardPhotos();
   const h = location.hash.slice(1); if (['pick', 'map', 'browse', 'card'].includes(h)) show(h); if (h === 'week') $('#weekToggle').click();
   if (h === 'surprise') $('#pickBtn').click();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
