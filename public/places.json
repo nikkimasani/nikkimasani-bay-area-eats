@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-12-08T00:35:19.515Z",
+ "refreshed": "2026-12-08T22:27:41.997Z",
  "seed": false,
  "featured": [
   {
@@ -1339,6 +1339,35 @@
    "approx": false
   },
   {
+   "id": "bullchicks-san-leon",
+   "name": "BullChicks San Leon",
+   "city": "San Leon",
+   "address": "907 9th St, San Leon, TX 77539",
+   "cuisines": [
+    "American"
+   ],
+   "pct": 10,
+   "guests": 1,
+   "excludes": [
+    "alcohol",
+    "specials"
+   ],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder's Order | Specials Included | Alcohol Excluded",
+   "lat": 29.482758,
+   "lng": -94.922561,
+   "website": "https://bullchickssanleon.com",
+   "phone": "(281) 549-6075",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/bullchicks-san-leon/",
+   "price": "$",
+   "minimum": null,
+   "features": null,
+   "menu": null,
+   "reserve": null,
+   "highlight": null,
+   "approx": false
+  },
+  {
    "id": "buttermilk-sky-pie-shop",
    "name": "Buttermilk Sky Pie Shop",
    "city": "Friendswood",
@@ -1524,11 +1553,11 @@
    "cuisines": [
     "Australian"
    ],
-   "pct": null,
+   "pct": 10,
    "guests": null,
    "excludes": [],
    "kind": "restaurant",
-   "offer": "BOGO Entrees! Buy an Entree, get an entree! Buy 2, get 2 | No limit on guests | Not valid on Signature Surf & Turf - Australian Lamb Chops - Steak & Eggs - Steak Frites - Grilled Barramundi Cod - Shrimp On The Barbie - O",
+   "offer": "10% OFF Cardholders' checks | Buy main entree, get a kids meal!",
    "lat": 29.5425,
    "lng": -95.141053,
    "website": "https://citizenallday.com/",
@@ -2564,6 +2593,32 @@
     "Take Out"
    ],
    "menu": "https://www.estebanscafe.com",
+   "reserve": null,
+   "highlight": null,
+   "approx": false
+  },
+  {
+   "id": "everest-indian-kitchen",
+   "name": "Everest Indian Kitchen",
+   "city": "Webster",
+   "address": "111 W Bay Area Blvd, Webster, TX 77598",
+   "cuisines": [
+    "Indian"
+   ],
+   "pct": 10,
+   "guests": 1,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Cardholder's Order",
+   "lat": 29.547912,
+   "lng": -95.128943,
+   "website": "https://eateverestkitchen.com",
+   "phone": "(281) 525-4531",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/everest-indian-kitchen/",
+   "price": "$",
+   "minimum": null,
+   "features": null,
+   "menu": null,
    "reserve": null,
    "highlight": null,
    "approx": false
