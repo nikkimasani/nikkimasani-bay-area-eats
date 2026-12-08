@@ -65,7 +65,7 @@ function drawCrop(source, output, rect) {
   output.getContext('2d').drawImage(source, rect.x, rect.y, rect.width, rect.height, 0, 0, output.width, output.height);
 }
 
-export function createCardEditor(savePhoto) {
+export function createCardEditor({ savePhoto, usePhoto }) {
   const dialog = $('#cardEditor');
   const title = $('#cardEditorTitle');
   const help = $('#cardEditorHelp');
@@ -80,9 +80,52 @@ export function createCardEditor(savePhoto) {
   const native = $('#useNativeCamera');
   const capture = $('#captureCard');
   const save = $('#saveCardCrop');
+  const recovery = $('#cardSaveRecovery');
+  const exportPhoto = $('#exportCardCrop');
+  const useTemporary = $('#useTemporaryCardCrop');
   preview.width = 640;
   preview.height = Math.round(preview.width / CARD_RATIO);
-  let source, stream, side, session = 0, drag;
+  let source, stream, side, session = 0, drag, exportUrl, pending;
+
+  function clearRecovery() {
+    if (exportUrl) URL.revokeObjectURL(exportUrl);
+    exportUrl = pending = null;
+    exportPhoto.removeAttribute('href');
+    recovery.hidden = true;
+  }
+
+  function showRecovery(blob) {
+    pending = blob;
+    exportUrl = URL.createObjectURL(blob);
+    const name = `bafl-card-${side}.jpg`;
+    exportPhoto.href = exportUrl;
+    exportPhoto.download = name;
+    exportPhoto.textContent = 'Download cropped JPEG';
+    exportPhoto.onclick = null;
+    try {
+      const files = [new File([blob], name, { type: blob.type })];
+      if (navigator.share && navigator.canShare?.({ files })) {
+        exportPhoto.textContent = 'Share or save JPEG';
+        exportPhoto.onclick = async (event) => {
+          event.preventDefault();
+          try {
+            await navigator.share({ files });
+          } catch (error) {
+            if (error.name === 'AbortError') return;
+            exportPhoto.textContent = 'Download cropped JPEG';
+            exportPhoto.onclick = null;
+          }
+        };
+      }
+    } catch {}
+    recovery.hidden = false;
+  }
+
+  useTemporary.onclick = () => {
+    if (!pending) return;
+    usePhoto(side, pending);
+    dialog.close();
+  };
 
   function stopCamera() {
     stream?.getTracks().forEach((track) => track.stop());
@@ -92,6 +135,7 @@ export function createCardEditor(savePhoto) {
 
   function open(nextSide, heading, hint) {
     stopCamera();
+    clearRecovery();
     source = null;
     side = nextSide;
     title.textContent = heading;
@@ -104,6 +148,10 @@ export function createCardEditor(savePhoto) {
 
   const currentCrop = () => cropRect(source.width, source.height, +zoom.value, +x.value, +y.value);
   function renderCrop() {
+    if (pending) {
+      clearRecovery();
+      status.textContent = '';
+    }
     const rect = currentCrop();
     x.disabled = source.width - rect.width < 1;
     y.disabled = source.height - rect.height < 1;
@@ -112,6 +160,7 @@ export function createCardEditor(savePhoto) {
 
   function showCrop(photo) {
     source = photo;
+    clearRecovery();
     drag = null;
     title.textContent = `Frame the ${side}`;
     help.textContent = 'Drag or zoom to fit all four edges inside the frame.';
@@ -196,8 +245,9 @@ export function createCardEditor(savePhoto) {
   save.onclick = async () => {
     const request = session;
     const nextSide = side;
+    clearRecovery();
     save.disabled = true;
-    status.textContent = '';
+    status.textContent = 'Saving card photo…';
     try {
       const rect = currentCrop();
       const width = Math.max(1, Math.min(1600, Math.round(rect.width)));
@@ -208,7 +258,10 @@ export function createCardEditor(savePhoto) {
       const saved = await savePhoto(nextSide, blob);
       if (request !== session || !dialog.open) return;
       if (saved) dialog.close();
-      else status.textContent = 'Could not save this photo. Check that this browser allows site storage and has space.';
+      else {
+        status.textContent = 'This browser could not keep your photo. You can use this crop until you leave the page or save a JPEG to your device.';
+        showRecovery(blob);
+      }
     } catch {
       if (request === session && dialog.open) status.textContent = 'Could not prepare this photo. Try a JPEG or PNG.';
     } finally {
@@ -220,6 +273,7 @@ export function createCardEditor(savePhoto) {
     if (dialog.open) return;
     ++session;
     stopCamera();
+    clearRecovery();
     source = drag = null;
   });
 

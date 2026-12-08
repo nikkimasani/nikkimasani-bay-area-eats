@@ -1,37 +1,5 @@
 import { createCardEditor, rotatePhoto } from './card-editor.js';
-
-const keys = { front: 'cardFront', back: 'cardBack' };
-let database;
-
-function openPhotoDatabase() {
-  database ??= new Promise((resolve, reject) => {
-    const request = indexedDB.open('bae', 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('kv');
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const db = request.result;
-      db.onversionchange = () => {
-        db.close();
-        database = null;
-      };
-      resolve(db);
-    };
-  }).catch((error) => {
-    database = null;
-    throw error;
-  });
-  return database;
-}
-
-async function photoTransaction(mode, operation) {
-  const db = await openPhotoDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('kv', mode);
-    const request = operation(tx.objectStore('kv'));
-    tx.oncomplete = () => resolve(request.result);
-    tx.onabort = () => reject(tx.error);
-  });
-}
+import { readCardPhoto, writeCardPhoto } from './card-storage.js';
 
 export async function initCardPhotos() {
   const $ = (selector) => document.querySelector(selector);
@@ -40,10 +8,19 @@ export async function initCardPhotos() {
   const display = $('#scImg');
   const rotate = $('#scRotate');
   const status = $('#cardPhotoStatus');
-  const editor = createCardEditor((side, blob) => changePhoto(side, blob, 'save'));
+  const editor = createCardEditor({
+    savePhoto: (side, blob) => changePhoto(side, blob, 'save'),
+    usePhoto: (side, blob) => {
+      if (!temporary.has(side)) temporary.set(side, photos[side]);
+      setPhoto(side, blob);
+      render();
+      status.textContent = 'Photo available until you leave or reload this page.';
+    },
+  });
   const viewerStatus = $('#scStatus');
   const sideButtons = { front: $('#scFront'), back: $('#scBack') };
   const photos = { front: null, back: null };
+  const temporary = new Map();
   const urls = { front: null, back: null };
   const busy = { front: true, back: true };
   const groups = [...document.querySelectorAll('[data-card-side]')];
@@ -115,7 +92,18 @@ export async function initCardPhotos() {
           return;
         }
       }
-      await photoTransaction('readwrite', (store) => blob ? store.put(blob, keys[side]) : store.delete(keys[side]));
+      if (temporary.has(side) && action !== 'save') {
+        if (action === 'remove') {
+          setPhoto(side, temporary.get(side));
+          temporary.delete(side);
+        } else {
+          setPhoto(side, blob);
+        }
+        message.textContent = action === 'remove' ? 'Temporary photo removed.' : 'Photo rotated for this session.';
+        return true;
+      }
+      await writeCardPhoto(side, blob);
+      temporary.delete(side);
       setPhoto(side, blob);
       const name = side === 'front' ? 'Front' : 'Back';
       message.textContent = `${name} photo ${blob ? 'saved' : 'removed'}.`;
@@ -164,9 +152,9 @@ export async function initCardPhotos() {
 
   await Promise.all(groups.map(async ({ dataset: { cardSide: side } }) => {
     try {
-      setPhoto(side, await photoTransaction('readonly', (store) => store.get(keys[side])));
+      setPhoto(side, await readCardPhoto(side));
     } catch {
-      status.textContent = 'Could not open saved photos. Check that this browser allows site storage.';
+      status.textContent = 'Saved photos may be unavailable in this browser. You can still frame a photo and export it.';
     } finally {
       busy[side] = false;
       render();
