@@ -1,3 +1,5 @@
+import { createCardEditor, rotatePhoto } from './card-editor.js';
+
 const keys = { front: 'cardFront', back: 'cardBack' };
 let database;
 
@@ -31,49 +33,6 @@ async function photoTransaction(mode, operation) {
   });
 }
 
-async function decodePhoto(file) {
-  const url = URL.createObjectURL(file);
-  try {
-    return await new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = reject;
-      image.src = url;
-    });
-  } catch {
-    if (typeof createImageBitmap === 'function') return createImageBitmap(file);
-    throw new Error('Unsupported photo');
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-async function encodePhoto(file, rotate = false) {
-  const image = await decodePhoto(file);
-  const scale = Math.min(1, 1800 / Math.max(image.width, image.height));
-  const width = Math.max(1, Math.round(image.width * scale));
-  const height = Math.max(1, Math.round(image.height * scale));
-  const canvas = document.createElement('canvas');
-  canvas.width = rotate ? height : width;
-  canvas.height = rotate ? width : height;
-  try {
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    if (rotate) {
-      context.translate(height, 0);
-      context.rotate(Math.PI / 2);
-    }
-    context.drawImage(image, 0, 0, width, height);
-    return await new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Photo encoding failed')), 'image/jpeg', 0.9);
-    });
-  } finally {
-    image.close?.();
-    canvas.width = canvas.height = 0;
-  }
-}
-
 export async function initCardPhotos() {
   const $ = (selector) => document.querySelector(selector);
   const dialog = $('#showcard');
@@ -81,6 +40,7 @@ export async function initCardPhotos() {
   const display = $('#scImg');
   const rotate = $('#scRotate');
   const status = $('#cardPhotoStatus');
+  const editor = createCardEditor((side, blob) => changePhoto(side, blob, 'save'));
   const viewerStatus = $('#scStatus');
   const sideButtons = { front: $('#scFront'), back: $('#scBack') };
   const photos = { front: null, back: null };
@@ -146,14 +106,12 @@ export async function initCardPhotos() {
     busy[side] = true;
     render();
     try {
-      let blob = null;
-      if (file) {
+      let blob = file;
+      if (action === 'rotate') {
         try {
-          blob = await encodePhoto(file, action === 'rotate');
+          blob = await rotatePhoto(file);
         } catch {
-          message.textContent = action === 'rotate'
-            ? 'Could not rotate this photo.'
-            : 'This photo could not be opened. Try a JPEG or PNG photo.';
+          message.textContent = 'Could not rotate this photo.';
           return;
         }
       }
@@ -161,6 +119,7 @@ export async function initCardPhotos() {
       setPhoto(side, blob);
       const name = side === 'front' ? 'Front' : 'Back';
       message.textContent = `${name} photo ${blob ? 'saved' : 'removed'}.`;
+      return true;
     } catch {
       message.textContent = 'Could not update this photo. Check that this browser allows site storage and has space.';
     } finally {
@@ -174,12 +133,12 @@ export async function initCardPhotos() {
     const library = group.querySelector('.photo-library');
     const camera = group.querySelector('.photo-camera');
     group.querySelector('.choose-photo').onclick = () => library.click();
-    group.querySelector('.take-photo').onclick = () => camera.click();
+    group.querySelector('.take-photo').onclick = () => editor.openCamera(side, camera);
     for (const input of [library, camera]) {
       input.onchange = () => {
         const file = input.files[0];
         input.value = '';
-        if (file) changePhoto(side, file, 'save');
+        if (file) editor.openPhoto(side, file);
       };
     }
     group.querySelector('.wallet-preview').onclick = () => openViewer(side);

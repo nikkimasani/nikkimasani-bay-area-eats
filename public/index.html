@@ -208,6 +208,26 @@
   </div>
   <p class="sc-status" id="scStatus" role="status"></p>
 </dialog>
+<dialog class="showcard card-editor" id="cardEditor" aria-labelledby="cardEditorTitle">
+  <div class="sc-head"><h2 id="cardEditorTitle"></h2><button id="cancelCardEdit" type="button" autofocus>Cancel</button></div>
+  <p id="cardEditorHelp" class="editor-help"></p>
+  <div class="editor-frame" id="cardFrame">
+    <video id="cardCamera" autoplay muted playsinline hidden></video>
+    <canvas id="cardCrop" hidden></canvas>
+  </div>
+  <div class="editor-adjust" id="cardAdjust" hidden>
+    <label>Zoom <input id="cardZoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+    <label>Left / right <input id="cardCropX" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+    <label>Up / down <input id="cardCropY" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+  </div>
+  <p id="cardEditorStatus" class="editor-help" role="status"></p>
+  <div class="sc-bar editor-actions">
+    <button id="useNativeCamera" type="button" hidden>Open phone camera</button>
+    <button id="rotateCardEdit" type="button" hidden>Rotate 90°</button>
+    <button id="captureCard" type="button" hidden>Take photo</button>
+    <button id="saveCardCrop" type="button" hidden>Save card photo</button>
+  </div>
+</dialog>
 <div class="toast" id="toast"></div>
 <script type="module" src="app.js"></script>
 </body>
