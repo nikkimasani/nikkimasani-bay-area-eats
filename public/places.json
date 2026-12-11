@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-12-10T01:35:02.640Z",
+ "refreshed": "2026-12-11T04:29:49.642Z",
  "seed": false,
  "featured": [
   {
@@ -2470,38 +2470,6 @@
    "approx": false
   },
   {
-   "id": "el-jardin-mexican-restaurant",
-   "name": "El Jardin Mexican Restaurant",
-   "city": "Houston",
-   "address": "7849 Harrisburg Blvd, Houston, TX 77012",
-   "cuisines": [
-    "Mexican"
-   ],
-   "pct": 10,
-   "guests": 1,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% OFF Cardholder's order only",
-   "lat": 29.730591,
-   "lng": -95.284241,
-   "website": "https://www.eljardinhouston.com",
-   "phone": "(713) 921-3633",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/el-jardin-mexican-restaurant/",
-   "price": "$$",
-   "minimum": null,
-   "features": [
-    "Family",
-    "Dine In",
-    "Cater",
-    "Full Bar",
-    "Dog Friendly"
-   ],
-   "menu": "https://www.eljardinhouston.com",
-   "reserve": null,
-   "highlight": null,
-   "approx": false
-  },
-  {
    "id": "w-electric-avenue-salon",
    "name": "Electric Avenue Salon",
    "city": "Service area",
@@ -4694,70 +4662,6 @@
    "lat": null,
    "lng": null,
    "approx": true
-  },
-  {
-   "id": "mamacitas-mexican-restaurant",
-   "name": "Mamacita’s Mexican Restaurant",
-   "city": "Webster",
-   "address": "515 E Nasa Rd 1, Webster, TX 77598",
-   "cuisines": [
-    "Mexican"
-   ],
-   "pct": 10,
-   "guests": 1,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% OFF Cardholder's order only",
-   "lat": 29.541506,
-   "lng": -95.113936,
-   "website": "https://mamacitashouston.com",
-   "phone": "(281) 332-5362",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/mamacitas-mexican-restaurant/",
-   "price": "$$",
-   "minimum": null,
-   "features": [
-    "Family",
-    "Dine In",
-    "Cater",
-    "Full Bar",
-    "Dog Friendly"
-   ],
-   "menu": "https://mamacitashouston.com",
-   "reserve": null,
-   "highlight": null,
-   "approx": false
-  },
-  {
-   "id": "mamaritas-mexican-restaurant",
-   "name": "Mamarita’s Mexican Restaurant",
-   "city": "Pasadena",
-   "address": "7325 Spencer Hwy, Pasadena, TX 77505",
-   "cuisines": [
-    "Mexican"
-   ],
-   "pct": 10,
-   "guests": 1,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% OFF Cardholder's order only",
-   "lat": 29.664367,
-   "lng": -95.127151,
-   "website": "https://mamaritasrestaurant.com",
-   "phone": "(281) 476-9545",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/mamaritas-mexican-restaurant/",
-   "price": "$$",
-   "minimum": null,
-   "features": [
-    "Family",
-    "Dine In",
-    "Cater",
-    "Full Bar",
-    "Dog Friendly"
-   ],
-   "menu": "https://mamaritasrestaurant.com",
-   "reserve": null,
-   "highlight": null,
-   "approx": false
   },
   {
    "id": "marais",
