@@ -1,10 +1,10 @@
 {
- "ran": "2026-12-19T15:57:30.835Z",
+ "ran": "2026-12-21T20:18:54.099Z",
  "found": {
-  "rest": 206,
-  "sitemap": 206,
+  "rest": 204,
+  "sitemap": 204,
   "directory": 24,
-  "total": 284
+  "total": 282
  },
  "missing": {
   "address": {

@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-12-19T15:57:30.837Z",
+ "refreshed": "2026-12-21T20:18:54.100Z",
  "seed": false,
  "featured": [
   {
@@ -1090,36 +1090,6 @@
    "reserve": null,
    "highlight": null,
    "approx": true
-  },
-  {
-   "id": "boardwalk-icehouse",
-   "name": "Boardwalk Icehouse",
-   "city": "Kemah",
-   "address": "409 Bradford Ave, Kemah, TX 77565",
-   "cuisines": [
-    "Cajun",
-    "Seafood"
-   ],
-   "pct": 10,
-   "guests": 4,
-   "excludes": [
-    "specials",
-    "other offers"
-   ],
-   "kind": "restaurant",
-   "offer": "10% OFF Cardholder's order | Up to 4 guests | Not valid on specials or in combination of other discounts",
-   "lat": 29.545073,
-   "lng": -95.01838,
-   "website": "https://boardwalkicehouse.com/",
-   "phone": "(281) 339-7276",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/boardwalk-icehouse/",
-   "price": "$",
-   "minimum": null,
-   "features": null,
-   "menu": null,
-   "reserve": null,
-   "highlight": null,
-   "approx": false
   },
   {
    "id": "boba-mama",
@@ -4606,39 +4576,6 @@
     "Cater"
    ],
    "menu": "https://www.magnoliacajun.com",
-   "reserve": null,
-   "highlight": null,
-   "approx": false
-  },
-  {
-   "id": "main-st-bistro",
-   "name": "Main St Bistro",
-   "city": "League City",
-   "address": "100 Perkins Ave, League City, TX 77573",
-   "cuisines": [
-    "American",
-    "French"
-   ],
-   "pct": 10,
-   "guests": null,
-   "excludes": [],
-   "kind": "restaurant",
-   "offer": "10% OFF Cardholder's food order",
-   "lat": 29.510403,
-   "lng": -95.092596,
-   "website": "https://www.facebook.com/mainstbistroleaguecity/",
-   "phone": "(281) 332-8800",
-   "url": "https://bayareahoustonfoodlovers.com/restaurant/main-st-bistro/",
-   "price": "$$",
-   "minimum": null,
-   "features": [
-    "Romantic",
-    "Quiet",
-    "Dine In",
-    "Full Bar",
-    "Dog Friendly"
-   ],
-   "menu": "https://www.facebook.com/mainstbistroleaguecity/",
    "reserve": null,
    "highlight": null,
    "approx": false
