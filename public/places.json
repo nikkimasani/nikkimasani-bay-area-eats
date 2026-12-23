@@ -1,6 +1,6 @@
 {
  "source": "https://bayareahoustonfoodlovers.com/all-restaurants/",
- "refreshed": "2026-12-22T18:00:35.095Z",
+ "refreshed": "2026-12-23T17:57:20.130Z",
  "seed": false,
  "featured": [
   {
@@ -581,6 +581,32 @@
     "Dog Friendly"
    ],
    "menu": "https://athenascornertx.com",
+   "reserve": null,
+   "highlight": null,
+   "approx": false
+  },
+  {
+   "id": "azahar-mexican-kitchen",
+   "name": "Azahar Mexican Kitchen",
+   "city": "Friendswood",
+   "address": "1788 S Friendswood Dr, Friendswood, TX 77546",
+   "cuisines": [
+    "Mexican"
+   ],
+   "pct": 10,
+   "guests": 2,
+   "excludes": [],
+   "kind": "restaurant",
+   "offer": "10% OFF Entrees | Up to 2 guests & 10% OFF Alcohol when sitting at bar counter | Not valid during happy hour",
+   "lat": 29.506971,
+   "lng": -95.186962,
+   "website": "https://www.azahamx.com",
+   "phone": "(281) 482-8888",
+   "url": "https://bayareahoustonfoodlovers.com/restaurant/azahar-mexican-kitchen/",
+   "price": "$",
+   "minimum": null,
+   "features": null,
+   "menu": null,
    "reserve": null,
    "highlight": null,
    "approx": false
