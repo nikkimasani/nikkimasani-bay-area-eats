@@ -70,15 +70,17 @@ function rulePills(p) {
   if (p.minimum) out.push(`$${p.minimum} min`);
   return out;
 }
+// The discount is what people scan for, so it takes the spot at the front of the card.
+const dealTile = (p) => (p.pct ? `<b>${p.pct}%</b><small>off</small>` : `<small>${dealPill(p)}</small>`);
 function card(p) {
-  const m = meta(p), d = dist(p), tried = S.visits.some((v) => v.id === p.id);
+  const d = dist(p), tried = S.visits.some((v) => v.id === p.id);
   const sub = [p.price && `<b>${esc(p.price)}</b>`, esc((p.cuisines || [])[0] || ''), kindTxt(p) || esc(p.city), d != null && p.lat != null ? `${d.toFixed(1)} mi` : ''].filter(Boolean).join(' · ');
   return `<article class="card" data-id="${esc(p.id)}">
-    <div class="top"><div class="em" style="background:${m.color}22">${m.emoji}</div>
+    <div class="top"><div class="em dealt">${dealTile(p)}</div>
       <div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${sub}</div></div>
       <button class="fav" data-act="fav" aria-label="Favorite">${S.favs.has(p.id) ? '❤️' : '🤍'}</button></div>
     <div class="offer">${esc(p.offer || 'Card perk — see listing')}</div>
-    <div class="pills"><span class="pill deal">${dealPill(p)}</span>${p.featured ? '<span class="pill star">★ Featured</span>' : ''}${tried ? '<span class="pill">✓ Tried</span>' : ''}${rulePills(p).slice(0, 2).map((r) => `<span class="pill warn">${r}</span>`).join('')}</div>
+    <div class="pills">${p.featured ? '<span class="pill star">★ Featured</span>' : ''}${tried ? '<span class="pill">✓ Tried</span>' : ''}${rulePills(p).slice(0, 2).map((r) => `<span class="pill warn">${r}</span>`).join('')}</div>
   </article>`;
 }
 function actions(p, cls = 'acts', withMap = true) {
@@ -262,7 +264,7 @@ $('#bSort').addEventListener('change', async (e) => { S.b.sort = e.target.value;
 // ---------- card ----------
 const validThrough = (ym) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + 13, 1); return d; }; // bought March → good through April next year
 function renderCard() {
-  renderHdr();
+  renderHdr(); renderExpiry();
   $('#buyMonth').value = S.buy;
   $('#cardExpiry').value = S.expiry;
   const end = validThrough(S.buy);
@@ -360,13 +362,25 @@ function show(v) {
   document.body.classList.toggle('mapmode', v === 'map');
   if (v === 'map') { map.resize(); if ($('#mapList').hidden) map.start(); } else map.stop();
   if (v === 'card') renderCard();
+  $('#hdr').hidden = v !== 'pick'; if (v === 'pick') renderExpiry();
   history.replaceState(null, '', '#' + v); window.scrollTo({ top: 0 });
 }
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); });
 $('#themeBtn').onclick = () => { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; store.set('theme', nx); };
 if (store.get('theme', null)) document.documentElement.dataset.theme = store.get('theme');
 
-function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard(); }
+// Saved places she hasn't been to yet. On the Pick tab this shows in the card's last 60 days.
+const cardDays = () => { const end = validThrough(S.buy), t = new Date(), x = S.expiry ? new Date(S.expiry + 'T00:00:00Z') : new Date(Date.UTC(end.getFullYear(), end.getMonth() + 1, 1)); return Math.round((x - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); };
+function untried() { const been = new Set(S.visits.map((v) => v.id)); return ALL.filter((p) => S.favs.has(p.id) && !been.has(p.id)).sort((a, b) => (b.pct || 0) - (a.pct || 0)); }
+function expiryHTML(always) {
+  const days = cardDays(), L = untried(); if (days <= 0 || (!always && days > 60)) return '';
+  if (!L.length) return always ? '' : `<div class="expiry"><b>Your card runs out in ${days} day${days === 1 ? '' : 's'}</b><p>Tap the heart on places you want to try and they’ll be listed here.</p></div>`;
+  return `<div class="expiry"><b>${always && days > 60 ? `${L.length} saved place${L.length === 1 ? '' : 's'} you haven’t tried` : `Your card runs out in ${days} day${days === 1 ? '' : 's'}`}</b>${always && days > 60 ? '' : `<p>${L.length} saved place${L.length === 1 ? '' : 's'} you haven’t tried yet:</p>`}
+    ${L.slice(0, 4).map((p) => `<button data-try="${esc(p.id)}"><span>${esc(p.name)}<small>${esc(p.city)}</small></span><em>${dealPill(p)}</em></button>`).join('')}${L.length > 4 ? '<button data-try="all"><span>See all of them</span></button>' : ''}</div>`;
+}
+function renderExpiry() { $('#expiryPick').innerHTML = expiryHTML(false); $('#expiryMember').innerHTML = expiryHTML(true); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (!b) return; if (b.dataset.try === 'all') { S.b.kind = 'food'; S.b.fav = true; renderBrowse(); show('browse'); return; } const p = ALL.find((q) => q.id === b.dataset.try); if (p) openDetail(p); });
+function renderAll() { renderPick(); renderWeek(); renderBrowse(); renderCard(); renderExpiry(); }
 
 // ---------- boot ----------
 (async () => {

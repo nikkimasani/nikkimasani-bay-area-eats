@@ -21,13 +21,14 @@
 <header class="brandbar">
   <div class="brand">
     <img class="brand-logo" src="icon.svg" alt="" width="52" height="52">
-    <div class="brand-txt"><h1>BAFL</h1><span class="brand-tag">Food Lovers card · Galveston Bay</span></div>
+    <div class="brand-txt"><h1>BAFL</h1><span class="brand-tag">Food Lovers card, Galveston Bay</span></div>
     <button class="hbtn" id="themeBtn" aria-label="Theme">🌓</button>
   </div>
   <div class="stats" id="hdr"></div>
 </header>
 
 <section class="view on" id="v-pick">
+  <div id="expiryPick"></div>
   <h2>What are you feeling?</h2>
   <div class="chips scroll" id="moods"></div>
   <details class="pickfilters" id="filtBox"><summary><span>⚙️ Filters</span><em id="filtSum">Anywhere · party of 2</em></summary>
@@ -127,6 +128,7 @@
     <p class="wallet-status" id="cardPhotoStatus" role="status"></p>
   </section>
   <div id="renewNote"></div>
+  <div id="expiryMember"></div>
   <div class="meterwrap"><div class="meter"><i id="meterBar"></i></div><p class="meta" id="meterTxt"></p></div>
   <button class="btn big" id="logOpen">＋ Log a visit</button>
   <div class="drawer" id="logBox" hidden>

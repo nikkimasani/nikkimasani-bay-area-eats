@@ -1,10 +1,10 @@
 :root{
-  --bg:#f5f3ec;--card:#fff;--ink:#1d2a2c;--muted:#6b7a7c;--line:#e4ded2;--chip:#ece7dc;
-  --accent:#0f7c8c;--accent2:#14a3a8;--soft:#dff0f1;--green:#2f8a55;--warn:#b5651d;--sun:#f4a234;
+  --bg:#f5f3ec;--card:#fff;--ink:#1d2a2c;--muted:#4f5e60;--line:#e4ded2;--chip:#ece7dc;
+  --accent:#0a6573;--accent2:#14a3a8;--soft:#dff0f1;--green:#1f6b3e;--warn:#8a4b10;--sun:#f4a234;
   --shadow:0 1px 2px rgba(20,40,45,.05),0 4px 14px rgba(20,40,45,.06);--tabbg:rgba(245,243,236,.95);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f191b;--card:#172326;--ink:#e8f0ef;--muted:#9bb0b1;--line:#27373a;--chip:#1f2e30;--accent:#3cc3d3;--accent2:#2aa7b5;--soft:#163a3f;--green:#5fc28a;--tabbg:rgba(15,25,27,.95);--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f191b;--card:#172326;--ink:#e8f0ef;--muted:#9bb0b1;--line:#27373a;--chip:#1f2e30;--accent:#3cc3d3;--accent2:#2aa7b5;--soft:#163a3f;--green:#5fc28a;--tabbg:rgba(15,25,27,.95);--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f191b;--card:#172326;--ink:#e8f0ef;--muted:#b3c4c5;--line:#27373a;--chip:#1f2e30;--accent:#3cc3d3;--accent2:#2aa7b5;--soft:#163a3f;--green:#5fc28a;--tabbg:rgba(15,25,27,.95);--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f191b;--card:#172326;--ink:#e8f0ef;--muted:#b3c4c5;--line:#27373a;--chip:#1f2e30;--accent:#3cc3d3;--accent2:#2aa7b5;--soft:#163a3f;--green:#5fc28a;--tabbg:rgba(15,25,27,.95);--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{-webkit-text-size-adjust:100%;touch-action:manipulation;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -18,7 +18,7 @@ a{color:var(--accent)}
 .brand-logo{width:48px;height:48px;border-radius:14px;flex:none;transform:rotate(-3deg);box-shadow:0 6px 16px rgba(15,124,140,.22)}
 .brand-txt{flex:1;min-width:0;line-height:1.05}
 h1{font-family:Fraunces,serif;font-weight:800;font-size:27px;letter-spacing:-.02em;margin:0}
-.brand-tag{display:block;margin-top:3px;color:var(--accent);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.brand-tag{display:block;margin-top:3px;color:var(--accent);font-size:13px;font-weight:600}
 .hbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 2px}
 .stats div{background:var(--chip);border-radius:12px;padding:7px 4px;text-align:center;line-height:1.1}
@@ -28,7 +28,7 @@ h1{font-family:Fraunces,serif;font-weight:800;font-size:27px;letter-spacing:-.02
 .stats div:first-child b,.stats div:first-child span{color:var(--accent)}
 
 h2{font-family:Fraunces,serif;font-size:19px;margin:16px 0 8px}
-h3{font-size:12.5px;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+h3{font-size:12.5px;margin:12px 0 6px;color:var(--ink)}
 h4{font-size:13px;margin:14px 0 6px}
 .meta{color:var(--muted);font-size:13px}
 .count{color:var(--muted);font-size:13px;margin:14px 0 8px}
@@ -275,3 +275,13 @@ section.view{display:none}section.view.on{display:block}
 .editor-actions{padding-inline:0;margin-top:8px}
 #captureCard,#saveCardCrop{background:#a1ecf1;border-color:#a1ecf1;color:#122729}
 #exportCardCrop{min-height:44px;text-decoration:none;color:#fff;background:#202a2d;border:1px solid #465557}
+
+.dealt{background:var(--soft);color:var(--accent);line-height:1;align-content:center;text-align:center;width:52px;height:52px}
+.dealt b{font-size:18px;font-weight:800;letter-spacing:-.03em}.dealt small{font-size:12px;font-weight:700}
+.fav,.hbtn{min-width:44px;min-height:44px}
+:root[data-theme=dark] .chip.on,:root[data-theme=dark] .btn:not(.ghost){color:#062226}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.on,:root:not([data-theme=light]) .btn:not(.ghost){color:#062226}}
+.expiry{background:#fdecd8;color:#5c3208;border-radius:16px;padding:14px 16px;margin:12px 0}
+.expiry b{font-size:16px}.expiry p{margin:4px 0 6px;font-size:14px}
+.expiry button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-top:1px solid #e9cda9;background:none;color:inherit;text-align:left;font-weight:700}
+.expiry small{display:block;font-weight:500;font-size:13px}.expiry em{font-style:normal;white-space:nowrap}
